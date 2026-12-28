@@ -186,14 +186,25 @@ local function sum(data)
     return b << 16 | a
 end
 
--- With SkugMoves the bar is only for the patch annie.star-bar; without its settings file it is on.
+-- A patch made from annie.star-bar in the patch maker is a copy that takes its place, and names this script too.
+local function usesBar(key)
+    if key == "annie.star-bar" then return true end
+    if not key:find("^annie%.[%w%-_]+$") then return false end
+    local file = io.open(CCLib.work_dir .. "\\mods\\SkugMoves\\patches\\" .. key .. ".patch", "rb")
+    if not file then return false end
+    local text = file:read("a")
+    file:close()
+    return text:find(string.pack("<s4", "SkugStarBar"), 1, true) ~= nil
+end
+
+-- With SkugMoves the bar is only for that patch and copies of it; without its settings file it is on.
 local function turnedOff()
     local file = io.open(CCLib.work_dir .. "\\mods\\SkugMoves\\settings.txt", "r")
     if not file then return false end
     local chosen, off = false, false
     for line in file:lines() do
         local key, value = line:gsub("^\xEF\xBB\xBF", ""):gsub("#.*", ""):lower():match("^%s*(.-)%s*=%s*(.-)%s*$")
-        if key == "annie.star-bar" and value == "on" then chosen = true end
+        if value == "on" and not chosen then chosen = usesBar(key) end
         if key == "everything" and value == "off" then off = true end
     end
     file:close()

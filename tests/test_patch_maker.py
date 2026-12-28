@@ -385,6 +385,33 @@ class MakerTest(unittest.TestCase):
         _, found = self.make("filia", {"s.Fierce:startup": 25}, name="slow", patches=folder)
         self.assertEqual(found["clash"], {})
 
+    def test_copies_stay_small(self):
+        """A copy of a patch with many versions repeats itself, and the file must not."""
+        for start in ("star-bar", "-"):
+            out, found = self.make("annie", {"vars/64": 9999}, start=start, name="small")
+            self.assertIsNone(found["problem"])
+            data = out.read_bytes()
+            packed = data[16 + struct.unpack_from("<I", data, 12)[0]:]
+            self.assertLess(len(packed), len(export_mod.squeeze(export_mod.expand(packed))) * 1.05 + 20)
+
+    @unittest.skipUnless(LUA, "needs Lua 5.4")
+    def test_star_bar_shows_for_copies(self):
+        """The meter is drawn for Star Bar and for a copy of it, and for nothing else."""
+        script = (ROOT / "mod/star_bar.lua").read_text()
+        start = script.index("-- A patch made from annie.star-bar")
+        rules = script[start:script.index("local function apply()")]
+        game = self.folder / "bar"
+        patches = game / "mods/SkugMoves/patches"
+        patches.mkdir(parents=True)
+        shutil.copy(self.make("annie", {"vars/64": 9999}, start="star-bar", name="my-bar")[0], patches)
+        shutil.copy(self.make("annie", {"vars/64": 9999}, name="health")[0], patches)
+        (game / "rules.lua").write_text(SHIM + "CCLib = { work_dir = arg[1] }\n" + rules + "print(not turnedOff())\n")
+        for on, shown in (("annie.star-bar", True), ("annie.my-bar", True), ("annie.health", False), ("annie.gone", False)):
+            (game / "mods/SkugMoves/settings.txt").write_text("everything = on\r\n" + "".join(
+                f"{key} = {'on' if key == on else 'off'}\r\n" for key in ("annie.star-bar", "annie.my-bar", "annie.health", "annie.gone")))
+            done = subprocess.run([LUA, str(game / "rules.lua"), str(game)], capture_output=True, text=True)
+            self.assertEqual((done.stdout.strip(), done.stderr), (str(shown).lower(), ""), on)
+
     def test_every_patch_can_be_a_start(self):
         """Numbers inside every installed patch can be changed, on top of it or in a copy of it."""
         rng = random.Random(SEED)

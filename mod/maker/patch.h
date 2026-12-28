@@ -895,6 +895,33 @@ static byte *expand(Input *in, Arena *arena, int *size) {
     return made;
 }
 
+/* Writes data with repeats at any distance replaced, as squeeze in export_mod.py does. A changed copy of a
+   patch holds nearly the same bytes for every version of the fighter. */
+static void squeeze(Buffer *out, const byte *data, int size) {
+    enum { MATCH = 12, SLOTS = 1 << 16 }; /* the shortest repeat worth a reference */
+    int *seen = calloc(SLOTS, sizeof *seen); /* one past the last place with these bytes */
+    if (!seen) abort();
+    #define SLOT(at) ((get(data, at, 4) * 0x9E3779B1u ^ get(data, (at) + 4, 4) * 0x85EBCA77u ^ get(data, (at) + 8, 4) * 0xC2B2AE3Du) >> 16)
+    int at = 0, start = 0;
+    while (at + MATCH <= size) {
+        int *slot = &seen[SLOT(at)], found = *slot - 1, length = MATCH;
+        *slot = at + 1;
+        if (found < 0 || memcmp(data + found, data + at, MATCH)) { at++; continue; }
+        while (at + length < size && data[found + length] == data[at + length]) length++;
+        putShort(out, at - start);
+        put(out, data + start, at - start);
+        putShort(out, length);
+        putShort(out, at - found);
+        int end = at + length;
+        while (++at < end) if (at + MATCH <= size) seen[SLOT(at)] = at + 1;
+        start = at;
+    }
+    #undef SLOT
+    putShort(out, size - start);
+    put(out, data + start, size - start);
+    free(seen);
+}
+
 static void freePatch(Patch *p) { if (p) { release(&p->arena); free(p); } }
 
 static Patch *readPatch(const char *path, const char *file) {
@@ -1418,8 +1445,7 @@ static Buffer patchBytes(const Library *l, const Request *q, const Result *r, co
     Buffer body = {0};
     putNumber(&body, head.size);
     put(&body, head.data, head.size);
-    putShort(&body, blob.size);
-    put(&body, blob.data, blob.size);
+    squeeze(&body, blob.data, blob.size);
     put(&out, "SKUGPTC4", 8);
     putNumber(&out, checksum(body.data, body.size));
     put(&out, body.data, body.size);
