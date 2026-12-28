@@ -147,6 +147,7 @@ settings to reuse. To find the code of a kind, look it up in `KINDS` in `compile
 | Parasoul | `float-down`, `motor-brigade-grab` |
 | Peacock | `goodfellows-lenny`, `teleport-tag-attack` |
 | Robo-Fortune | `head-ceiling-bounce` |
+| Squigly | `charge-flames` |
 | Umbrella | `umbrella-rebalance-pass` |
 | Valentine | `mortuary-drop`, `scalpel-countervenom` |
 | Everyone | `snapback-undizzy`, `tech-negative-undizzy` |

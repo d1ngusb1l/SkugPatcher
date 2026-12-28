@@ -466,6 +466,10 @@ def stage(reader, source, art_size, patch):
             import dahlia_barrel
             output = dahlia_barrel.apply_damage(reader, bytes(output), art_size, item["config"])
             continue
+        if isinstance(item, dict) and item.get("kind") == "chargeFlames":
+            import charge_flames
+            output = charge_flames.apply(reader, bytes(output), art_size, item["config"])
+            continue
         if isinstance(item, dict) and item.get("kind") == "elizaSlaughter":
             import eliza_slaughter
             output = eliza_slaughter.apply(reader, bytes(output), art_size, item["config"])
