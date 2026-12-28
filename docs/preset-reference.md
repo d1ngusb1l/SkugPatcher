@@ -136,7 +136,7 @@ settings to reuse. To find the code of a kind, look it up in `KINDS` in `compile
 | Annie | `beam-aim`, `divekick`, `free-star-cancel`, `star-bar` |
 | Beowulf | `chair-flight`, `grab-buffer`, `recall-persistence` |
 | Big Band | `jet-super` |
-| Black Dahlia | `assist-c4-damage`, `bunny-brigade-236pp`, `empty-shot-speed`, `grounded-backdash`, `lvl3-stitched-super`, `parting-gift-623p`, `reload-kick-select` |
+| Black Dahlia | `assist-c4-damage`, `barrel-oil-slide`, `barrel-repeat-damage`, `bunny-brigade-236pp`, `empty-shot-speed`, `grounded-backdash`, `lvl3-stitched-super`, `parting-gift-623p`, `reload-kick-select` |
 | Cerebella | `cerebella`, `pummel-horse-assist` |
 | Double | `fridge` |
 | Eliza | `slaughter-wallbounce`, `summon-ex` |

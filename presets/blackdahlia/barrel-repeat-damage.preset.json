@@ -1,0 +1,9 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "blackdahlia",
+  "kind": "barrel-repeat-damage",
+  "description": "Each time the Barrel hits the opponent in a combo, its next hit in that combo does 1.2 times more scaled damage. Only the rolling barrel itself counts, not its explosion or the burning oil. Starts over with the next combo.",
+  "foitSha256": "a91af68c3045e8f74d8ce95d292ef29fefc9b5bf1ecf819ceeb585e6697c73e5",
+  "factor": 1.2
+}

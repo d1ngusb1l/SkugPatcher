@@ -458,6 +458,14 @@ def stage(reader, source, art_size, patch):
             import dahlia_c4
             output = dahlia_c4.apply(reader, bytes(output), art_size, item["config"])
             continue
+        if isinstance(item, dict) and item.get("kind") == "dahliaOilSlide":
+            import dahlia_barrel
+            output = dahlia_barrel.apply_slide(reader, bytes(output), art_size, item["config"])
+            continue
+        if isinstance(item, dict) and item.get("kind") == "dahliaBarrelDamage":
+            import dahlia_barrel
+            output = dahlia_barrel.apply_damage(reader, bytes(output), art_size, item["config"])
+            continue
         if isinstance(item, dict) and item.get("kind") == "elizaSlaughter":
             import eliza_slaughter
             output = eliza_slaughter.apply(reader, bytes(output), art_size, item["config"])

@@ -1,0 +1,28 @@
+{
+  "format": "skug-library-package",
+  "version": 1,
+  "title": "Dahlia barrel",
+  "description": "Black Dahlia slides further on her Barrel's oil, and repeated hits of the rolling Barrel in a combo do more and more damage.",
+  "author": "d1ngusb1l",
+  "skugMoves": 15,
+  "changes": {
+    "blackdahlia": [
+      {
+        "name": "barrel-oil-slide",
+        "preset": "barrel-oil-slide",
+        "label": "Slippery Barrel oil",
+        "title": "Black Dahlia has less friction on her Barrel's oil (236KK), so she slides further",
+        "default": false,
+        "tags": ["Extra buff"]
+      },
+      {
+        "name": "barrel-repeat-damage",
+        "preset": "barrel-repeat-damage",
+        "label": "Barrel damage grows in a combo",
+        "title": "Each hit of the rolling Barrel (236KK) makes its next hit in the combo do 1.2 times more scaled damage; the explosion does not count",
+        "default": false,
+        "tags": ["Extra buff"]
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "blackdahlia",
+  "kind": "barrel-oil-slide",
+  "description": "Black Dahlia has less friction while she stands on her Barrel's oil, so she slides further. Her usual friction is 1.5; lower slides further. halfWidth is how far from the middle of an oil tile she still counts as on it.",
+  "foitSha256": "a91af68c3045e8f74d8ce95d292ef29fefc9b5bf1ecf819ceeb585e6697c73e5",
+  "friction": 0.5,
+  "halfWidth": 95
+}

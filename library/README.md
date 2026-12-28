@@ -5,7 +5,9 @@ New patches for SkugMoves. Everything up to version 15 is in SkugMoves itself. P
 The download has every patch of a package. To get a single one, open it from the list and download the file.
 
 <!-- packages: written by library.py -->
-There are no packages yet.
+| Package | Patches | Made for | Download |
+| --- | --- | --- | --- |
+| [**Dahlia barrel**](dahlia-barrel/package.json)<br>Black Dahlia slides further on her Barrel's oil, and repeated hits of the rolling Barrel in a combo do more and more damage. | [blackdahlia: Slippery Barrel oil](dahlia-barrel/blackdahlia.barrel-oil-slide.patch)<br>[blackdahlia: Barrel damage grows in a combo](dahlia-barrel/blackdahlia.barrel-repeat-damage.patch) | SkugMoves 15 | [dahlia-barrel-v1](https://github.com/d1ngusb1l/SkugPatcher/releases/download/dahlia-barrel-v1/dahlia-barrel-v1.zip) |
 <!-- end of packages -->
 
 ## Install a package
