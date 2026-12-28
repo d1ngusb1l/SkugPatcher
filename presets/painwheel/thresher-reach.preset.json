@@ -1,0 +1,16 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "painwheel",
+  "kind": "painwheel",
+  "description": "Buer Thresher's first two hits have a new hitbox beside her body, and the opening boxes reach 10 pixels further forward. Confirmed in Training.",
+  "feature": "thresher-reach",
+  "pixels": 10,
+  "sideBox": [
+    -230,
+    60,
+    90,
+    230
+  ],
+  "foitSha256": "270cb83c57162c80bd0c9d070645dc9e85ff8ea12f21222aad845cbe7d7606af"
+}

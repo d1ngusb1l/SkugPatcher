@@ -1,0 +1,901 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "blackdahlia",
+  "kind": "lvl3-stitched-super",
+  "description": "MAIN VERSION for now (2026-12-18); lvl3-stitched-super (reload ending) is WIP. New level 3 super on 214PP (300 meter), assembled from her own moves and appended as new states: taunt start (invulnerable), super flash with spark on a held taunt frame, a no-damage trigger hit (counter-strike pose; vulnerable from the hitbox on). On a clean hit she teleports behind the opponent, does the counter strike (crumple), a 2MP launch that sends them over her to the other side, then fires every round left with quick 236HP shots and finishes with an LP reload (regular rounds). With an empty magazine she does the tea-time win pose instead (vulnerable). Post-trigger states keep the super header and write v61=0 on every frame. 214PP records are copied from the stock 214PP Bunny Brigade records (meter test 300; the no-bunnies test dropped) and placed before the Super Reload records. Super rounds (only rounds fired by this super): Dahlia sets v167 while shooting; the round entities (Standard, Rail, Fire, Ice, Lightning) copy it from her (k9) when they spawn and each of their hits has a super twin: damage and chip x rounds.damage (1.5), no horizontal knockback, and knockdown for Fire, Ice and Lightning. Fire rounds explode 6 ticks after their first hit instead of waiting for the ground. Her own buckshot hits in the super get the same 3x / no knockback. The trigger has no hitstun: the victim is held in hitstop for 22 ticks while she teleports. A trigger that touches nothing (no hit, no block) adds whiffRecovery ticks on her last recovery frame; a blocked trigger keeps the normal recovery. The teleport is the M counter's (its frames and v63 = 2), and the move tick writes her x directly to the far side of the opponent (clamped to the screen edge when that is past it, so she always crosses). The flash's lingering opponent freeze (v72) lasts until the trigger's hitbox. The trigger hit copies the victim's x into Dahlia's v144 (teleport.targetVar); the move tick uses it (k17 is not the opponent in her own scripts) and turns her around on the next frame (an x write and a facing flip on one tick mirror the move). Level 3 flash: 300 meter spent at the flash on every path, v71 = 3, spark 114, header from her stock level 3 super (Bunny Brigade). The trigger and teleport start carry no voice, so the taunt line plays out. x writes use x + (target - x) * facing (the engine applies them in her facing). Super rounds also keep the victim juggled (airborne, pop 9, stun 30). Shot_Wall_Hit (entity 39) gets the super twins too. The first shot is preceded by the start of 236HP (shotIntro). Blockbuster Sequel (DHC): 214PP (DHC5) goes to this super and 236PP (DHC4) to Bunny Brigade instead of Parting Gift; DHC5 drops the bunnies-out test, DHC4 drops Parting Gift's tests and takes Bunny's. The flash charges like her stock level 3: 300, or 200 when v172 says it is a sequel. Last shot of the magazine (flag 2): buckshot and Rail keep their stock trajectory (super damage); Fire knocks down with a small pop (3) and 12 stun so they drop quickly. Standard super rounds travel twice as fast. The empty win pose ends 10 ticks sooner. Startup invulnerability follows the stock invincible supers: v61 = 23 written on every frame of the taunt, flash and trigger until the trigger's hit, 0 from the hit on (7 is the engine's own wake-up value and does not hold when a script writes it). The trigger only continues on the opposing point character: its hit writes x - k25:x (zero only for the point character) into v168 (a temporary her stock states use; v140 is never written by stock scripts and may belong to the engine). Happy birthdays: Standard, Fire, Ice and Lightning super rounds stop where they hit and burst 6 ticks later (their explosion state, with the enlarged boxes); the standard round's explosion gets a super copy of its hit. The trigger hit does 1000 base damage. Against a wall (at the end of the launch her room to the wall on the launch side, screen edge minus 144, is under 250), she teleports with her 214K vanish/appear to 420 from that wall, then raises the gun. The launch sends the victim 250 past her (was 350). The trigger's touch flag is v145, which no stock script reads or writes (v164 is part of her counter/teleport fade variables v164-v166; using it left her invisible with no boxes in the trigger); the teleport target stays in v144 (v142 is overwritten by her own scripts mid-super) and is cleared right after the teleport. Stopped rounds also zero their path step (v175), so the burst happens where the round hit. The trigger keeps Bunny Brigade's full header (with the two tags removed it, or Barrel Kick's header, she vanished with no boxes right after the flash; the trigger hands over to the teleport as soon as it hits). From the teleport on, her states use Bunny Brigade's header without its two tags no other state of hers has (55afc715, 2adc12fb), which appear to leave her unhittable by projectiles. Burst trigger (Wish Maker style): the super hit itself marks the round (v144, set through k129 in its hit scripts) and stores the victim's position (v150/v151); for 6 ticks the round sits at that spot (body centre, 120 up) with its path stopped, then explodes there with its enlarged boxes, instead of relying on the stock rebound flag (later shots rebounded or passed through and burst on the ground). The corner check runs on the launch's first frame after the 2MP hit (frame 10) and the launch goes straight to the corner teleport, whose vanish is 8 ticks (was 12). The burst's x snap uses x + (target - x) * facing (a plain x write in a left-facing round mirrored it offscreen). The 2MP hit sets v145; if it whiffs, the super ends after the 2MP (no corner teleport, no shots). Startup invulnerability is 7 on every frame (the engine's own full invulnerability in super states, white in the hitbox display; 23 showed as cyan, strike only). Damage: the round's first (trigger) hit does 0.25x its stock damage and the burst does the real damage (rounds.damage 1.6x). Level 3 minimum damage scaling 0.45 on every hit of the super (trigger, strike, launch, rounds, buckshot): each hit script keeps the victim's scaling v83 at or above 0.45 (measured live: v83 drops x0.875 per hit and went to 0.30 without it). The burst position is stored on every super hit (plain writes; the conditional form left it unset and the burst went offscreen). Burst arming, revised: hit-script writes through k129 never reached the round (no burst damage, rounds flew on and exploded offscreen), so the round now arms on its own v1 (set by the engine when its hit connects, as on the characters) and stops where it hit; no position tracking. Burst arming, final form: in a round's hit scripts k160 is the round's own keyed flags (stock writes k160:0 there), so the super hit writes key 92 = 1 and the victim's x / y under keys 123 / 92.5 into the round; the round (k32) arms on key 92, sits at that spot (body centre, 120 up) for 6 ticks and bursts there. (k129 is the character, and the round's v1 is not set by its hits.) Round recording showed armed super rounds (counter 6) sitting at x 0, y 121: the stored victim position was garbage (the y key 92.5 shares slot 92 with the armed flag, and the x read came back 0), which is what flew rounds offscreen to explode. Tracking removed: an armed round now stops where it hit and bursts there. Blocking fix: stock states reset v60 (the guard posture Stand's tick sets to 1 / 2) in their entry script; the appended states had no entry script, so v60 carried over from neutral and she could block after the flash. entryScript {60: 0} now runs on entry to every appended state, as stock Bunny Brigade's does. Voices muted after the flash: the 2MP voice (8238bc0c), the gunshot voice (e6e60f25) and the win-pose line (00be73d2) are swapped for a silent cue id in every state after the flash. They were identified as voice cues because their samples differ between Dahlia's two voice banks (blackdahlia / _alt1), while SFX cues share samples. The taunt voice before the flash stays. Animation: retime splits the long held frames into runs of the source moves' own frames with the same total ticks: the flash plays the taunt on (frames 5-9, 12-13), the trigger ends on its last recovery frame, the teleport wind-up uses s.Teleport_M's, the strike and 2MP finish their stock recovery frames, and each shot recoils back (GunShot_M frame 14). The closing reload is now a copy of the stock chain (s.Reload_LP -> Reload_Flick -> Reload_Catch, then stock as before) so its two voice cues (a9aeeb2d, 613ebb5f) can be muted; the stock reload keeps its voice. Teleport now uses only teleport frames: s.Teleport_M's wind-up and vanish (1028-1033), then Teleport_End's reappearance (1011-1016) into the strike, instead of the counter's own poses (979/980, 1007/1009). Shot recoil eases back: fire 5, recoil-return 2, the pre-aim raise frame 2, then aim. The closing reload copies also send their internal transition (Flick -> Catch) to the copies, so the stock catch (with its voice) is no longer reached. | ALTERNATE ENDING (tagFinish): instead of the closing reload, after the last shot (rounds left at the start) she vanishes (214K vanish frames), reappears in the air beside the victim (250 px on her side, 20 px above their feet, tracking them through the tag-in feather swirl) and plays her tag-in (TagIn_Normal_Anim): its buckshot hit (wide cone of sprite 2016) with high hitstop (24) and knockback 60 away / 20 down (stock tag-in hit: 60 away / 35 down; empowered 2HP blast: 19 away / 13 up), then the tag-in recoil hop and stock tag-in fall and landing into Stand. Double's Nightmare Legion in this build has no Black Dahlia morph (its 14 morphs are the original cast), so her own tag-in hit stands in for it. The empty-magazine win pose ending is unchanged. | v2 (owner: Morph_12 is the Dahlia hit of Nightmare Legion): the hit now copies Double's Morph_12 hit (its fixed fields, slot scripts v63 2, v158 -50 (-68 airborne), v159 -65, v59 2, +10 hitstop airborne) with damage 1100 and fixed hitstop 20 (Morph_12: 300 / 10). Her tag-in frames 2015 / hit / 2016 (2) / 2017 (5) match Morph_12's ball / gun-forward / recoil timing (3, hit, 2, 5). Placement like Morph_Teleport_11: 170 px on her side of the victim at their height (Morph: 150; her cone starts 145 px out), read from k17 (k129 read 0 and sent her offscreen to x -250); the grounded header tag 09067a0b is dropped so the height write can take. | v3: the magazine's last shot (every round type and its burst, not her buckshot) also pops the victim up (rounds.lastLift: airborne, v159 16, stun 45) to set up the finisher. Finisher hit: Morph_12's fixed fields, damage 1100, hitstop 20 (+10), but the empowered 2HP blast's sliding knockdown (v63 3, v93 9, its grounded slide v77 / v78) at a flatter angle: 55 away (65 airborne), 15 down. The last vanish frame already moves her, so the camera has longer to follow. | v4: DHC out of the super only in three windows (dhcWindow; the stock DHC_Out route copied from s.SuperBunnyBrigade plus a test of v140, and v72 raised like stock supers do): the last two frames of the trigger's recovery when it whiffs or is blocked, from the frame after the finisher hit until its recoil hop (7 animation ticks plus the hitstop), and the last frame of the super (the finisher's and the win pose's), each window closed on a final tick. Empty-magazine win pose 35 frames shorter (150 -> 115): the loop at 4-5 ticks a frame instead of 9 and no 30-tick hold, then the pose played back quickly to neutral (2 ticks a frame, body sprites only: no effect layer, no sound). (The trigger whiff hold's retime is one tick shorter, 8 + 11, for its closing tick, which shows the same sprite.) | v4b: the win pose has no DHC window at all (no DHC route, no window writes); the last-frame window is the finisher's only. | v5 (as stock level 3s: Bunny Brigade, Nightmare Legion, Valentine's Operation, Filia's Ball, Squigly's Dragon all keep v72 - the in-super flag that darkens the background and allows DHC - from the flash until late in their last state): v72 now stays up from the flash through the whole super (no longer cleared at the trigger's hitbox), every state from the trigger on has the DHC route with no extra gate, and it closes on the last tick of a whiffed or blocked trigger, on the finisher's last tick, and at the start of the win pose (which stays fully outside it). | v6: DHC out fixed: the flash wrote 3 to v134, which is the DHC count and not the level (partners can DHC only while it is 2 or less); it now keeps the stock count. Window as Double's level 3: open from the flash through every phase, closed for the end of a whiffed or blocked trigger (last 23 of 57 ticks) and from the finisher's recoil hop on; no window on the win pose. The 2MP hit has strength 0 (was medium), so no hit of the super adds undizzy. | v7: the corner teleport no longer fires midscreen: its flag (v148) was left at 1 by stock tag-outs, so it is cleared as the 2MP starts, and the check also needs the screen edge to be the stage wall (0 / 3750). The explosive rounds' first (trigger) hit makes no hit spark and so no hit sound; only their explosion does. Buckshot and rail keep theirs. v8: earlyOut: if the 2MP misses, the victim dies, or the victim is out of hitstun between shots, the super goes to SuperStitch_EarlyOut (as Double's Morph_EarlyOut), which ends the in-super flag (dark background, DHC window) and returns to neutral. v9: tagFinish.then j.Anim_EndBranch: after the finisher she recovers in the air into her normal jump fall (can block and act) instead of the tag-in fall and its landing recovery.",
+  "foitSha256": "a91af68c3045e8f74d8ce95d292ef29fefc9b5bf1ecf819ceeb585e6697c73e5",
+  "config": {
+    "inputFrom": "s.SuperBunnyBrigade",
+    "dropTests": [
+      [
+        32,
+        1105199104
+      ]
+    ],
+    "cancelFrom": [
+      {"from": "DoilyToss_ForReal", "states": ["SuperToss_Start", "Detonate_Start", "Detonate_Detonate"]}
+    ],
+    "insertBefore": [
+      "s.SuperReload"
+    ],
+    "entryCost": 0,
+    "flag": 143,
+    "invulnerability": {
+      "variable": 61,
+      "value": 7
+    },
+    "magazine": 99,
+    "flash": {
+      "afterStart": 3,
+      "afterSpark": 3,
+      "hold": 56,
+      "freezeUntilTrigger": true,
+      "level": 3,
+      "cost": 300,
+      "sequelCost": 200,
+      "keepDhcCount": true
+    },
+    "trigger": {
+      "separateRecovery": true,
+      "freeze": "auto",
+      "freezeMargin": 6,
+      "hitstop": 4,
+      "stun": 0,
+      "blockstun": 10,
+      "whiffRecovery": 20,
+      "touchVar": 145,
+      "attackerHitstop": "keep",
+      "pointVar": 168,
+      "damage": 1000
+    },
+    "teleport": {
+      "frames": [
+        [
+          "Counter_GotHit_Success f2",
+          2
+        ],
+        [
+          "Counter_GotHit_Success f3",
+          2
+        ],
+        [
+          "Counter_GotHit_Success f4",
+          2
+        ],
+        [
+          "Counter_GotHit_Success_Teleport f1",
+          4
+        ]
+      ],
+      "behind": 150,
+      "edgeMargin": 0,
+      "targetVar": 144,
+      "clearTarget": true
+    },
+    "strikeFrames": 9,
+    "launch": {
+      "hitstop": 10,
+      "behind": 250,
+      "airTime": 23,
+      "up": 34.5,
+      "stun": 80,
+      "hitVar": 145,
+      "strength": 0
+    },
+    "launchFrames": 11,
+    "shot": {
+      "aim": 3,
+      "interval": 12,
+      "state": "s.GunShot_M"
+    },
+    "rounds": {
+      "flag": 167,
+      "damage": 1.6,
+      "knockdownValues": {
+        "up": 14,
+        "stun": 40
+      },
+      "entities": [
+        {
+          "index": 37,
+          "copyIn": "Shot_Setup",
+          "speed": {
+            "state": "Shot_Setup",
+            "in": "frame",
+            "vars": [
+              175
+            ],
+            "factor": 2
+          },
+          "airburst": {
+            "state": "Shot_Loop",
+            "to": "Shot_Explode",
+            "counter": 163,
+            "reboundFlag": 1106247680,
+            "ticks": 6,
+            "stop": true,
+            "stopVars": [
+              158,
+              159,
+              175
+            ],
+            "checkDamage": 0.25,
+            "hitKey": 92
+          },
+          "addHit": {
+            "state": "Shot_Explode",
+            "frame": 0,
+            "fromState": "Shot_Setup",
+            "fromFrame": 0,
+            "fromPart": 0
+          }
+        },
+        {
+          "index": 40,
+          "copyIn": "Shot_Setup",
+          "last": "stock"
+        },
+        {
+          "index": 42,
+          "copyIn": "Shot_Setup",
+          "knockdown": true,
+          "airburst": {
+            "state": "Shot_Loop",
+            "to": "Shot_Explode",
+            "counter": 163,
+            "reboundFlag": 1106247680,
+            "ticks": 6,
+            "stop": true,
+            "stopVars": [
+              158,
+              159,
+              175
+            ],
+            "checkDamage": 0.25,
+            "hitKey": 92
+          },
+          "speed": {
+            "state": "Shot_Setup",
+            "in": "frame",
+            "vars": [
+              175
+            ],
+            "factor": 2
+          },
+          "last": {
+            "knockdown": {
+              "up": 3,
+              "stun": 12
+            }
+          }
+        },
+        {
+          "index": 43,
+          "copyIn": "Shot_Setup",
+          "knockdown": true,
+          "speed": {
+            "state": "Shot_Setup",
+            "in": "frame",
+            "vars": [
+              175
+            ],
+            "factor": 2
+          },
+          "airburst": {
+            "state": "Shot_Loop",
+            "to": "Shot_Explode",
+            "counter": 163,
+            "reboundFlag": 1106247680,
+            "ticks": 6,
+            "stop": true,
+            "stopVars": [
+              158,
+              159,
+              175
+            ],
+            "checkDamage": 0.25,
+            "hitKey": 92
+          }
+        },
+        {
+          "index": 45,
+          "copyIn": "Shot_Setup",
+          "knockdown": true,
+          "speed": {
+            "state": "Shot_Setup",
+            "in": "frame",
+            "factor": 2
+          },
+          "airburst": {
+            "state": "Shot_Loop",
+            "to": "Shot_Explode",
+            "counter": 163,
+            "reboundFlag": 1106247680,
+            "ticks": 6,
+            "stop": true,
+            "stopVars": [
+              158,
+              159,
+              175
+            ],
+            "checkDamage": 0.25,
+            "hitKey": 92
+          }
+        },
+        {
+          "index": 39,
+          "copyIn": "Shot_Wall_Hit"
+        }
+      ],
+      "juggle": {
+        "up": 9,
+        "stun": 30
+      },
+      "buckshotLast": "stock",
+      "minScaling": 0.45,
+      "lastLift": {
+        "up": 16,
+        "stun": 45
+      },
+      "silentTrigger": true
+    },
+    "pauses": {
+      "afterTaunt": 6,
+      "afterFlash": 8,
+      "afterTrigger": 14,
+      "vanished": 6,
+      "afterAppear": 5,
+      "afterStrike": 23,
+      "afterLaunch": 7,
+      "afterShots": 8
+    },
+    "strikeStun": 60,
+    "winPose": {
+      "state": "WinPose_GrannyHips",
+      "recovery": 0,
+      "loopTicks": [
+        5,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5
+      ],
+      "reverse": {
+        "sprites": [
+          2068,
+          2066,
+          2064,
+          2054,
+          2053,
+          2052,
+          1293,
+          1294,
+          2051,
+          2050,
+          2049,
+          2048,
+          2047,
+          2046
+        ],
+        "ticks": 2
+      }
+    },
+    "headerFrom": "s.SuperBunnyBrigade",
+    "keepTauntVoice": true,
+    "shotIntro": {
+      "raise": 1,
+      "aimFrame": 1
+    },
+    "dhc": [
+      {
+        "state": "DHC5",
+        "super": "s.SuperStitch",
+        "dropTests": [
+          [
+            32,
+            1105199104
+          ]
+        ]
+      },
+      {
+        "state": "DHC4",
+        "super": "s.SuperBunnyBrigade",
+        "dropTests": [
+          [
+            32,
+            1103101952
+          ],
+          [
+            32,
+            1105723392
+          ]
+        ],
+        "addTestsFrom": "DHC5",
+        "addTests": [
+          [
+            32,
+            1105199104
+          ]
+        ]
+      }
+    ],
+    "hitboxes": {
+      "scale": 2.0,
+      "flag": 167,
+      "rootStates": [
+        "SuperStitch_Shot"
+      ],
+      "entities": [
+        {
+          "index": 37,
+          "states": [
+            "Shot_Loop",
+            "Shot_Explode"
+          ]
+        },
+        {
+          "index": 40,
+          "states": [
+            "Shot_First"
+          ]
+        },
+        {
+          "index": 42,
+          "states": [
+            "Shot_Loop",
+            "Shot_Explode"
+          ]
+        },
+        {
+          "index": 43,
+          "states": [
+            "Shot_Loop",
+            "Shot_Explode"
+          ]
+        },
+        {
+          "index": 45,
+          "states": [
+            "Shot_Loop",
+            "Shot_Explode"
+          ]
+        }
+      ]
+    },
+    "levelUntilEnd": false,
+    "corner": {
+      "sideVar": 169,
+      "tempVar": 171,
+      "flagVar": 148,
+      "near": 250,
+      "distance": 420,
+      "teleport": {
+        "vanish": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            7,
+            2
+          ]
+        ],
+        "appear": [
+          [
+            1,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            11,
+            2
+          ]
+        ]
+      },
+      "wallInset": 144,
+      "checkFrame": 10,
+      "stage": [
+        0,
+        3750
+      ]
+    },
+    "postHeaderDropTags": [
+      "55afc715",
+      "2adc12fb"
+    ],
+    "triggerKeepsHeader": true,
+    "minScaling": 0.45,
+    "entryScript": {
+      "60": 0,
+      "140": 0
+    },
+    "muteSounds": {
+      "cues": [
+        "8238bc0c",
+        "e6e60f25",
+        "00be73d2",
+        "a9aeeb2d",
+        "613ebb5f"
+      ],
+      "silent": "a5a5f00d",
+      "keep": [
+        "s.SuperStitch",
+        "SuperStitch_Flash"
+      ]
+    },
+    "retime": [
+      {
+        "state": "SuperStitch_Flash",
+        "frame": 5,
+        "split": [
+          [
+            "s.Taunt",
+            5,
+            10
+          ],
+          [
+            "s.Taunt",
+            6,
+            10
+          ],
+          [
+            "s.Taunt",
+            7,
+            5
+          ],
+          [
+            "s.Taunt",
+            8,
+            24
+          ],
+          [
+            "s.Taunt",
+            9,
+            7
+          ]
+        ]
+      },
+      {
+        "state": "SuperStitch_Flash",
+        "frame": 7,
+        "split": [
+          [
+            "s.Taunt",
+            12,
+            3
+          ],
+          [
+            "s.Taunt",
+            13,
+            5
+          ]
+        ]
+      },
+      {
+        "state": "SuperStitch_Recovery",
+        "frame": 11,
+        "split": [
+          [
+            null,
+            0,
+            8
+          ],
+          [
+            "Counter_GotHit_Success_Attack",
+            17,
+            12
+          ]
+        ]
+      },
+      {
+        "state": "SuperStitch_Teleport",
+        "frame": 1,
+        "split": [
+          [
+            "s.Teleport_M",
+            1,
+            3
+          ],
+          [
+            "s.Teleport_M",
+            3,
+            3
+          ],
+          [
+            "s.Teleport_M",
+            4,
+            4
+          ],
+          [
+            "s.Teleport_M",
+            5,
+            4
+          ]
+        ]
+      },
+      {
+        "state": "SuperStitch_Strike",
+        "frame": 10,
+        "split": [
+          [
+            "Counter_GotHit_Success_Attack",
+            9,
+            4
+          ],
+          [
+            "Counter_GotHit_Success_Attack",
+            10,
+            4
+          ],
+          [
+            "Counter_GotHit_Success_Attack",
+            11,
+            5
+          ],
+          [
+            "Counter_GotHit_Success_Attack",
+            12,
+            3
+          ],
+          [
+            "Counter_GotHit_Success_Attack",
+            13,
+            3
+          ],
+          [
+            "Counter_GotHit_Success_Attack",
+            14,
+            4
+          ]
+        ]
+      },
+      {
+        "state": "SuperStitch_Launch",
+        "frame": 11,
+        "split": [
+          [
+            "c.MP",
+            11,
+            4
+          ],
+          [
+            "c.MP",
+            12,
+            3
+          ]
+        ]
+      },
+      {
+        "state": "SuperStitch_Teleport",
+        "frame": 2,
+        "split": [
+          [
+            "s.Teleport_M",
+            6,
+            2
+          ]
+        ]
+      },
+      {
+        "state": "SuperStitch_Teleport",
+        "frame": 3,
+        "split": [
+          [
+            "s.Teleport_M",
+            7,
+            2
+          ]
+        ]
+      },
+      {
+        "state": "SuperStitch_Teleport",
+        "frame": 6,
+        "split": [
+          [
+            "Teleport_End",
+            5,
+            2
+          ],
+          [
+            "Teleport_End",
+            6,
+            2
+          ]
+        ]
+      },
+      {
+        "state": "SuperStitch_Teleport",
+        "frame": 8,
+        "split": [
+          [
+            "Teleport_End",
+            7,
+            1
+          ]
+        ]
+      },
+      {
+        "state": "SuperStitch_Strike",
+        "frame": 1,
+        "split": [
+          [
+            "Teleport_End",
+            9,
+            2
+          ]
+        ]
+      },
+      {
+        "state": "SuperStitch_Strike",
+        "frame": 2,
+        "split": [
+          [
+            "Teleport_End",
+            10,
+            2
+          ]
+        ]
+      },
+      {
+        "state": "SuperStitch_Strike",
+        "frame": 3,
+        "split": [
+          [
+            "Teleport_End",
+            11,
+            5
+          ]
+        ]
+      },
+      {
+        "state": "SuperStitch_Shot",
+        "frame": 5,
+        "split": [
+          [
+            null,
+            0,
+            5
+          ],
+          [
+            "s.GunShot_M",
+            14,
+            2
+          ],
+          [
+            "s.GunShot_M",
+            8,
+            2
+          ]
+        ]
+      }
+    ],
+    "tagFinish": {
+      "then": "j.Anim_EndBranch",
+      "vanish": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          7,
+          2
+        ]
+      ],
+      "target": 17,
+      "distance": 170,
+      "up": 0,
+      "dropHeaderTags": [
+        "09067a0b"
+      ],
+      "swirl": [
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          10,
+          2
+        ],
+        [
+          12,
+          3
+        ]
+      ],
+      "after": [
+        [
+          15,
+          2
+        ],
+        [
+          16,
+          5
+        ],
+        [
+          17,
+          3
+        ],
+        "recoil",
+        [
+          19,
+          3
+        ],
+        [
+          20,
+          4
+        ],
+        [
+          22,
+          4
+        ],
+        [
+          23,
+          4
+        ]
+      ],
+      "hitFixed": "2d0000000000032c01640000000000000a00039a90857c01020102",
+      "damage": 1100,
+      "fixedHitstop": 20,
+      "hitScript": [
+        [
+          59,
+          2
+        ],
+        [
+          158,
+          -55
+        ],
+        [
+          159,
+          -15
+        ],
+        [
+          52,
+          10
+        ],
+        [
+          "ground",
+          52,
+          17
+        ],
+        [
+          "air",
+          158,
+          -10
+        ],
+        [
+          93,
+          9
+        ],
+        [
+          63,
+          3
+        ],
+        [
+          "raw",
+          15,
+          [
+            36,
+            2805957941
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            77
+          ]
+        ],
+        [
+          "ground",
+          78,
+          25
+        ]
+      ],
+      "trackFromVanish": 1
+    },
+    "doilyFollowup": {
+      "source": "s.Teleport_M",
+      "ticks": 11,
+      "ready": [4, 5, 6],
+      "landAtDoily": true,
+      "buttons": ["LK", "MK", "HK"]
+    },
+    "earlyOut": {
+      "clear": [72, 71, 140, 143, 148, 167, 158, 159],
+      "exits": {
+        "SuperStitch_Teleport": [[[20, [17, 64], 0]]],
+        "SuperStitch_Strike": [],
+        "SuperStitch_Launch": [[[20, [17, 64], 0], [18, [1, 145], 0]]],
+        "SuperStitch_AmmoCheck": [[[20, [17, 64], 0]]],
+        "SuperStitch_CornerTeleport": [[[20, [17, 64], 0]]],
+        "SuperStitch_ShotIntro": [[[20, [17, 64], 0]]],
+        "SuperStitch_AmmoLoop": [[[20, [17, 64], 0]], [[20, [17, 53], 0]]],
+        "SuperStitch_ShotsDone": [[[20, [17, 64], 0]], [[20, [17, 53], 0]]]
+      }
+    },
+    "dhcWindow": {
+      "var": 140,
+      "from": "s.SuperBunnyBrigade",
+      "winPose": false,
+      "continuous": true,
+      "states": [
+        "SuperStitch_Trigger",
+        "SuperStitch_Recovery",
+        "SuperStitch_Teleport",
+        "SuperStitch_Strike",
+        "SuperStitch_Launch",
+        "SuperStitch_AmmoCheck",
+        "SuperStitch_Shot",
+        "SuperStitch_AmmoLoop",
+        "SuperStitch_ShotsDone",
+        "SuperStitch_ShotIntro",
+        "SuperStitch_CornerTeleport",
+        "SuperStitch_TagFinish"
+      ],
+      "triggerClose": 13,
+      "finisher": [
+        null,
+        3
+      ]
+    }
+  }
+}

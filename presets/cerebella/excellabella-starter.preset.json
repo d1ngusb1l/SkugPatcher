@@ -1,0 +1,9 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "cerebella",
+  "kind": "cerebella",
+  "description": "Excellabella as the first hit of a combo, counterhit or not, ends by sending the opponent into Kanchou's wallbounce at Kanchou's speeds. The slaps before it do not matter. It neither needs nor uses up Kanchou's one wallbounce per combo. Holding both grab buttons (LP+LK) as the last hit lands keeps the stock launch. Later in a combo, and against assists, it is stock.",
+  "feature": "starter-wallbounce",
+  "foitSha256": "ff9fd46bbb5c4d81a6f196ec311db9787fadd0ab9c3a4ad1ae10dd53b363492c"
+}

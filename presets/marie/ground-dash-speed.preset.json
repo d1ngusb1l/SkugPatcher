@@ -1,0 +1,12 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "marie",
+  "kind": "ground-dash-speed",
+  "description": "Marie's forward ground dash covers ground 15% faster, in both its start-up and its run. Durations and the backdash are stock.",
+  "foitSha256": "420c2b4a2d05e10d5dc0e1f92ac3701770c1d7e6b36eaa23423ea9d1841b36b5",
+  "startState": "DashFwd",
+  "loopState": "DashFwd_Loop",
+  "speedVariable": 168,
+  "speedScale": 1.15
+}

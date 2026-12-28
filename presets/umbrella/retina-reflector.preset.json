@@ -1,0 +1,42 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "umbrella",
+  "kind": "umbrella-rebalance-pass",
+  "description": "Retina Reflector deals half its chip damage.",
+  "foitSha256": "00eaf6d0da8205a5babdbc400062ff7192c0c6ac6f87d31a926704dd0618686b",
+  "retinaChip": {
+    "enabled": true,
+    "scale": 0.5,
+    "hits": [
+      {
+        "entity": "RETINA_REFLECTOR",
+        "state": "Shield_Loop"
+      },
+      {
+        "entity": "RETINA_REFLECTOR",
+        "state": "Shield_Collision_Explosion"
+      },
+      {
+        "entity": "UMBRELLA_SUPER_RETINA_REFLECTOR_EYEBALL",
+        "state": "Eyeball_Stuck_Explode"
+      },
+      {
+        "entity": "",
+        "state": "s.Retina_Reflector_Physical"
+      },
+      {
+        "entity": "",
+        "state": "s.Retina_Reflector_Lens_LM"
+      },
+      {
+        "entity": "",
+        "state": "s.Retina_Reflector_Lens_MH"
+      },
+      {
+        "entity": "",
+        "state": "s.Retina_Reflector_Lens_LH"
+      }
+    ]
+  }
+}

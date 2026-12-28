@@ -1,0 +1,9 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "filia",
+  "kind": "filia-air",
+  "description": "Airball can be dash cancelled twice per combo, and a landed Airball that puts her on the ground can be cancelled even after an air dash. Confirmed in Training as part of air-options.",
+  "foitSha256": "8da69291f2bdf5c38be5f74e12443351698f2441bbdf1fbe69195a7ea86f4d25",
+  "airballCancels": 2
+}

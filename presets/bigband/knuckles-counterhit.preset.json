@@ -1,0 +1,25 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "bigband",
+  "kind": "counterhit-wallbounce",
+  "description": "M and H Brass Knuckles wallbounce on counterhit when the victim reaches the wall, with 12 more frames of hitstop (29 for H, 26 for M). The H counterhit launches at the speed of the last hit of Lv5_TubaTubaTuba, and holds the victim 10 frames longer than Big Band before the launch; M keeps its stock speed. Point only: assist hits stay stock. Confirmed in Training.",
+  "state": "BrassKnuckles_Punch",
+  "frame": 2,
+  "parts": {
+    "1": 1750,
+    "2": 1300
+  },
+  "launch": {
+    "1": {
+      "158": -85,
+      "159": 25.5
+    }
+  },
+  "hitstop": 12,
+  "reaction": 8,
+  "foitSha256": "6b70ab58d42d8a9a015644f3bd934b093fe6209bdc69058895ebf13f707b38e3",
+  "hold": {
+    "1": 10
+  }
+}

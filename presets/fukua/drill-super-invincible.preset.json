@@ -1,0 +1,16 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "fukua",
+  "kind": "frame-tweaks",
+  "description": "Grounded 236KK is invincible from its first frame. Stock leaves the first 4 ticks open. The air version is stock.",
+  "assigns": [
+    {
+      "state": "s.SuperDrillKick",
+      "frame": 1,
+      "part": 0,
+      "variable": 61,
+      "value": 23
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "fukua",
+  "kind": "hit-tweaks",
+  "description": "L Shadow knocks down for real: reaction 14 (techable sprawl, the soft knockdown) becomes 2 (sprawl). The opponent can still tech when the Shadow comes from Fukua as an assist, as with every assist knockdown.",
+  "hits": [
+    {
+      "child": 10,
+      "state": "Shadow_Clone_Slide_BeginMoving",
+      "frame": 2,
+      "part": 0,
+      "constants": [
+        {
+          "opcode": 1,
+          "destination": 93,
+          "stock": 14,
+          "value": 2
+        }
+      ]
+    },
+    {
+      "child": 10,
+      "state": "Shadow_Clone_Slide_BeginMoving",
+      "frame": 2,
+      "part": 1,
+      "constants": [
+        {
+          "opcode": 1,
+          "destination": 93,
+          "stock": 14,
+          "value": 2
+        }
+      ]
+    },
+    {
+      "child": 10,
+      "state": "Shadow_Clone_Slide_BeginMoving",
+      "frame": 2,
+      "part": 2,
+      "constants": [
+        {
+          "opcode": 1,
+          "destination": 93,
+          "stock": 14,
+          "value": 2
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "umbrella",
+  "kind": "umbrella-rebalance-pass",
+  "description": "Taunt spits only while HP is held.",
+  "foitSha256": "00eaf6d0da8205a5babdbc400062ff7192c0c6ac6f87d31a926704dd0618686b",
+  "tauntHoldHpSpit": {
+    "enabled": true,
+    "latch": 174,
+    "signal": 176,
+    "button": 2,
+    "heldValue": 3,
+    "states": [
+      {
+        "state": "s.Taunt",
+        "signalFrame": 9,
+        "heldFrames": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          8,
+          9
+        ]
+      },
+      {
+        "state": "s.Taunt_Kara",
+        "signalFrame": 9,
+        "heldFrames": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          8,
+          9
+        ]
+      },
+      {
+        "state": "WinPose_Taunt_Start",
+        "signalFrame": 9,
+        "heldFrames": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          8,
+          9
+        ]
+      },
+      {
+        "state": "WinPose_Taunt_Start_CameraFocus",
+        "signalFrame": 7,
+        "heldFrames": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "state": "Starving_Taunt",
+        "signalFrame": 12,
+        "heldFrames": [
+          1,
+          3,
+          6,
+          7,
+          9,
+          10,
+          11,
+          12
+        ],
+        "randomFrame": 4
+      }
+    ]
+  }
+}

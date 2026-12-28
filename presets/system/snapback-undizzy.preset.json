@@ -1,0 +1,13 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "*",
+  "kind": "snapback-undizzy",
+  "description": "Every snapback (outtake) that connects removes 130 undizzy from the opponent and adds none of its own. Blocked snapbacks change nothing. Two-hit snapbacks count once, on the last hit.",
+  "undizzy": -130,
+  "places": [["", "SnapOut_ForReal"], ["FortuneHead", "Hit_BySnapback_Loop"]],
+  "otherFinalHits": {
+    "beowulf": [["GrabMode_Snapback_ForReal", 27, 0]],
+    "blackdahlia": [["SnapOut_ForReal", 23, 2]]
+  }
+}

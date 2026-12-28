@@ -1,0 +1,37 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "fukua",
+  "kind": "frame-tweaks",
+  "description": "H Shadow starts 6 ticks sooner (30 to 24 as requested): Fukua's wind-up before the shadow appears is 25 to 19 ticks. The shadow's own swing and her recovery after it appears are stock.",
+  "durations": [
+    {
+      "state": "s.ShadowClone_H",
+      "frame": 4,
+      "part": 0,
+      "stock": 5,
+      "value": 4
+    },
+    {
+      "state": "s.ShadowClone_H",
+      "frame": 5,
+      "part": 0,
+      "stock": 4,
+      "value": 3
+    },
+    {
+      "state": "s.ShadowClone_H",
+      "frame": 6,
+      "part": 0,
+      "stock": 3,
+      "value": 2
+    },
+    {
+      "state": "s.ShadowClone_H",
+      "frame": 8,
+      "part": 0,
+      "stock": 10,
+      "value": 7
+    }
+  ]
+}

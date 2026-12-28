@@ -1,0 +1,12 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "marie",
+  "kind": "hit-reaction",
+  "description": "214K's explosion launches the same way but causes a soft knockdown: reaction 15 is the techable twin of reaction 3.",
+  "foitSha256": "420c2b4a2d05e10d5dc0e1f92ac3701770c1d7e6b36eaa23423ea9d1841b36b5",
+  "entity": "SPECIAL_GIGAN_LASER_LASER",
+  "state": "Laser_Explosion",
+  "from": 3,
+  "to": 15
+}

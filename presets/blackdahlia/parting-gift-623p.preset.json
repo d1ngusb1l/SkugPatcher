@@ -1,0 +1,239 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "blackdahlia",
+  "kind": "parting-gift-623p",
+  "description": "Parting Gift becomes a normal special on 623 + LP/MP/HP instead of the 236PP super: no meter, no super flash, no invulnerability, and the poses that used to play under the super freeze are cut short (detonation trigger ~8 ticks after the input). The first use plants the bomb, which sticks to the opposing point fighter or an opposing assist without hitting them: its contact is touch-only (code 4, like her trap) and it attaches on the touch flag (v3) instead of a hit. The second use detonates it on its own; holding P at the detonation frame plays the animation without detonating (a fake) and ends 20 ticks sooner. The armed bomb waits out any super flash before it explodes: its fuse runs through the flash, where nothing can be hit, so the explosion used to be lost. Both parts can be super-cancelled like her other specials. Only reachable where her other specials are (other specials no longer cancel into it), and its states carry the special category tag instead of the super one.",
+  "foitSha256": "a91af68c3045e8f74d8ce95d292ef29fefc9b5bf1ecf819ceeb585e6697c73e5",
+  "super": {
+    "entry": "s.SuperToss",
+    "inputTargets": [
+      "s.SuperToss",
+      "s.SuperToss_FriendlyFire"
+    ]
+  },
+  "input": {
+    "from": "Stand",
+    "target": "s.Counter_M",
+    "kick": "MK",
+    "specialStatesOnly": true
+  },
+  "buttons": [
+    "LP",
+    "MP",
+    "HP"
+  ],
+  "meterVariable": 66,
+  "meterStates": [
+    "SuperToss_Start",
+    "Detonate_Start"
+  ],
+  "flashStates": [
+    "SuperToss_Start",
+    "Detonate_Start"
+  ],
+  "detonation": {
+    "loop": "Detonate_Loop",
+    "state": "Detonate_Detonate",
+    "triggerVariable": 176
+  },
+  "fake": {
+    "buttons": [
+      "LP",
+      "MP",
+      "HP"
+    ],
+    "conditionFrom": "s.GunShot_L",
+    "skipFrame": 5,
+    "shortenFrame": 7,
+    "shortenTo": 15,
+    "filler": 72
+  },
+  "bomb": {
+    "entity": "BLACKDAHLIA_SUPER_BOMB",
+    "state": "Bomb_Airborne",
+    "staggerReaction": 11,
+    "reaction": 5,
+    "hitstun": 0,
+    "hitstop": 0,
+    "stunWord": 0,
+    "hitstopField": 0,
+    "zeroVariables": [
+      63,
+      159
+    ],
+    "contactCode": 4,
+    "fightersOnly": true,
+    "attachTest": {
+      "target": "Bomb_Stuck",
+      "variable": 1,
+      "value": 3
+    }
+  },
+  "flashHold": {
+    "state": "Bomb_Explode",
+    "waitFrame": 16,
+    "hitFrame": 21,
+    "holdTicks": 999,
+    "templateState": "Bomb_Detach_From_Target",
+    "flashVariable": 71,
+    "ownerKinds": [
+      9,
+      25,
+      17
+    ]
+  },
+  "durations": [
+    {
+      "state": "SuperToss_Start",
+      "frame": 1,
+      "value": 3
+    },
+    {
+      "state": "SuperToss_Start",
+      "frame": 5,
+      "value": 2
+    },
+    {
+      "state": "SuperToss_Start",
+      "frame": 7,
+      "value": 2
+    },
+    {
+      "state": "SuperToss_Start",
+      "frame": 8,
+      "value": 3
+    },
+    {
+      "state": "SuperToss_Start",
+      "frame": 11,
+      "value": 3
+    },
+    {
+      "state": "SuperToss_Start",
+      "frame": 19,
+      "value": 2
+    },
+    {
+      "state": "SuperToss_Start",
+      "frame": 20,
+      "value": 2
+    },
+    {
+      "state": "SuperToss_Start",
+      "frame": 22,
+      "value": 3
+    },
+    {
+      "state": "SuperToss_Start",
+      "frame": 23,
+      "value": 3
+    },
+    {
+      "state": "SuperToss_Start",
+      "frame": 24,
+      "value": 3
+    },
+    {
+      "state": "Detonate_Start",
+      "frame": 1,
+      "value": 1
+    },
+    {
+      "state": "Detonate_Start",
+      "frame": 3,
+      "value": 1
+    },
+    {
+      "state": "Detonate_Start",
+      "frame": 4,
+      "value": 1
+    },
+    {
+      "state": "Detonate_Start",
+      "frame": 10,
+      "value": 1
+    },
+    {
+      "state": "Detonate_Start",
+      "frame": 11,
+      "value": 1
+    },
+    {
+      "state": "Detonate_Start",
+      "frame": 12,
+      "value": 1
+    },
+    {
+      "state": "Detonate_Start",
+      "frame": 13,
+      "value": 1
+    },
+    {
+      "state": "Detonate_Detonate",
+      "frame": 2,
+      "value": 1
+    },
+    {
+      "state": "Detonate_Detonate",
+      "frame": 3,
+      "value": 1
+    }
+  ],
+  "invulnerability": {
+    "variable": 61,
+    "states": [
+      "SuperToss_Start",
+      "Detonate_Start",
+      "Detonate_Detonate"
+    ]
+  },
+  "superCancel": {
+    "from": "DoilyToss_ForReal",
+    "targets": [
+      "s.SuperBarrelKick_MH_3Buttons",
+      "s.SuperBarrelKick_LM",
+      "s.SuperBarrelKick_LH",
+      "s.SuperReload"
+    ],
+    "states": [
+      "SuperToss_Start",
+      "Detonate_Start",
+      "Detonate_Detonate"
+    ]
+  },
+  "skipFrames": [
+    {
+      "state": "Detonate_Start",
+      "frames": [
+        10,
+        11,
+        12,
+        13
+      ]
+    }
+  ],
+  "stateTags": [
+    {
+      "from": 231774628,
+      "to": 3541089380,
+      "states": [
+        "s.SuperToss",
+        "SuperToss_Start",
+        "Detonate_Start",
+        "Detonate_Loop",
+        "Detonate_Detonate"
+      ]
+    }
+  ],
+  "clearEachFrame": {
+    "variable": 61,
+    "states": [
+      "Detonate_Loop"
+    ],
+    "templateFrom": {
+      "state": "s.SuperBunnyBrigade",
+      "frame": 35
+    }
+  }
+}

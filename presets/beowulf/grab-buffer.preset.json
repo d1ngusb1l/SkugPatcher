@@ -1,0 +1,9 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "beowulf",
+  "kind": "grab-buffer",
+  "description": "Use a Tongue Twister length reversal window on grounded Headbutt, Double Headbutt, Knee, Frog Splash, Fisherman, grab snapback Gringo Killa, Cossack and Bulldog. Only standing and crouching normals get the longer buffer. Training candidate.",
+  "foitSha256": "5302729ad0f055f1c89008c189f69ce2ce167f508ba77e619a889bbe59540411",
+  "ticks": 15
+}

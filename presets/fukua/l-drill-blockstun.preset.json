@@ -1,0 +1,23 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "fukua",
+  "kind": "hit-tweaks",
+  "description": "L Drill is +3 on block instead of -3: 6 more ticks of blockstun on every hit (19 to 25).",
+  "hits": [
+    {
+      "state": "s.DrillRush_L",
+      "frame": 8,
+      "part": 1,
+      "stockBlockstun": 19,
+      "blockstunDelta": 6
+    },
+    {
+      "state": "s.DrillRush_L",
+      "frame": 8,
+      "part": 2,
+      "stockBlockstun": 19,
+      "blockstunDelta": 6
+    }
+  ]
+}

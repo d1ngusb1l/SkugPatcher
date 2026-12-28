@@ -1,0 +1,16 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "filia",
+  "kind": "cancel-inserts",
+  "description": "s.HK can be cancelled into a forward dash with two punches once it has hit.",
+  "cancels": [
+    {
+      "from": "s.RH",
+      "to": "DashFwd",
+      "input": {"state": "Stand", "exit": 93, "stockTarget": "DashBranch"},
+      "before": {"exit": 82, "stockTarget": "c.Jab"},
+      "tests": [["NUMHITS", ">", 0], ["ONGROUND", "!=", 0]]
+    }
+  ]
+}

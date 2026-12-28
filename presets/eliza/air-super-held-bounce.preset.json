@@ -1,0 +1,24 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "eliza",
+  "kind": "held-release",
+  "description": "Air super: hold HK as the slam releases the opponent for a large bounce, the values of Magnetic Trap in Det mode. Without HK it keeps the stock hard knockdown. Confirmed in Training.",
+  "state": "j.BirdDive_Slam",
+  "frame": 5,
+  "button": "HK",
+  "conditionFrom": {
+    "state": "Sekh_WinPose",
+    "frame": 0,
+    "part": 1
+  },
+  "release": {
+    "158": -1,
+    "159": 45,
+    "176": 3,
+    "93": 3,
+    "175": 0,
+    "174": 0
+  },
+  "foitSha256": "3d6e176ffc373b8ba09430d26a47a490b055371bb499f7f8ec3c50ea71f88f73"
+}

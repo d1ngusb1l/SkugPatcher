@@ -1,0 +1,8 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "cerebella",
+  "kind": "pummel-horse-assist",
+  "description": "Pummel Horse custom assist [4]6+LP+LK. Hold back for 35 frames, then forward and LP+LK together.",
+  "foitSha256": "ff9fd46bbb5c4d81a6f196ec311db9787fadd0ab9c3a4ad1ae10dd53b363492c"
+}

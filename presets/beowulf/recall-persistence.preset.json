@@ -1,0 +1,8 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "beowulf",
+  "kind": "recall-persistence",
+  "description": "Ignore owner hitstun during special chair return. Training candidate.",
+  "foitSha256": "5302729ad0f055f1c89008c189f69ce2ce167f508ba77e619a889bbe59540411"
+}

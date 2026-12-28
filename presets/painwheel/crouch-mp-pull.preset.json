@@ -1,0 +1,9 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "painwheel",
+  "kind": "painwheel",
+  "description": "Every hit of 2MP sends down. In stock the last one sends up and away.",
+  "feature": "crouch-mp-pull",
+  "foitSha256": "270cb83c57162c80bd0c9d070645dc9e85ff8ea12f21222aad845cbe7d7606af"
+}

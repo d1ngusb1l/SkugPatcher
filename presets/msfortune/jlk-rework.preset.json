@@ -1,0 +1,15 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "msfortune",
+  "kind": "fortune-jlk",
+  "description": "j.LK as before the May 2024 patch (recovery, overhead while rising, hitboxes, cross-up), with 1 frame more start up. The large hitbox of old below her leg (-93 to -9, 78 to 201) is left out. The three hitboxes on her shin and the three on her foot only come out on the second active frame.",
+  "foitSha256": "a259d7b1cea18bd467ea816c46b041d6e850c153e81157ebae56b1da2a0fc3c1",
+  "sprite": 338,
+  "startupFrame": 4,
+  "stockTicks": 2,
+  "startupTicks": 3,
+  "stockBoxes": [[-183, -65, 22, 126], [-164, -108, 98, 178], [-125, -89, 160, 209], [-95, -42, 193, 233], [-62, -16, 216, 272], [-41, -2, 253, 295], [-138, -80, 92, 162], [-93, -33, 153, 207], [-50, -11, 196, 251], [-82, -14, 182, 226], [-117, -64, 128, 190]],
+  "boxes": [[-183, -138, 64, 126], [-164, -108, 98, 178], [-125, -89, 160, 209], [-95, -42, 193, 233], [-62, -16, 216, 272], [-41, -2, 253, 295], [-138, -81, 75, 152], [-93, -37, 133, 207], [-50, -11, 196, 251], [-170, -64, 23, 89]],
+  "late": [[-125, -89, 160, 209], [-95, -42, 193, 233], [-93, -37, 133, 207], [-62, -16, 216, 272], [-41, -2, 253, 295], [-50, -11, 196, 251]]
+}

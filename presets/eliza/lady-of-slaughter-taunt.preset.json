@@ -1,0 +1,9 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "eliza",
+  "kind": "slaughter-wallbounce",
+  "description": "After a taunt, the last hit of Lady of Slaughter wallbounces with the reaction and speeds of Sekhmet's j.HP and spends the taunt, which stock only uses for Scarlet Ladies. Holding HP as that hit comes out gives the stock knockdown and keeps the taunt. A blocked or missed last hit keeps it too. The wallbouncing opponent stays frozen for freeze ticks (stock 25), so she recovers sooner than they do.",
+  "foitSha256": "3d6e176ffc373b8ba09430d26a47a490b055371bb499f7f8ec3c50ea71f88f73",
+  "freeze": 45
+}

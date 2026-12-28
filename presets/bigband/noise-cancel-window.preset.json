@@ -1,0 +1,21 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "bigband",
+  "kind": "frame-tweaks",
+  "description": "Undo the May 2024 Noise Cancel (parry) window nerf for the back (standing) parry: tap window 15 -> 17, window from hitstun/blockstun/wakeup 16 -> 18, early-end timer 10 -> 12. The down (crouching) parry already uses 17 / 18 / 12. Values live in the BigBand_ParryTracker child, frame 1, parts 11 and 12 (back input, facing either way).",
+  "constants": [
+    {"note": "Tap window", "entity": "BigBand_ParryTracker", "state": "ParryTracker_StartState", "frame": 1, "part": 11,
+     "opcode": 1, "destination": 168, "operand": "left", "stock": 15, "value": 17},
+    {"note": "Window when entered from hitstun / blockstun / wakeup (tag #3e4be3f1)", "entity": "BigBand_ParryTracker", "state": "ParryTracker_StartState", "frame": 1, "part": 11,
+     "opcode": 14, "destination": 168, "operand": "left", "stock": 16, "value": 18},
+    {"note": "Early-end timer", "entity": "BigBand_ParryTracker", "state": "ParryTracker_StartState", "frame": 1, "part": 11,
+     "opcode": 1, "destination": 170, "operand": "left", "stock": 10, "value": 12},
+    {"entity": "BigBand_ParryTracker", "state": "ParryTracker_StartState", "frame": 1, "part": 12,
+     "opcode": 1, "destination": 168, "operand": "left", "stock": 15, "value": 17},
+    {"entity": "BigBand_ParryTracker", "state": "ParryTracker_StartState", "frame": 1, "part": 12,
+     "opcode": 14, "destination": 168, "operand": "left", "stock": 16, "value": 18},
+    {"entity": "BigBand_ParryTracker", "state": "ParryTracker_StartState", "frame": 1, "part": 12,
+     "opcode": 1, "destination": 170, "operand": "left", "stock": 10, "value": 12}
+  ]
+}

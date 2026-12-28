@@ -1,0 +1,176 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "annie",
+  "kind": "annie-reverts",
+  "description": "H Destruction Pillar deals 1100 damage again (1000), its third hitbox is back, and the assist keeps its forward speed on block.",
+  "foitSha256": "28042e31ca999130d466522f117e7bef87f744c334731cf34d88ed8485ba35f7",
+  "constants": [
+    {
+      "note": "Destruction Pillar assist keeps its forward speed when blocked",
+      "state": "DestructionPillar",
+      "frame": 10,
+      "part": 0,
+      "slots": [
+        0,
+        1
+      ],
+      "expression": [
+        4,
+        [
+          1,
+          159
+        ],
+        0.5,
+        [
+          1,
+          159
+        ]
+      ],
+      "operand": "right",
+      "value": 1
+    },
+    {
+      "note": "Destruction Pillar assist keeps its forward speed when blocked",
+      "state": "DestructionPillar",
+      "frame": 10,
+      "part": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "expression": [
+        4,
+        [
+          1,
+          159
+        ],
+        0.5,
+        [
+          1,
+          159
+        ]
+      ],
+      "operand": "right",
+      "value": 1
+    },
+    {
+      "note": "Destruction Pillar assist keeps its forward speed when blocked",
+      "state": "DestructionPillar",
+      "frame": 10,
+      "part": 2,
+      "slots": [
+        0,
+        1
+      ],
+      "expression": [
+        4,
+        [
+          1,
+          159
+        ],
+        0.5,
+        [
+          1,
+          159
+        ]
+      ],
+      "operand": "right",
+      "value": 1
+    }
+  ],
+  "fields": [
+    {
+      "note": "H Destruction Pillar damage",
+      "state": "DestructionPillar",
+      "frame": 10,
+      "part": 1,
+      "field": "damage",
+      "stock": 1000,
+      "value": 1100
+    }
+  ],
+  "boxes": [
+    {
+      "state": "DestructionPillar_Loop",
+      "sprite": 444,
+      "frames": 1,
+      "group": 0,
+      "stock": [
+        [
+          -401,
+          -354,
+          42,
+          171
+        ],
+        [
+          -354,
+          -216,
+          37,
+          151
+        ]
+      ],
+      "value": [
+        [
+          -401,
+          -354,
+          42,
+          171
+        ],
+        [
+          -354,
+          -216,
+          37,
+          151
+        ],
+        [
+          -216,
+          -126,
+          20,
+          118
+        ]
+      ],
+      "note": "Destruction Pillar: third hitbox back once airborne"
+    },
+    {
+      "state": "DestructionPillar_Loop",
+      "sprite": 445,
+      "frames": 1,
+      "group": 0,
+      "stock": [
+        [
+          -401,
+          -354,
+          42,
+          171
+        ],
+        [
+          -354,
+          -216,
+          37,
+          151
+        ]
+      ],
+      "value": [
+        [
+          -401,
+          -354,
+          42,
+          171
+        ],
+        [
+          -354,
+          -216,
+          37,
+          151
+        ],
+        [
+          -216,
+          -126,
+          20,
+          118
+        ]
+      ]
+    }
+  ]
+}

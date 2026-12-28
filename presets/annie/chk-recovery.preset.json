@@ -1,0 +1,42 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "annie",
+  "kind": "annie-reverts",
+  "description": "cHK recovers 7 ticks sooner on whiff.",
+  "foitSha256": "28042e31ca999130d466522f117e7bef87f744c334731cf34d88ed8485ba35f7",
+  "removeFrames": [
+    {
+      "note": "7 ticks of cHK slide recovery: [frame, sprite, ticks]",
+      "state": "c.HK_Slide",
+      "frames": [
+        [
+          6,
+          284,
+          4
+        ],
+        [
+          11,
+          268,
+          3
+        ]
+      ]
+    },
+    {
+      "note": "7 ticks of cHK slide recovery: [frame, sprite, ticks]",
+      "state": "c.HK_Slide_NoCancels",
+      "frames": [
+        [
+          6,
+          284,
+          4
+        ],
+        [
+          11,
+          268,
+          3
+        ]
+      ]
+    }
+  ]
+}

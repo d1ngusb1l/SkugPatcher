@@ -1,0 +1,205 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "annie",
+  "kind": "annie-reverts",
+  "description": "North Knuckle: older hitstop on punches and slams.",
+  "foitSha256": "28042e31ca999130d466522f117e7bef87f744c334731cf34d88ed8485ba35f7",
+  "constants": [
+    {
+      "note": "H slam hitstop on big characters",
+      "state": "NorthKnuckle_Slam_H",
+      "frame": 6,
+      "slots": [
+        0,
+        1
+      ],
+      "expression": [
+        14,
+        13,
+        [
+          1,
+          63
+        ],
+        [
+          1,
+          52
+        ]
+      ],
+      "operand": "left",
+      "value": 16
+    }
+  ],
+  "fields": [
+    {
+      "note": "L North Knuckle hitstop",
+      "state": "NorthKnuckle",
+      "frame": 13,
+      "part": 0,
+      "field": "hitstop",
+      "stock": 7,
+      "value": 8
+    },
+    {
+      "note": "H North Knuckle hitstop",
+      "state": "NorthKnuckle",
+      "frame": 13,
+      "part": 1,
+      "field": "hitstop",
+      "stock": 9,
+      "value": 14
+    },
+    {
+      "note": "M North Knuckle hitstop",
+      "state": "NorthKnuckle",
+      "frame": 13,
+      "part": 2,
+      "field": "hitstop",
+      "stock": 8,
+      "value": 9
+    },
+    {
+      "note": "L slam hitstop",
+      "state": "NorthKnuckle_Slam_L",
+      "frame": 6,
+      "part": 0,
+      "field": "hitstop",
+      "stock": 9,
+      "value": 10
+    },
+    {
+      "note": "M slam hitstop",
+      "state": "NorthKnuckle_Slam_M",
+      "frame": 6,
+      "part": 0,
+      "field": "hitstop",
+      "stock": 10,
+      "value": 12
+    },
+    {
+      "note": "H slam hitstop",
+      "state": "NorthKnuckle_Slam_H",
+      "frame": 6,
+      "part": 0,
+      "field": "hitstop",
+      "stock": 11,
+      "value": 14
+    }
+  ],
+  "hitRecords": [
+    {
+      "note": "L and M punches hold the opponent 13 ticks",
+      "state": "NorthKnuckle",
+      "frame": 13,
+      "part": 0,
+      "slots": [
+        0,
+        1
+      ],
+      "end": false,
+      "records": [
+        [
+          1,
+          13,
+          0,
+          [
+            1,
+            52
+          ]
+        ]
+      ]
+    },
+    {
+      "state": "NorthKnuckle",
+      "frame": 13,
+      "part": 2,
+      "slots": [
+        0,
+        1
+      ],
+      "end": false,
+      "records": [
+        [
+          1,
+          13,
+          0,
+          [
+            1,
+            52
+          ]
+        ]
+      ]
+    },
+    {
+      "note": "H punch on block",
+      "state": "NorthKnuckle",
+      "frame": 13,
+      "part": 1,
+      "slots": [
+        0
+      ],
+      "end": false,
+      "records": [
+        [
+          14,
+          13,
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            52
+          ]
+        ]
+      ]
+    },
+    {
+      "state": "NorthKnuckle",
+      "frame": 13,
+      "part": 1,
+      "slots": [
+        1
+      ],
+      "end": false,
+      "records": [
+        [
+          14,
+          16,
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            52
+          ]
+        ]
+      ]
+    },
+    {
+      "note": "H slam on block",
+      "state": "NorthKnuckle_Slam_H",
+      "frame": 6,
+      "slots": [
+        0,
+        1
+      ],
+      "end": true,
+      "records": [
+        [
+          14,
+          9,
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            52
+          ]
+        ]
+      ]
+    }
+  ]
+}

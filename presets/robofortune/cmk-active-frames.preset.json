@@ -1,0 +1,31 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "robofortune",
+  "kind": "frame-tweaks",
+  "description": "cMK: 6 active frames back (all active frames 4 ticks again), as before the 2024 patches.",
+  "durations": [
+    {
+      "note": "c.MK active frames (sprites with attack boxes, frames 6-13) last 26 ticks; the 2-tick frames 6, 11 and 12 go back to 4 like the rest: 32 ticks.",
+      "state": "c.MK",
+      "frame": 6,
+      "part": 0,
+      "stock": 2,
+      "value": 4
+    },
+    {
+      "state": "c.MK",
+      "frame": 11,
+      "part": 0,
+      "stock": 2,
+      "value": 4
+    },
+    {
+      "state": "c.MK",
+      "frame": 12,
+      "part": 0,
+      "stock": 2,
+      "value": 4
+    }
+  ]
+}

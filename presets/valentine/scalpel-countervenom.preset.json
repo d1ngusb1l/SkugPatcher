@@ -1,0 +1,8 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "valentine",
+  "kind": "scalpel-countervenom",
+  "description": "After grounded Scalpels hits point, hold two kicks in the final 22 recovery ticks with a loaded vial and one extra bar. Countervenom flash and hitstop, one-tick teleport behind, no DHC during the follow-up.",
+  "foitSha256": "66e0a28e90df946836a95c837789cb00cf53d9e7f9e158ee49709dda6b5a593f"
+}

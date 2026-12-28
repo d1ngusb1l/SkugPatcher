@@ -1,0 +1,15 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "cerebella",
+  "kind": "cerebella",
+  "description": "Holding down as j.HP's glide starts makes it sink 120, keep gliding down slowly and then curve back up, at the same horizontal speed. She cannot land during it. Confirmed in the game.",
+  "feature": "glide-down",
+  "foitSha256": "ff9fd46bbb5c4d81a6f196ec311db9787fadd0ab9c3a4ad1ae10dd53b363492c",
+  "fallSpeed": -20,
+  "floor": -30,
+  "easing": 0.25,
+  "settle": [0.18, -3],
+  "sink": 0.12,
+  "lift": [-2.9, 1]
+}

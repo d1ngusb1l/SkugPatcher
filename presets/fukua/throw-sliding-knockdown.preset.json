@@ -1,0 +1,15 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "fukua",
+  "kind": "frame-tweaks",
+  "description": "Ground throw (forward and back) ends in a sliding knockdown instead of the knockdown with an OTG bounce. The release frame writes the opponent's reaction (r65.93) 3 = knockup; 9 = sliding knockdown, the same value her air throw (j.ThrowSuccess f19) uses with the same release mode (r65.176 = 3). Toss speeds are unchanged.",
+  "constants": [
+    {"note": "s.ThrowSuccess_Fwd release frame 37: r65.93 3 -> 9.",
+     "state": "s.ThrowSuccess_Fwd", "frame": 37, "part": 0,
+     "opcode": 1, "destinationKind": 65, "destination": 93, "operand": "left", "stock": 3, "value": 9},
+    {"note": "s.ThrowSuccess_Back release frame 36: r65.93 3 -> 9.",
+     "state": "s.ThrowSuccess_Back", "frame": 36, "part": 0,
+     "opcode": 1, "destinationKind": 65, "destination": 93, "operand": "left", "stock": 3, "value": 9}
+  ]
+}

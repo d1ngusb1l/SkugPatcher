@@ -1,0 +1,13 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "annie",
+  "kind": "beam-aim",
+  "description": "The air Sagan Beam is aimed by the direction held as the charge ends: straight up, up-forward, forward, down-forward or straight down. She and the beam turn around her centre, and the hitboxes follow. With steering, holding a punch turns the beam toward the held direction while it fires.",
+  "foitSha256": "28042e31ca999130d466522f117e7bef87f744c334731cf34d88ed8485ba35f7",
+  "angle": 90,
+  "diagonal": 45,
+  "step": 5,
+  "steering": true,
+  "stepTicks": 4
+}

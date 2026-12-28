@@ -1,0 +1,15 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "umbrella",
+  "kind": "umbrella-rebalance-pass",
+  "description": "Hopping 3MP is -2 on block instead of +2.",
+  "foitSha256": "00eaf6d0da8205a5babdbc400062ff7192c0c6ac6f87d31a926704dd0618686b",
+  "hop3mpSafe": {
+    "enabled": true,
+    "stockBlockAdvantage": 2,
+    "blockAdvantage": -2,
+    "recoveryState": "b.MP_JumpLand_NoBlocking_N",
+    "recoveryFrame": 1
+  }
+}

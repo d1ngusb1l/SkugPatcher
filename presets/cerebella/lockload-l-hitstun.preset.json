@@ -1,0 +1,10 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "cerebella",
+  "kind": "hit-tweaks",
+  "description": "L Lock 'n' Load (236LP) deals 10 more frames of hitstun: 24 -> 34. The punch is s.RushPunch_L frame 17; its hit scripts only write v53 on block (blockstun 14, unchanged).",
+  "hits": [
+    {"state": "s.RushPunch_L", "frame": 17, "part": 0, "stockHitstun": 24, "hitstunDelta": 10}
+  ]
+}

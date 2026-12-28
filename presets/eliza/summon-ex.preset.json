@@ -1,0 +1,17 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "eliza",
+  "kind": "summon-ex",
+  "description": "236K: pressing any kick again within 14 ticks, before the servant appears, costs the health of Sekhmet's standing H (500) and makes the summon stronger. LK hits like Annie's Meteor Strike for 1450. MK lands on the same spot from the opposite side, 1050 damage, 0.8 scaling, cannot be hit. HK adds no damage scaling. Point only. blood is the orb sent out on each side, a real one from Sekhmet's hits that cannot be collected: where it starts, its speeds and the ticks until it expires.",
+  "foitSha256": "3d6e176ffc373b8ba09430d26a47a490b055371bb499f7f8ec3c50ea71f88f73",
+  "windowTicks": 14,
+  "health": 500,
+  "costFrom": {"state": "s.Sek_Axe_ForReal", "frame": 2},
+  "blood": {"x": 40, "height": 150, "out": 10, "up": 6, "ticks": 66},
+  "chaise": {
+    "damage": 1450,
+    "hitFrom": {"character": "annie", "state": "s.MeteorRight", "frame": 19, "foitSha256": "28042e31ca999130d466522f117e7bef87f744c334731cf34d88ed8485ba35f7"}
+  },
+  "horace": {"damage": 1050, "scaling": 0.8}
+}

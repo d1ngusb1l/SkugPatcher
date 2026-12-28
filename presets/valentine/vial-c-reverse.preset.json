@@ -1,0 +1,12 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "valentine",
+  "kind": "frame-tweaks",
+  "description": "Orange vial (type C) reverses the opponent's left and right instead of adding input lag, and the opponent blocks by holding forward (also up-forward and down-forward) instead of back. Stock sets the opponent's INPUTLAG (v141) to 7, 5 or 3 by dose level; here it is -1. The game reads a negative lag as 0, and mod/reverse_directions.lua reverses any character whose v141 is below 0. Without that script the vial has no effect. Duration by level, colour and the reset at the end are stock.",
+  "constants": [
+    {"entity": "Val_Poison_Applied", "state": "StartState", "frame": 2, "part": 1, "opcode": 1, "destinationKind": 129, "destination": 141, "operand": "left", "stock": 7, "value": -1},
+    {"entity": "Val_Poison_Applied", "state": "StartState", "frame": 2, "part": 2, "opcode": 1, "destinationKind": 129, "destination": 141, "operand": "left", "stock": 5, "value": -1},
+    {"entity": "Val_Poison_Applied", "state": "StartState", "frame": 2, "part": 3, "opcode": 1, "destinationKind": 129, "destination": 141, "operand": "left", "stock": 3, "value": -1}
+  ]
+}

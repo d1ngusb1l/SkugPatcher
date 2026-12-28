@@ -1,0 +1,100 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "annie",
+  "kind": "annie-reverts",
+  "description": "Crescent Cut: older block advantage and H startup, and it no longer vanishes when Annie is hit before it is active.",
+  "foitSha256": "28042e31ca999130d466522f117e7bef87f744c334731cf34d88ed8485ba35f7",
+  "constants": [
+    {
+      "note": "L Crescent Cut blockstun",
+      "child": "Annie_CrescentCut",
+      "state": "CrescentCut_Loop",
+      "frame": null,
+      "part": 11,
+      "slots": [
+        0,
+        1
+      ],
+      "expression": [
+        14,
+        8,
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          53
+        ]
+      ],
+      "operand": "left",
+      "value": 9
+    },
+    {
+      "note": "M Crescent Cut hitstop on block (a later write sets 10 on hit)",
+      "child": "Annie_CrescentCut",
+      "state": "CrescentCut_Loop",
+      "frame": null,
+      "part": 10,
+      "slots": [
+        0,
+        1
+      ],
+      "expression": [
+        1,
+        6,
+        0,
+        [
+          1,
+          52
+        ]
+      ],
+      "operand": "left",
+      "value": 8
+    }
+  ],
+  "tests": [
+    {
+      "note": "Crescent Cut: the part that ends it when Annie is hit before it is active never runs (v130 > 0 becomes < 0). Its header also takes the hit away, so blanking its writes is not enough. 2021 has no such part.",
+      "child": "Annie_CrescentCut",
+      "state": "CrescentCut_Loop",
+      "frame": null,
+      "part": 19,
+      "test": [
+        17,
+        [
+          1,
+          130
+        ],
+        0,
+        0
+      ],
+      "opcode": 16
+    }
+  ],
+  "ticks": [
+    {
+      "note": "H Crescent Cut startup, 4 ticks less in total",
+      "state": "CrescentCut",
+      "frame": 1,
+      "part": 1,
+      "stock": 3,
+      "value": 2
+    },
+    {
+      "state": "CrescentCut",
+      "frame": 7,
+      "part": 1,
+      "stock": 5,
+      "value": 4
+    },
+    {
+      "state": "CrescentCut",
+      "frame": 10,
+      "part": 1,
+      "stock": 7,
+      "value": 5
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "marie",
+  "kind": "recovery-scale",
+  "description": "Marie recovers 20% faster after Hilgard appears, on 236K and 214K, ground and air. Start-up and the assist versions are stock.",
+  "foitSha256": "420c2b4a2d05e10d5dc0e1f92ac3701770c1d7e6b36eaa23423ea9d1841b36b5",
+  "recoveryScale": 0.8,
+  "moves": [
+    {
+      "state": "GiganPunch_Ground_ForReal",
+      "afterFrame": 6,
+      "stockTicks": 38
+    },
+    {
+      "state": "GiganPunch_Air_ForReal",
+      "afterFrame": 4,
+      "stockTicks": 38
+    },
+    {
+      "state": "GiganLaser_Ground_ForReal",
+      "afterFrame": 3,
+      "stockTicks": 42
+    },
+    {
+      "state": "GiganLaser_Air_ForReal",
+      "afterFrame": 3,
+      "stockTicks": 42
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "annie",
+  "kind": "annie-reverts",
+  "description": "s.F+HP deals 1300 damage again (1200) and steps forward at full speed.",
+  "foitSha256": "28042e31ca999130d466522f117e7bef87f744c334731cf34d88ed8485ba35f7",
+  "constants": [
+    {
+      "note": "s.F+HP step forward",
+      "state": "s.F+HP",
+      "frame": 16,
+      "expression": [
+        4,
+        [
+          1,
+          170
+        ],
+        0.8,
+        [
+          1,
+          170
+        ]
+      ],
+      "operand": "right",
+      "value": 1
+    }
+  ],
+  "fields": [
+    {
+      "note": "s.F+HP damage",
+      "state": "s.F+HP",
+      "frame": 16,
+      "part": 0,
+      "field": "damage",
+      "stock": 1200,
+      "value": 1300
+    }
+  ]
+}

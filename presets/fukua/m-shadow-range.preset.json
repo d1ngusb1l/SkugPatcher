@@ -1,0 +1,62 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "fukua",
+  "kind": "frame-tweaks",
+  "description": "M Shadow travels 20% further before it grabs. It ends its run at a set distance (557, or 700 when the opponent is in hitstun) or after 15 ticks. Speed is per tick, so distance comes in steps: three more ticks and a top speed of 36.5 instead of 36 give 1.20 times the travel up to the grab; in hitstun two more ticks and 67 instead of 65 do.",
+  "constants": [
+    {
+      "child": 10,
+      "state": "Shadow_Clone_Rush_StartMoving",
+      "frame": 3,
+      "part": 0,
+      "opcode": 1,
+      "destination": 174,
+      "operand": "left",
+      "stock": 36,
+      "value": 36.5
+    },
+    {
+      "child": 10,
+      "state": "Shadow_Clone_Rush_StartMoving",
+      "frame": 3,
+      "part": 0,
+      "opcode": 1,
+      "destination": 175,
+      "operand": "left",
+      "stock": 65,
+      "value": 67
+    },
+    {
+      "child": 10,
+      "state": "Shadow_Clone_Rush_StartMoving",
+      "frame": 3,
+      "part": 0,
+      "opcode": 1,
+      "destination": 169,
+      "operand": "left",
+      "stock": 15,
+      "value": 18
+    }
+  ],
+  "exitTests": [
+    {
+      "child": 10,
+      "state": "Shadow_Clone_Rush_Loop",
+      "target": "Shadow_Clone_CmdThrow_Attempt",
+      "variable": 172,
+      "opcode": 19,
+      "stock": 557,
+      "value": 650
+    },
+    {
+      "child": 10,
+      "state": "Shadow_Clone_Rush_Loop",
+      "target": "Shadow_Clone_CmdThrow_Attempt",
+      "variable": 172,
+      "opcode": 19,
+      "stock": 700,
+      "value": 860
+    }
+  ]
+}

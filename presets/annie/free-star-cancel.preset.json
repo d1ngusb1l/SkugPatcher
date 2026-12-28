@@ -1,0 +1,9 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "annie",
+  "kind": "free-star-cancel",
+  "description": "s.F+HP and j.HK can be star cancelled right after their last active frame, in or out of Star Power, without using up the star cancel Star Power gives. The window is 2 game ticks, so the game's frame skip always leaves at least one input frame in it.",
+  "foitSha256": "28042e31ca999130d466522f117e7bef87f744c334731cf34d88ed8485ba35f7",
+  "ticks": 2
+}

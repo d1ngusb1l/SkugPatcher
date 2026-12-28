@@ -1,0 +1,7 @@
+{
+  "format": "skug-preset", "version": 1, "character": "peacock",
+  "kind": "goodfellows-lenny",
+  "description": "Press PP after the Goodfellows flash ends for a falling Lenny. Revision 8 defaults confirmed in Training.",
+  "config": {"first": 400, "second": 150, "inset": 125, "speed": -22, "bars": 1, "drops": 2},
+  "foitSha256": "deed094c9012d612ec9328703b220e43a2ca0ea1b9e7beffe85304ca87c81807"
+}

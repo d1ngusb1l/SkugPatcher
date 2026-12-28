@@ -1,0 +1,62 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "fukua",
+  "kind": "assist-projectile-gate",
+  "description": "Love Dart assist follows Peacock's George rule: while one of her darts is onscreen, the assist call (any strength) skips the dart and she leaves with her exit taunt. The dart keeps Fukua's flag 40 at 1 while it is alive (through the owner flags r40, as Peacock's item shadow does) and clears it once when it ends. The first state of each ground Love Dart goes to Stand when she is not the point character (v27 = 0) and flag 40 is set. Assist_Called_DoAction stays stock: the saved assist choice (TransitionNum, 12 = Love Dart L) is an index into its list and the game ignores that entry's tests, so neither the stock flag 29 test nor transitions inserted there can gate an assist. Point Love Dart is unchanged.",
+  "flag": 40,
+  "latch": 41,
+  "projectile": "FukuaFireball",
+  "reset": {
+    "state": "StartState",
+    "frame": 0
+  },
+  "alive": [
+    {
+      "state": "Fireball",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "state": "Return_To_Fukua",
+      "frames": [
+        0
+      ]
+    },
+    {
+      "state": "Fireball_Return_Loop",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "end": {
+    "state": "EndState",
+    "frame": 0
+  },
+  "gated": [
+    "s.Fireball_L",
+    "s.Fireball_M",
+    "s.Fireball_H"
+  ],
+  "fallback": "Stand",
+  "input": {
+    "state": "Assist_Called_Landing",
+    "target": "NotPoint_ExitScreen"
+  }
+}

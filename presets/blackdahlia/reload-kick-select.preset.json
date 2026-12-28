@@ -1,0 +1,114 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "blackdahlia",
+  "kind": "reload-kick-select",
+  "description": "214MP / 214HP: kicks held during the first frames of the reload (checked at ticks 0, 1, 3 and 4) make every special slot of the new magazine one type: LK fire, MK ice, HK lightning, LK+HK buckshot, MK+HK rail, LK+MK (with or without HK) standard. No kick held keeps the stock random type. 214LP still loads only standard bullets. The pick is kept in four of her script flags (unused by stock, kept across state changes) until the next reload, and written into her magazine at Reload_Catch frames 10-12, after the reload handler's random write. It must not be kept in a numbered variable: 140 is the engine's HOLDTIMER (cleared on every state change) and 141 is INPUTLAG, which delayed all her inputs by up to 10 frames until the next unpicked reload.",
+  "foitSha256": "a91af68c3045e8f74d8ce95d292ef29fefc9b5bf1ecf819ceeb585e6697c73e5",
+  "states": [
+    "s.Reload_MP",
+    "s.Reload_HP"
+  ],
+  "frames": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "flags": {
+    "code": [
+      40,
+      41,
+      42
+    ],
+    "threeSlots": 43
+  },
+  "templateFrom": {
+    "state": "s.SuperBunnyBrigade",
+    "frame": 35
+  },
+  "codes": [
+    {
+      "kicks": [
+        "LK"
+      ],
+      "code": 4
+    },
+    {
+      "kicks": [
+        "MK"
+      ],
+      "code": 5
+    },
+    {
+      "kicks": [
+        "HK"
+      ],
+      "code": 6
+    },
+    {
+      "kicks": [
+        "LK",
+        "HK"
+      ],
+      "code": 2
+    },
+    {
+      "kicks": [
+        "MK",
+        "HK"
+      ],
+      "code": 3
+    },
+    {
+      "kicks": [
+        "LK",
+        "MK"
+      ],
+      "code": 1
+    }
+  ],
+  "display": {
+    "s.Reload_MP": [
+      170
+    ],
+    "s.Reload_HP": [
+      170,
+      172
+    ]
+  },
+  "magazine": {
+    "variable": 99,
+    "layouts": [
+      {
+        "slots": 2,
+        "multiplier": 10,
+        "base": 6111101
+      },
+      {
+        "slots": 3,
+        "multiplier": 10100,
+        "base": 6101011
+      }
+    ]
+  },
+  "slots": {
+    "s.Reload_MP": 2,
+    "s.Reload_HP": 3
+  },
+  "clearIn": [
+    "s.Reload_LP",
+    "s.Reload_LK",
+    "s.Reload_MK",
+    "s.Reload_HK",
+    "s.SuperReload"
+  ],
+  "rewrite": {
+    "state": "Reload_Catch",
+    "frames": [
+      10,
+      11,
+      12
+    ]
+  }
+}

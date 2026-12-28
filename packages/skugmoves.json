@@ -1,0 +1,993 @@
+{
+  "format": "skug-mod-package",
+  "version": 1,
+  "name": "SkugMoves",
+  "modVersion": 15,
+  "author": "d1ngusb1l",
+  "description": "Move changes for 17 characters plus system changes, each with its own switch in the window before the game",
+  "earlierBuilds": {
+    "marie": "02c47ce3 0354f791 0a305c14 0e531dba 130f9fbc 146f0af6 15ff8184 1968e0dd 1d0ba173 1d20b062 211f3d7e 23c31fbb 24f7b54c 2dec3065 2f3012a0 320aff53 3c25d08d 40da5259 4206709c 4c295f42 4ef57d87 5113b2b1 5db46c3c 5f3c9d6f 61a5c6c1 65c6876f 6ca22cea 6d32a798 7016d25e 72fd7a08 769e3ba6 7a095aff 7b99d18d 7e39fd80 833cd46a 8d13fbb4 90291647 92f53482 9cda1b5c 9e063999 a239b485 a2812fcb a311a4b9 abe5844e ac169b5b af86c5e0 b03806cd b42a59de b5bad2ac b8bd3887 bcde7929 c0701e9b c120f967 c4135f35 cce77fc2 cd77f4b0 cf0fd6b9 d328a252 d74be3fc da4c09d7 dbdc82a5 e0259988 ee0ab656 f28a00af f3305ba5 fd1f747b ffc356be",
+    "blackdahlia": "010cb2f8 02c52e54 0761e5ae 09dd8c97 0a0e47d4 17707e5c 1ac5ec7e 1d7bdceb 1ebe1506 27b62d53 3040cb12 36d8fa7f 3822d80e 398714cf 476844ae 5867bce2 6536c078 6a045250 6ae045c1 6e318e50 7b672fc6 7dedf5d0 7ff99062 809f6cde 870d8c30 94c3178d 97658f89 9f4106fb a10565dd a60160ed a6cdd916 a811faa3 aff6ca17 b0728b7c daff73b2 de553474",
+    "double": "38c28225 98d267c8 ef107b4e",
+    "umbrella": "3b1e2737 660eb862 9d329f3f",
+    "bigband": "19b23466 4c2f2e30 97fb1165",
+    "cerebella": "12034f05 497a0444 69e43739 7ddeaf39 dc767eb7",
+    "eliza": "1b135ff2 54dc27fb 5f71b86d f602fdba",
+    "fukua": "06decfd0 3558625f 8a95490d db5c9872",
+    "annie": "096dd8a8 0d520b5e 52269c54 90d54474 ed07947d e308b114",
+    "beowulf": "5ca4209d 724eeb21",
+    "filia": "b032583c c4836bee c9f3d3a1",
+    "msfortune": "831a5b55 a4d0379d 48f4fc50",
+    "painwheel": "5eef4763 e3751386 fc894663",
+    "parasoul": "41b3d202 5d4dcd84",
+    "peacock": "19376cd1 b8d4253c fc2ffa9b",
+    "robofortune": "1e43e22f 983defae",
+    "squigly": "4d3bce35",
+    "valentine": "2f172455 8a524a5c b2d9974e ee029ea1"
+  },
+  "characters": {
+    "msfortune": [
+      {
+        "name": "cat-scratch-meter",
+        "preset": "cat-scratch-meter",
+        "label": "Cat Scratch meter gain",
+        "title": "Cat Scratch, Cat Slide and El Gato build meter as before May 2024",
+        "tags": [
+          "Reversion"
+        ]
+      },
+      {
+        "name": "jlk-rework",
+        "preset": "jlk-rework",
+        "label": "Old j.LK, 1F slower",
+        "title": "j.LK as before May 2024 (recovery, overhead, hitboxes, cross-up) with 1F more start up; the hitboxes on her shin and foot come out on the second active frame",
+        "default": false,
+        "tags": [
+          "Reversion"
+        ]
+      }
+    ],
+    "parasoul": [
+      {
+        "name": "motor-brigade-grab",
+        "preset": "motor-brigade-grab",
+        "label": "Motor Brigade grab",
+        "title": "Motor Brigade ends with a hitgrab bike"
+      },
+      {
+        "name": "float-down",
+        "preset": "float-down",
+        "label": "j.MK float descend",
+        "title": "Hold down during a held j.MK float to descend"
+      }
+    ],
+    "marie": [
+      {
+        "name": "ground-dash",
+        "preset": "ground-dash-speed",
+        "label": "Faster forward dash",
+        "title": "Forward ground dash covers ground 15% faster"
+      },
+      {
+        "name": "go-round-armor",
+        "preset": "go-round-h-armor",
+        "label": "H Go Round armor",
+        "title": "H Go Round (214HP) absorbs two hits on point (one as an assist)"
+      },
+      {
+        "name": "summon-recovery",
+        "preset": "summon-recovery",
+        "label": "Hilgard summon recovery",
+        "title": "236K and 214K recover 20% faster after Hilgard appears (not assists)"
+      },
+      {
+        "name": "laser-soft-knockdown",
+        "preset": "laser-soft-knockdown",
+        "label": "214K soft knockdown",
+        "title": "214K explosion causes a soft knockdown"
+      },
+      {
+        "name": "carpal-dhc-bounce",
+        "preset": "carpal-pummel-dhc-bounce",
+        "label": "Carpal Pummel early DHC",
+        "title": "An early DHC out of 236PP pops the opponent up",
+        "base": true
+      },
+      {
+        "name": "double-jump-dip",
+        "preset": "double-jump-dip",
+        "label": "Double jump dip",
+        "title": "Double jump dips before it rises, with a flash; air normals can cancel the dip, and an opposite direction replaces the old momentum",
+        "base": true
+      }
+    ],
+    "blackdahlia": [
+      {
+        "name": "grounded-backdash",
+        "preset": "grounded-backdash",
+        "label": "Grounded backdash",
+        "title": "Backdash stays on the ground and cancels into normals and jump"
+      },
+      {
+        "name": "empty-shot-speed",
+        "preset": "empty-shot-speed",
+        "label": "Faster empty shots",
+        "title": "Gun shots with no rounds loaded end sooner"
+      },
+      {
+        "name": "reload-kick-select",
+        "preset": "reload-kick-select",
+        "label": "Choose reload rounds",
+        "title": "Hold kicks during 214MP / 214HP to choose the rounds",
+        "base": true
+      },
+      {
+        "name": "parting-gift",
+        "preset": "parting-gift-623p",
+        "label": "Parting Gift special (623P)",
+        "title": "Parting Gift is a meterless special on 623P",
+        "base": true
+      },
+      {
+        "name": "bunny-brigade",
+        "preset": "bunny-brigade-236pp",
+        "label": "Bunny Brigade, 1 bar per bunny",
+        "title": "Bunny Brigade is on 236PP, one bar per bunny; hold kicks to add more",
+        "base": true,
+        "needs": [
+          {
+            "with": "parting-gift",
+            "stock": true,
+            "reason": "Without that patch, 236PP is still her stock Parting Gift super, the input this Bunny Brigade uses."
+          }
+        ]
+      },
+      {
+        "name": "level-3",
+        "preset": "lvl3-stitched-super-tagfinish",
+        "label": "Mag Dump level 3",
+        "title": "New level 3 super on 214PP with a tag-in finish; hold a kick at the end to teleport to a doily",
+        "base": true,
+        "needs": [
+          {
+            "with": "bunny-brigade",
+            "stock": true,
+            "reason": "Without that patch, 214PP is still her stock Bunny Brigade, the input this super uses."
+          }
+        ],
+        "tags": [
+          "New move"
+        ]
+      },
+      {
+        "name": "assist-c4",
+        "preset": "assist-c4-damage",
+        "label": "Full damage C4 on her own assist",
+        "title": "C4 stuck to Dahlia's own teammate always does its full 1750 damage",
+        "default": false,
+        "clashes": [
+          {
+            "with": "parting-gift",
+            "reason": "Parting Gift (623P) takes away the throw at a teammate, so this C4 can never be placed."
+          }
+        ],
+        "tags": [
+          "Extra buff"
+        ]
+      }
+    ],
+    "umbrella": [
+      {
+        "name": "retina-reflector",
+        "preset": "retina-reflector",
+        "label": "Retina Reflector chip",
+        "title": "Retina Reflector does half the chip damage",
+        "tags": [
+          "Rework"
+        ],
+        "was": [
+          "rebalance-pass"
+        ]
+      },
+      {
+        "name": "salt-grinder",
+        "preset": "salt-grinder",
+        "label": "Salt Grinder damage and hunger",
+        "title": "Salt Grinder does 55% less damage; without any chomps it tops off the current hunger zone in Ravenous and Satiated instead of moving to the next one",
+        "tags": [
+          "Rework"
+        ],
+        "was": [
+          "rebalance-pass"
+        ]
+      },
+      {
+        "name": "tongue-twister",
+        "preset": "tongue-twister",
+        "label": "Tongue Twister damage",
+        "title": "Tongue Twister does 55% less damage",
+        "tags": [
+          "Rework"
+        ],
+        "was": [
+          "rebalance-pass"
+        ]
+      },
+      {
+        "name": "cutie-ptooie",
+        "preset": "cutie-ptooie",
+        "label": "Cutie Ptooie scaling and eating",
+        "title": "Cutie Ptooie caps damage scaling at 75% when it starts a combo; in Satiated and Overstuffed she eats the butterfly and tops off that hunger zone unless LK is held",
+        "tags": [
+          "Rework"
+        ],
+        "was": [
+          "rebalance-pass"
+        ]
+      },
+      {
+        "name": "bobblin-bubble",
+        "preset": "bobblin-bubble",
+        "label": "Bobblin' Bubble scaling and puddle",
+        "title": "Bobblin' Bubble caps damage scaling at 75% when it starts a combo, and M leaves a puddle on hit in Ravenous",
+        "tags": [
+          "Rework"
+        ],
+        "was": [
+          "rebalance-pass"
+        ]
+      },
+      {
+        "name": "under-the-weather",
+        "preset": "under-the-weather",
+        "label": "Faster Under the Weather",
+        "title": "Under the Weather bubbles fall 2.5 times as fast and launch 15% higher",
+        "tags": [
+          "Rework"
+        ],
+        "was": [
+          "rebalance-pass"
+        ]
+      },
+      {
+        "name": "hop-3mp",
+        "preset": "hop-3mp",
+        "label": "Safer Overbite",
+        "title": "Overbite (d.F+MP) is -2 on block (+2)",
+        "tags": [
+          "Rework"
+        ],
+        "was": [
+          "rebalance-pass"
+        ]
+      },
+      {
+        "name": "taunt-spit",
+        "preset": "taunt-spit",
+        "label": "Taunt spit on HP",
+        "title": "Her taunt only spits out a swallowed character while HP is held",
+        "tags": [
+          "Rework"
+        ],
+        "was": [
+          "rebalance-pass"
+        ]
+      }
+    ],
+    "double": [
+      {
+        "name": "luger-m-blockstun",
+        "preset": "luger-m-blockstun",
+        "label": "M Luger blockstun",
+        "title": "M Luscious Luger (236MP) deals 4 frames less blockstun"
+      },
+      {
+        "name": "jhk-damage",
+        "preset": "jhk-damage",
+        "label": "j.HK damage",
+        "title": "j.HK does 10% less damage"
+      },
+      {
+        "name": "fridge",
+        "preset": "fridge",
+        "label": "Bigger H Item Crash",
+        "title": "H Item Crash (j.214HK) is 25% larger, growing up from the floor, and pauses for 120 frames on counter hit or against low guard",
+        "base": true
+      }
+    ],
+    "robofortune": [
+      {
+        "name": "h-beam-assist",
+        "preset": "h-beam-assist",
+        "label": "H Beam assist",
+        "title": "H Beam assist hits 6 times up close again, with no extra recovery",
+        "tags": [
+          "Reversion"
+        ],
+        "was": [
+          "patch-reverts"
+        ]
+      },
+      {
+        "name": "cmk-active-frames",
+        "preset": "cmk-active-frames",
+        "label": "cMK active frames",
+        "title": "cMK has its 6 extra active frames back",
+        "tags": [
+          "Reversion"
+        ],
+        "was": [
+          "patch-reverts"
+        ]
+      },
+      {
+        "name": "circuit-breaker-air-dash",
+        "preset": "circuit-breaker-air-dash",
+        "label": "Circuit Breaker air dash",
+        "title": "Circuit Breaker can air dash 5 frames after jumping again (8)",
+        "tags": [
+          "Reversion"
+        ],
+        "was": [
+          "patch-reverts"
+        ]
+      },
+      {
+        "name": "head-ceiling-bounce",
+        "preset": "head-ceiling-bounce",
+        "label": "3-head 2HK ceiling bounce",
+        "title": "2HK with three heads out bounces the opponent off the ceiling"
+      }
+    ],
+    "bigband": [
+      {
+        "name": "timpani-blocked-recovery",
+        "preset": "timpani-blocked-recovery",
+        "label": "Timpani Drive recovery on block",
+        "title": "Tympani Drive no longer has 6 extra recovery frames when blocked",
+        "tags": [
+          "Reversion"
+        ]
+      },
+      {
+        "name": "noise-cancel-window",
+        "preset": "noise-cancel-window",
+        "label": "Noise Cancel windows",
+        "title": "Noise Cancel (parry) windows back to 17F tap / 18F from stun, 12F early end",
+        "tags": [
+          "Reversion"
+        ]
+      },
+      {
+        "name": "knuckles-counterhit",
+        "preset": "knuckles-counterhit",
+        "label": "Brass Knuckles counter hits",
+        "title": "M and H Brass Knuckles counterhits on point freeze 12 frames longer and wallbounce; H holds the opponent another 10 frames and launches faster"
+      },
+      {
+        "name": "a-train-l-stage",
+        "preset": "a-train-l-stage",
+        "label": "L 'A' Train combo stage",
+        "title": "L Take the 'A' Train follow-ups continue at combo stage 3 instead of 5"
+      },
+      {
+        "name": "jet-super",
+        "preset": "jet-super",
+        "label": "Rising Super-Sonic Jazz",
+        "title": "New one-bar super on 214KK, flying diagonally upward for four hits; partners can DHC into it",
+        "base": true,
+        "sounds": [
+          "jet-lines"
+        ],
+        "tags": [
+          "New move"
+        ]
+      }
+    ],
+    "cerebella": [
+      {
+        "name": "lockload-l-hitstun",
+        "preset": "lockload-l-hitstun",
+        "label": "L Lock 'n' Load hitstun",
+        "title": "L Lock 'n' Load deals 10 more frames of hitstun (24 -> 34)"
+      },
+      {
+        "name": "airthrow-bounce",
+        "preset": "airthrow-bounce",
+        "label": "Air throw bounce",
+        "title": "Air throw causes a small ground bounce into knockdown"
+      },
+      {
+        "name": "pummel-horse-assist",
+        "preset": "pummel-horse-assist",
+        "label": "Pummel Horse assist",
+        "title": "Pummel Horse can be picked as a custom assist ([4]6+LP+LK), replacing Run Stop"
+      },
+      {
+        "name": "reflector-hit",
+        "preset": "reflector-hit",
+        "label": "Diamond Reflector start-up touch",
+        "title": "Diamond Reflector start-up touches for 1 damage without hitstun"
+      },
+      {
+        "name": "glide-down",
+        "preset": "glide-down",
+        "label": "j.HP glide swoop",
+        "title": "Hold down during the j.HP glide to swoop down and back up",
+        "base": true
+      },
+      {
+        "name": "cat-projectile",
+        "preset": "cat-projectile",
+        "label": "Scribble Cat projectile",
+        "title": "Scribble Cat is a projectile; after a taunt, a Diamond Dynamo that hits sends one",
+        "base": true
+      },
+      {
+        "name": "excellabella-starter",
+        "preset": "excellabella-starter",
+        "label": "Excellabella wall bounce",
+        "title": "Excellabella as the first hit of a combo wallbounces; hold LP+LK for the normal launch"
+      },
+      {
+        "name": "grab-bag-recovery",
+        "preset": "grab-bag-recovery",
+        "label": "Grab Bag recovery",
+        "title": "A successful Grab Bag recovers 10 frames sooner"
+      },
+      {
+        "name": "lockload-l-reflector-buff",
+        "preset": "lockload-l-reflector-buff",
+        "label": "L Lock 'n' Load reflector buff",
+        "title": "Finishing a whole L Lock 'n' Load makes the next Diamond Reflector fire at once. The version that was dropped for the hitstun change",
+        "default": false,
+        "clashes": [
+          {
+            "with": "lockload-l-hitstun",
+            "reason": "Both are versions of the same L Lock 'n' Load change."
+          },
+          {
+            "with": "reflector-hit",
+            "reason": "Both change the start of Diamond Reflector."
+          }
+        ],
+        "tags": [
+          "Extra buff"
+        ]
+      }
+    ],
+    "eliza": [
+      {
+        "name": "axe-backflip",
+        "preset": "axe-backflip",
+        "label": "Sekhem Rebound after axe",
+        "title": "Sekhem Rebound (backflip) can follow grounded H (axe) again, also on block",
+        "tags": [
+          "Reversion"
+        ]
+      },
+      {
+        "name": "air-super-held-bounce",
+        "preset": "air-super-held-bounce",
+        "label": "Air super held bounce",
+        "title": "Holding HK through the air super slam gives a large bounce"
+      },
+      {
+        "name": "lady-of-slaughter-taunt",
+        "preset": "lady-of-slaughter-taunt",
+        "label": "Lady of Slaughter taunt",
+        "title": "After a taunt, Lady of Slaughter's last hit wallbounces; hold HP to keep the normal hit and the taunt"
+      },
+      {
+        "name": "summon-ex",
+        "preset": "summon-ex",
+        "label": "EX servant summons",
+        "title": "236K, then any kick again within 14 frames: a stronger summon for 500 health"
+      }
+    ],
+    "fukua": [
+      {
+        "name": "throw-sliding-knockdown",
+        "preset": "throw-sliding-knockdown",
+        "label": "Throw sliding knockdown",
+        "title": "Ground throw causes a sliding knockdown instead of an OTG bounce"
+      },
+      {
+        "name": "love-dart-return-speed",
+        "preset": "love-dart-return-speed",
+        "label": "Love Dart return speed",
+        "title": "Love Dart returns to Fukua 15% faster"
+      },
+      {
+        "name": "m-drill-hitstun",
+        "preset": "m-drill-hitstun",
+        "label": "M Drill hitstun",
+        "title": "M Drill deals 5 more frames of hitstun",
+        "was": [
+          "drill-kiss-hits"
+        ]
+      },
+      {
+        "name": "blown-kiss-hitstop",
+        "preset": "blown-kiss-hitstop",
+        "label": "Blown Kiss hitstop",
+        "title": "Blown Kiss (236PP) has 35 frames of hitstop on hit (16)",
+        "was": [
+          "drill-kiss-hits"
+        ]
+      },
+      {
+        "name": "assist-one-dart",
+        "preset": "assist-one-dart",
+        "label": "One Love Dart per assist",
+        "title": "Love Dart assist does her exit taunt instead if a dart is already out"
+      },
+      {
+        "name": "dash-speed",
+        "preset": "dash-speed",
+        "label": "Faster forward dash",
+        "title": "Forward dash is 12% faster",
+        "default": false,
+        "tags": [
+          "Extra buff"
+        ]
+      },
+      {
+        "name": "l-shadow-knockdown",
+        "preset": "l-shadow-knockdown",
+        "label": "L Shadow knockdown",
+        "title": "L Shadow causes a normal knockdown instead of the soft one (blue bounce)",
+        "default": false,
+        "tags": [
+          "Extra buff"
+        ]
+      },
+      {
+        "name": "m-shadow-range",
+        "preset": "m-shadow-range",
+        "label": "M Shadow range",
+        "title": "M Shadow travels 20% further",
+        "default": false,
+        "tags": [
+          "Extra buff"
+        ]
+      },
+      {
+        "name": "h-shadow-startup",
+        "preset": "h-shadow-startup",
+        "label": "H Shadow startup",
+        "title": "H Shadow starts in 24 frames (30)",
+        "default": false,
+        "tags": [
+          "Extra buff"
+        ]
+      },
+      {
+        "name": "shadow-first-hit-scaling",
+        "preset": "shadow-first-hit-scaling",
+        "label": "First Shadow scaling",
+        "title": "The first Shadow to hit in a combo scales it to 80% (70%, or 75% for M)",
+        "default": false,
+        "tags": [
+          "Extra buff"
+        ]
+      },
+      {
+        "name": "air-throw-bounce",
+        "preset": "air-throw-bounce",
+        "label": "Air throw ground bounce",
+        "title": "Air throw bounces the opponent low off the ground, close to Fukua, and she recovers 13 frames sooner, so she can combo without using the OTG",
+        "default": false,
+        "tags": [
+          "Extra buff"
+        ]
+      },
+      {
+        "name": "l-drill-blockstun",
+        "preset": "l-drill-blockstun",
+        "label": "L Drill on block",
+        "title": "L Drill is +3 on block (-3)",
+        "default": false,
+        "tags": [
+          "Extra buff"
+        ]
+      },
+      {
+        "name": "drill-super-invincible",
+        "preset": "drill-super-invincible",
+        "label": "236KK invincible at once",
+        "title": "Grounded 236KK is invincible from its first frame",
+        "default": false,
+        "tags": [
+          "Extra buff"
+        ]
+      },
+      {
+        "name": "5hp-blockstun",
+        "preset": "5hp-blockstun",
+        "label": "5HP blockstun",
+        "title": "5HP deals 4 more frames of blockstun",
+        "default": false,
+        "tags": [
+          "Extra buff"
+        ]
+      }
+    ],
+    "beowulf": [
+      {
+        "name": "chair-5hp",
+        "preset": "chair-5hp",
+        "label": "Chair 5HP active frames",
+        "title": "Chair 5HP stays active 2 more frames, same total length"
+      },
+      {
+        "name": "recall-persistence",
+        "preset": "recall-persistence",
+        "label": "Chair recall keeps its hitbox",
+        "title": "Recall (22KK) chair keeps its hitbox when Beowulf is hit"
+      },
+      {
+        "name": "chair-clears-projectiles",
+        "preset": "chair-clears-projectiles",
+        "label": "Hurting Hurl beats projectiles",
+        "title": "Thrown chairs clear projectiles and keep going",
+        "base": true,
+        "was": [
+          "chair-flight"
+        ]
+      },
+      {
+        "name": "h-hurl-assist-cooldown",
+        "preset": "h-hurl-assist-cooldown",
+        "label": "H Hurting Hurl assist cooldown",
+        "title": "H Hurting Hurl assist has no chair cooldown",
+        "was": [
+          "chair-flight"
+        ]
+      },
+      {
+        "name": "grab-buffer",
+        "preset": "grab-buffer",
+        "label": "Grab stance buffer",
+        "title": "Longer buffer for normals after grab stance enders",
+        "base": true
+      }
+    ],
+    "peacock": [
+      {
+        "name": "goodfellows",
+        "preset": "goodfellows",
+        "label": "Goodfellows extra Lennys",
+        "title": "Goodfellows: PP after the super ends drops a Lenny for one bar, up to twice"
+      },
+      {
+        "name": "teleport-tag-attack",
+        "preset": "teleport-tag-attack",
+        "label": "L Teleport tag attack",
+        "title": "L Teleport (214LK) does her tag attack on the spot for 950 damage",
+        "base": true
+      }
+    ],
+    "valentine": [
+      {
+        "name": "scalpel-countervenom",
+        "preset": "scalpel-countervenom",
+        "label": "Scalpels into Countervenom",
+        "title": "Grounded Scalpels: hold KK on hit with a vial and one bar to teleport into Countervenom",
+        "base": true
+      },
+      {
+        "name": "mortuary-drop",
+        "preset": "mortuary-drop",
+        "label": "Mortuary Drop hitgrab",
+        "title": "Mortuary Drop is a blockable mid hitgrab, also on airborne opponents, with air normal cancels and 15% less slam damage"
+      },
+      {
+        "name": "vial-c-reverse",
+        "preset": "vial-c-reverse",
+        "label": "Orange vial reverses directions",
+        "title": "Type C (orange) vial swaps the opponent's left and right instead of adding input lag; meanwhile they block by holding forward, not back",
+        "script": "SkugReverseDirections"
+      }
+    ],
+    "filia": [
+      {
+        "name": "air-dashes",
+        "preset": "air-dashes",
+        "label": "Second air dash",
+        "title": "Two air dashes per jump, or one once an air attack has come out",
+        "base": true,
+        "was": [
+          "air-options"
+        ]
+      },
+      {
+        "name": "jhk-overhead",
+        "preset": "jhk-overhead",
+        "label": "Overhead j.HK",
+        "title": "j.HK is an overhead until she air dashes",
+        "was": [
+          "air-options"
+        ]
+      },
+      {
+        "name": "airball-cancels",
+        "preset": "airball-cancels",
+        "label": "Airball dash cancels",
+        "title": "Airball can be dash cancelled twice per combo, and also after an air dash if it leaves her on the ground",
+        "was": [
+          "air-options"
+        ]
+      }
+    ],
+    "painwheel": [
+      {
+        "name": "half-hatred",
+        "preset": "half-hatred",
+        "label": "1-bar Hatred Install",
+        "title": "One-bar Hatred Install on 214LK+MK or 214LK+HK, without the stronger supers",
+        "base": true
+      },
+      {
+        "name": "nail-storage",
+        "preset": "nail-storage",
+        "label": "Stored Stinger charge",
+        "title": "Press another punch while charging M or H Gae Bolga Stinger to store the charge at its current level",
+        "base": true
+      },
+      {
+        "name": "reaper-l-height",
+        "preset": "reaper-l-height",
+        "label": "Taller L Buer Reaper",
+        "title": "L Buer Reaper hitbox is 20 pixels taller"
+      },
+      {
+        "name": "crouch-lp",
+        "preset": "crouch-lp",
+        "label": "Faster 2LP",
+        "title": "Unarmored 2LP starts 4 frames sooner"
+      },
+      {
+        "name": "overdrive",
+        "preset": "overdrive",
+        "label": "Buer Overdrive damage",
+        "title": "Buer Overdrive does 10% more damage and stays invulnerable through its first 2 active frames"
+      },
+      {
+        "name": "tag-in-grab",
+        "preset": "tag-in-grab",
+        "label": "Untechable tag in",
+        "title": "The grab of her tag in cannot be teched"
+      },
+      {
+        "name": "crouch-mp-pull",
+        "preset": "crouch-mp-pull",
+        "label": "2MP sends down",
+        "title": "Every hit of 2MP sends down"
+      },
+      {
+        "name": "crawl-height",
+        "preset": "crawl-height",
+        "label": "Death Crawl reach",
+        "title": "Death Crawl hits higher, in front and behind, and her lowest hurtbox ends 55 pixels higher"
+      },
+      {
+        "name": "charged-nail-assists",
+        "preset": "charged-nail-assists",
+        "label": "Charged Stinger assists",
+        "title": "Custom assists 236LP+MP and 236MP+HP throw the fully charged M and H Gae Bolga Stinger",
+        "base": true
+      },
+      {
+        "name": "thresher-reach",
+        "preset": "thresher-reach",
+        "label": "Buer Thresher reach",
+        "title": "Buer Thresher's first two hits reach further forward and beside her"
+      }
+    ],
+    "annie": [
+      {
+        "name": "chp-damage",
+        "preset": "chp-damage",
+        "label": "cHP damage",
+        "title": "cHP does 1200 damage again (1000)",
+        "tags": [
+          "Reversion"
+        ],
+        "was": [
+          "patch-reverts"
+        ]
+      },
+      {
+        "name": "fhp-damage-step",
+        "preset": "fhp-damage-step",
+        "label": "s.F+HP damage and step",
+        "title": "s.F+HP does 1300 damage again (1200) and steps forward at full speed",
+        "tags": [
+          "Reversion"
+        ],
+        "was": [
+          "patch-reverts"
+        ]
+      },
+      {
+        "name": "clp-damage-hurtbox",
+        "preset": "clp-damage-hurtbox",
+        "label": "cLP damage and hurtbox",
+        "title": "Both cLP hits do 300 damage again (150), and the first one has its older, smaller hurtbox",
+        "base": true,
+        "tags": [
+          "Reversion"
+        ],
+        "was": [
+          "patch-reverts"
+        ]
+      },
+      {
+        "name": "destruction-pillar",
+        "preset": "destruction-pillar",
+        "label": "Destruction Pillar",
+        "title": "H Destruction Pillar does 1100 damage again (1000), its third hitbox is back, and the assist keeps moving forward when blocked",
+        "tags": [
+          "Reversion"
+        ],
+        "was": [
+          "patch-reverts"
+        ]
+      },
+      {
+        "name": "meteor-strike-scaling",
+        "preset": "meteor-strike-scaling",
+        "label": "Meteor Strike DHC scaling",
+        "title": "Meteor Strike keeps its 70% scaling limit after a DHC (50%)",
+        "tags": [
+          "Reversion"
+        ],
+        "was": [
+          "patch-reverts"
+        ]
+      },
+      {
+        "name": "crescent-cut",
+        "preset": "crescent-cut",
+        "label": "Crescent Cut",
+        "title": "L and M Crescent Cut are better on block again, H starts 4 frames sooner, and it no longer vanishes when Annie is hit early",
+        "tags": [
+          "Reversion"
+        ],
+        "was": [
+          "patch-reverts"
+        ]
+      },
+      {
+        "name": "chk-recovery",
+        "preset": "chk-recovery",
+        "label": "cHK recovery",
+        "title": "cHK recovers 7 frames sooner",
+        "tags": [
+          "Reversion"
+        ],
+        "was": [
+          "patch-reverts"
+        ]
+      },
+      {
+        "name": "jmp-hitstun",
+        "preset": "jmp-hitstun",
+        "label": "j.MP hitstun",
+        "title": "j.MP deals 25 frames of hitstun to airborne opponents again (23)",
+        "tags": [
+          "Reversion"
+        ],
+        "was": [
+          "patch-reverts"
+        ]
+      },
+      {
+        "name": "north-knuckle-hitstop",
+        "preset": "north-knuckle-hitstop",
+        "label": "North Knuckle hitstop",
+        "title": "North Knuckle has its older, longer hitstop",
+        "tags": [
+          "Reversion"
+        ],
+        "was": [
+          "patch-reverts"
+        ]
+      },
+      {
+        "name": "meteor-strike-freeze",
+        "preset": "meteor-strike-freeze",
+        "label": "Meteor Strike freeze",
+        "title": "Meteor Strike freezes the opponent 1 frame less after the flash"
+      },
+      {
+        "name": "free-star-cancel",
+        "preset": "free-star-cancel",
+        "label": "Free star cancels",
+        "title": "LP+LK right after the last active frame of s.F+HP or j.HK star cancels for free",
+        "base": true
+      },
+      {
+        "name": "beam-aim",
+        "preset": "beam-aim",
+        "label": "Aimed air Sagan Beam",
+        "title": "Air Sagan Beam is aimed with the direction held as the charge ends; hold a punch to turn it while it fires",
+        "base": true,
+        "script": "SkugShadowRotation"
+      },
+      {
+        "name": "star-bar",
+        "preset": "star-bar",
+        "label": "Star Bar",
+        "title": "Annie pays for star cancels from a bar of her own: half for most moves, all of it for Destruction Pillar and Meteor Strike. Star Power fills it",
+        "default": false,
+        "script": "SkugStarBar",
+        "tags": [
+          "Rework"
+        ]
+      },
+      {
+        "name": "divekick",
+        "preset": "divekick",
+        "label": "Divekick buff",
+        "title": "Divekick (air 236K) has 3 frames more blockstun, and can be air dashed twice as soon after it hits or is blocked",
+        "default": false,
+        "tags": [
+          "Extra buff"
+        ]
+      }
+    ]
+  },
+  "system": {
+    "luaMods": [
+      {
+        "file": "undizzy_drain.lua",
+        "name": "SkugMovesSystem",
+        "switch": "negative-undizzy-drain",
+        "label": "Negative undizzy drains gradually",
+        "title": "Negative undizzy goes back to 0 at the normal rate instead of at once"
+      },
+      {
+        "file": "undizzy_display.lua",
+        "name": "SkugUndizzyDisplay",
+        "switch": "undizzy-display",
+        "label": "Undizzy display",
+        "title": "Shows the opponent's undizzy under the HITS counter"
+      },
+      {
+        "file": "reverse_directions.lua",
+        "name": "SkugReverseDirections"
+      },
+      {
+        "file": "shadow_rotation.lua",
+        "name": "SkugShadowRotation"
+      },
+      {
+        "file": "star_bar.lua",
+        "name": "SkugStarBar"
+      }
+    ],
+    "changes": [
+      {
+        "name": "snapback-undizzy",
+        "preset": "snapback-undizzy",
+        "label": "Snapbacks remove 130 undizzy",
+        "title": "Snapbacks remove 130 undizzy when they connect and add none"
+      },
+      {
+        "name": "tech-negative-undizzy",
+        "preset": "tech-negative-undizzy",
+        "label": "Ground techs keep negative undizzy",
+        "title": "Ground techs no longer halve negative undizzy",
+        "needs": [
+          {
+            "with": "negative-undizzy-drain",
+            "stock": true,
+            "reason": "Without that patch, the stock game sets negative undizzy to 0 when the combo ends, so there is none left to keep."
+          }
+        ]
+      }
+    ]
+  }
+}

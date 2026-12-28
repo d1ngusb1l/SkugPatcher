@@ -1,0 +1,8 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "valentine",
+  "kind": "mortuary-drop",
+  "description": "Mid hitgrab with 15% less slam damage. Follow the victim, cancel into air normals and lock air Bypass until landing. Confirmed in Training for grounded victims. Also grabs airborne victims on point and assist, same contact codes as her Operation_GrabAttempt hitgrab. Confirmed in Training.",
+  "foitSha256": "66e0a28e90df946836a95c837789cb00cf53d9e7f9e158ee49709dda6b5a593f"
+}

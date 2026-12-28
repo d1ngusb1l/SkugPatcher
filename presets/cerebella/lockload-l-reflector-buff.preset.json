@@ -1,0 +1,17 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "cerebella",
+  "kind": "move-buff",
+  "description": "Finishing a whole L Lock 'n' Load (236LP, whiff or hit, no cancel before the last frame of RushPunch_End) arms a buff, like a taunt buff. The next Diamond Reflector (s.Reflect) goes straight to its flick (Reflect_Success), which fires the diamond, without needing a projectile to reflect. Using it, or a real reflect, spends the buff. Runner test only, not in the SkugMoves package.",
+  "sourceVariable": 153,
+  "buffVariable": 154,
+  "sources": [
+    {"state": "s.RushPunch_L", "value": 1},
+    {"state": "s.RushPunch_M", "value": 0},
+    {"state": "s.RushPunch_H", "value": 0}
+  ],
+  "arm": {"state": "RushPunch_End", "frame": 4},
+  "trigger": {"state": "s.Reflect", "target": "Reflect_Success", "before": "Reflect_Success"},
+  "consume": {"state": "Reflect_Success", "frame": 0}
+}

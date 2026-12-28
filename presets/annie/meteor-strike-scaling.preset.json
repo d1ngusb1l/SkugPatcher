@@ -1,0 +1,33 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "annie",
+  "kind": "annie-reverts",
+  "description": "Meteor Strike uses its 70% scaling limit on point after a DHC too (50%).",
+  "foitSha256": "28042e31ca999130d466522f117e7bef87f744c334731cf34d88ed8485ba35f7",
+  "constants": [
+    {
+      "note": "Meteor Strike: the DHC scaling limit joins the 70% used on point",
+      "state": "s.MeteorRight",
+      "frame": 19,
+      "slots": [
+        0,
+        1
+      ],
+      "expression": [
+        15,
+        0.5,
+        [
+          129,
+          168
+        ],
+        [
+          1,
+          159
+        ]
+      ],
+      "operand": "left",
+      "value": 0.7
+    }
+  ]
+}

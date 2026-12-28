@@ -1,0 +1,10 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "double",
+  "kind": "hit-tweaks",
+  "description": "M Luscious Luger (236MP): the bullet deals 4 frames less blockstun (25 -> 21). Child 51 Branch frame 0 part 2 is the M-only hit (tests v168 == 1); hitstun is unchanged.",
+  "hits": [
+    {"child": 51, "state": "Branch", "frame": 0, "part": 2, "stockBlockstun": 25, "blockstunDelta": -4}
+  ]
+}

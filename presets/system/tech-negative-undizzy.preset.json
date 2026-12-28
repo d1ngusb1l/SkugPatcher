@@ -1,0 +1,8 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "*",
+  "kind": "tech-negative-undizzy",
+  "description": "Ground techs still halve undizzy above 0, but leave negative undizzy as it is.",
+  "states": ["Tech_Faceup_Fwd", "Tech_Faceup_Back", "Tech_Facedown_Fwd", "Tech_Facedown_Back"]
+}

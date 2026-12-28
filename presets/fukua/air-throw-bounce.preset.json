@@ -1,0 +1,68 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "fukua",
+  "kind": "frame-tweaks",
+  "description": "Air throw bounces the opponent low off the ground, close to Fukua and without using the OTG, so she can land and combo. The release writes reaction 20 (floor bounce at half the landing speed) instead of 9 (sliding knockdown) and a speed of 1 away instead of 15. The drop speed (25 down), damage and scaling are stock. Her recovery after the throw is 7 ticks instead of 20, because the opponent is back on the ground at tick 50.",
+  "constants": [
+    {
+      "destinationKind": 65,
+      "state": "j.ThrowSuccess",
+      "frame": 19,
+      "part": 0,
+      "opcode": 1,
+      "destination": 93,
+      "operand": "left",
+      "stock": 9,
+      "value": 20
+    },
+    {
+      "destinationKind": 65,
+      "state": "j.ThrowSuccess",
+      "frame": 19,
+      "part": 0,
+      "opcode": 1,
+      "destination": 158,
+      "operand": "left",
+      "stock": -15,
+      "value": -1
+    }
+  ],
+  "durations": [
+    {
+      "state": "j.ThrowRecovery",
+      "frame": 1,
+      "part": 0,
+      "stock": 5,
+      "value": 2
+    },
+    {
+      "state": "j.ThrowRecovery",
+      "frame": 2,
+      "part": 0,
+      "stock": 5,
+      "value": 2
+    },
+    {
+      "state": "j.ThrowRecovery",
+      "frame": 3,
+      "part": 0,
+      "stock": 4,
+      "value": 1
+    },
+    {
+      "state": "j.ThrowRecovery",
+      "frame": 4,
+      "part": 0,
+      "stock": 3,
+      "value": 1
+    },
+    {
+      "state": "j.ThrowRecovery",
+      "frame": 5,
+      "part": 0,
+      "stock": 3,
+      "value": 1
+    }
+  ]
+}

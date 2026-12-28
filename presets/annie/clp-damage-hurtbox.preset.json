@@ -1,0 +1,199 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "annie",
+  "kind": "annie-reverts",
+  "description": "cLP deals 300 damage per hit again (150), and its first hit has the older, smaller hurtbox.",
+  "foitSha256": "28042e31ca999130d466522f117e7bef87f744c334731cf34d88ed8485ba35f7",
+  "fields": [
+    {
+      "note": "cLP first hit",
+      "state": "c.WP",
+      "frame": 7,
+      "part": 0,
+      "field": "damage",
+      "stock": 150,
+      "value": 300
+    },
+    {
+      "note": "cLP second hit",
+      "state": "c.WP_2nd",
+      "frame": 3,
+      "part": 0,
+      "field": "damage",
+      "stock": 150,
+      "value": 300
+    }
+  ],
+  "boxes": [
+    {
+      "state": "c.WP",
+      "sprite": 248,
+      "frames": 3,
+      "group": 1,
+      "stock": [
+        [
+          -66,
+          6,
+          -81,
+          82
+        ],
+        [
+          -140,
+          -99,
+          -63,
+          7
+        ],
+        [
+          -175,
+          -117,
+          -9,
+          67
+        ],
+        [
+          -127,
+          13,
+          -47,
+          69
+        ]
+      ],
+      "value": [
+        [
+          -66,
+          6,
+          -81,
+          82
+        ],
+        [
+          -140,
+          -99,
+          -63,
+          7
+        ],
+        [
+          -127,
+          13,
+          -47,
+          69
+        ]
+      ],
+      "note": "cLP first hit: hurtbox without the added arm boxes; the second hit shares sprites 249 and 250 and keeps them"
+    },
+    {
+      "state": "c.WP",
+      "sprite": 249,
+      "frames": 1,
+      "group": 1,
+      "stock": [
+        [
+          -137,
+          -91,
+          -70,
+          -27
+        ],
+        [
+          -148,
+          -124,
+          16,
+          52
+        ],
+        [
+          -129,
+          14,
+          -57,
+          40
+        ],
+        [
+          -88,
+          14,
+          21,
+          66
+        ],
+        [
+          -190,
+          -132,
+          -49,
+          27
+        ]
+      ],
+      "value": [
+        [
+          -137,
+          -91,
+          -70,
+          -27
+        ],
+        [
+          -129,
+          14,
+          -57,
+          40
+        ],
+        [
+          -88,
+          14,
+          21,
+          66
+        ]
+      ]
+    },
+    {
+      "state": "c.WP",
+      "sprite": 250,
+      "frames": 2,
+      "group": 1,
+      "stock": [
+        [
+          -137,
+          -91,
+          -70,
+          -27
+        ],
+        [
+          -148,
+          -124,
+          16,
+          60
+        ],
+        [
+          -129,
+          14,
+          -57,
+          40
+        ],
+        [
+          -190,
+          -132,
+          -37,
+          39
+        ],
+        [
+          -88,
+          14,
+          21,
+          66
+        ]
+      ],
+      "value": [
+        [
+          -137,
+          -91,
+          -70,
+          -27
+        ],
+        [
+          -129,
+          14,
+          -57,
+          40
+        ],
+        [
+          -88,
+          14,
+          21,
+          66
+        ]
+      ]
+    }
+  ]
+}

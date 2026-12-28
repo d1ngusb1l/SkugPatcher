@@ -1,0 +1,35 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "umbrella",
+  "kind": "umbrella-rebalance-pass",
+  "description": "Bobblin Bubble caps starter scaling at 0.75. Ravenous M Bobblin leaves a puddle.",
+  "foitSha256": "00eaf6d0da8205a5babdbc400062ff7192c0c6ac6f87d31a926704dd0618686b",
+  "bubbleStarterScaling": {
+    "enabled": true,
+    "reference": {
+      "character": "fukua",
+      "entity": "FukuaFireball",
+      "state": "Fireball",
+      "part": 6,
+      "cap": 0.75,
+      "note": "Fukua's fireball and Double's ricochet (#51) cap starter scaling at 0.75 with v83 = min(v83, 0.75)"
+    },
+    "hits": [
+      {
+        "entity": "Bubble_Bobblin",
+        "state": "Bobblin_Explode"
+      }
+    ]
+  },
+  "ravenousMBubblePuddle": {
+    "enabled": true,
+    "modeVariable": 124,
+    "hitState": "Bobblin_Explode",
+    "latch": 168,
+    "puddleSource": {
+      "state": "Bobblin_Bubble_Jump_Pop",
+      "frame": 4
+    }
+  }
+}

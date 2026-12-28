@@ -1,0 +1,16 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "double",
+  "kind": "fridge",
+  "description": "H Item Crash grows upward from the floor. Pause once on counter hit or when the overhead catches low guard. No meter cost or DHC window.",
+  "foitSha256": "373db4a424417e95c008ac6b279fc7c108f6e1367f0588e4ef548a54804d7a60",
+  "scale": 1.25,
+  "pauseTicks": 120,
+  "scaleBody": true,
+  "startup": "j.AirDrop_H",
+  "fall": "AirDrop_H_Fall",
+  "land": "AirDrop_H_Land",
+  "sprites": [498, 499, 500],
+  "stockAttack": [[-246, -155, -127, 107], [-159, -70, -121, 107], [-76, 7, -112, 107]]
+}

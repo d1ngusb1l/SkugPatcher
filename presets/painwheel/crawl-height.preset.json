@@ -1,0 +1,16 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "painwheel",
+  "kind": "painwheel",
+  "description": "Death Crawl hitbox reaches 12 pixels higher, with a new hitbox in front of and behind the highest one, 30 pixels above it and 85 pixels long. While it hits, her lowest hurtbox ends 55 pixels higher.",
+  "feature": "crawl-height",
+  "up": 12,
+  "foitSha256": "270cb83c57162c80bd0c9d070645dc9e85ff8ea12f21222aad845cbe7d7606af",
+  "sideBox": [
+    30,
+    112,
+    85
+  ],
+  "raiseHurt": 55
+}

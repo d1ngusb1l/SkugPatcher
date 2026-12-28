@@ -1,0 +1,16 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "fukua",
+  "kind": "hit-tweaks",
+  "description": "5HP deals 4 more ticks of blockstun (16 to 20), so -11 becomes -7 on block.",
+  "hits": [
+    {
+      "state": "s.Fierce",
+      "frame": 8,
+      "part": 0,
+      "stockBlockstun": 16,
+      "blockstunDelta": 4
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "filia",
+  "kind": "frame-tweaks",
+  "description": "s.HK recovers 3 ticks sooner.",
+  "durations": [
+    {"state": "s.RH", "frame": 19, "part": 0, "stock": 6, "value": 3}
+  ]
+}

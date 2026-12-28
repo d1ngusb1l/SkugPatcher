@@ -1,0 +1,9 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "filia",
+  "kind": "filia-air",
+  "description": "j.HK is overhead until she air dashes. Confirmed in Training as part of air-options.",
+  "foitSha256": "8da69291f2bdf5c38be5f74e12443351698f2441bbdf1fbe69195a7ea86f4d25",
+  "overhead": true
+}

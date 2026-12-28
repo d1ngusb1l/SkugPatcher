@@ -1,0 +1,14 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "cerebella",
+  "kind": "cerebella",
+  "description": "Diamond Reflector's whiff animation touches the opponent from tick 12 for 4 ticks: 455 by 30 pixels at the diamond's height, 1 damage and no reaction, so it cannot interrupt or counterhit. Confirmed in the game.",
+  "feature": "reflector-hit",
+  "foitSha256": "ff9fd46bbb5c4d81a6f196ec311db9787fadd0ab9c3a4ad1ae10dd53b363492c",
+  "box": [-277, -247, 0, 455],
+  "startup": 12,
+  "active": 4,
+  "damage": 1,
+  "contact": 4
+}

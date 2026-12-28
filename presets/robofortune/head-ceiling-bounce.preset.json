@@ -1,0 +1,13 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "robofortune",
+  "kind": "head-ceiling-bounce",
+  "description": "2HK with three heads out: the new head's hit ceiling bounces the opponent like Black Dahlia's 236HP with buckshot. With fewer heads, and on block, it is stock. Damage and hitstop are the head's own.",
+  "foitSha256": "0550f88e2f834a68879be52775e1910841f47203c6a8aeceff8cf05824212aa6",
+  "headsOut": 3,
+  "reaction": 22,
+  "launch": 60,
+  "push": -14,
+  "airHint": "0a991054"
+}

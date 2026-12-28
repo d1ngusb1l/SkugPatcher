@@ -1,0 +1,21 @@
+#include <windows.h>
+#include "../version.h"
+1 RT_MANIFEST "patch_window.manifest"
+1 VERSIONINFO
+FILEVERSION MOD_VERSION,0,0,0
+PRODUCTVERSION MOD_VERSION,0,0,0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+{
+  BLOCK "StringFileInfo" { BLOCK "040904B0" {
+    VALUE "CompanyName", "d1ngusb1l"
+    VALUE "FileDescription", "SkugMoves patch window"
+    VALUE "FileVersion", VERSION_TEXT(MOD_VERSION)
+    VALUE "InternalName", "PatchWindow"
+    VALUE "LegalCopyright", "Copyright (C) 2026 d1ngusb1l"
+    VALUE "OriginalFilename", "PatchWindow.exe"
+    VALUE "ProductName", "SkugMoves for Skullgirls 2nd Encore"
+    VALUE "ProductVersion", VERSION_TEXT(MOD_VERSION)
+  } }
+  BLOCK "VarFileInfo" { VALUE "Translation", 0x409, 1200 }
+}

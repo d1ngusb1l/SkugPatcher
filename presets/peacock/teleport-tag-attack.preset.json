@@ -1,0 +1,8 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "peacock",
+  "kind": "teleport-tag-attack",
+  "description": "L Teleport (214LK) no longer moves her back: she plays the normal teleport entry, clears j.HK Avery and does her tag attack on the spot, with the damage and timing of the unused teleport version left in the game (950 damage). It counts as her teleport special for the infinite prevention and undizzy. Teleporting out of the bomb special with 214LK is stock.",
+  "foitSha256": "deed094c9012d612ec9328703b220e43a2ca0ea1b9e7beffe85304ca87c81807"
+}

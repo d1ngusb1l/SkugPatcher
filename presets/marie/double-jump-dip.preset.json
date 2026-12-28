@@ -1,0 +1,31 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "marie",
+  "kind": "double-jump-dip",
+  "description": "Marie's double jump dips before it rises, with eased steps. Air normals can cancel the dip, and a cancel keeps the current vertical speed and the sideways speed she had when she started the double jump, unless the double jump goes the opposite way: then she takes its normal sideways speed instead.",
+  "foitSha256": "420c2b4a2d05e10d5dc0e1f92ac3701770c1d7e6b36eaa23423ea9d1841b36b5",
+  "flashFrom": "s.Twirl_H",
+  "flashFrame": 0,
+  "flashOffset": [-25, -233],
+  "flashAnchor": "202f290d",
+  "finishAfterCancel": true,
+  "flashSounds": ["6d547324"],
+  "flashOwnerTag": "12f53b6d",
+  "dip": {
+    "state": "DoubleJump_ForReal",
+    "frames": [2, 3, 4, 5],
+    "ticksPerFrame": 3,
+    "steps": [10, 20, 20, 10],
+    "carrySideways": true,
+    "reverseCancelsMomentum": true,
+    "firstTickSpeed": null
+  },
+  "rise": {
+    "speed": 31.5
+  },
+  "cancels": {
+    "from": "DoubleJumpRise_N",
+    "moves": ["j.LP", "j.LK", "j.MP", "j.MK", "j.HP", "j.HK"]
+  }
+}

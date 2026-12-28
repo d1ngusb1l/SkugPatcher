@@ -1,0 +1,19 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "annie",
+  "kind": "annie-reverts",
+  "description": "cHP deals 1200 damage again (1000).",
+  "foitSha256": "28042e31ca999130d466522f117e7bef87f744c334731cf34d88ed8485ba35f7",
+  "fields": [
+    {
+      "note": "cHP damage",
+      "state": "c.HP",
+      "frame": 13,
+      "part": 0,
+      "field": "damage",
+      "stock": 1000,
+      "value": 1200
+    }
+  ]
+}

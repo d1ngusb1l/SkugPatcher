@@ -1,0 +1,19 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "cerebella",
+  "kind": "cerebella",
+  "description": "Scribble Cat is a projectile with a 100 by 100 box and one hit with the stun of Item Crash H's first hit. After a taunt, Diamond Dynamo's last hit sends one after the opponent and spends the taunt, unless it is blocked or misses. Holding HP as that hit comes out sends none and keeps the taunt. In the corner it flies back first, waits and walks in. hit is that first hit as authored, but blockable high or low. The rest is confirmed in the game.",
+  "feature": "cat-projectile",
+  "foitSha256": "ff9fd46bbb5c4d81a6f196ec311db9787fadd0ab9c3a4ad1ae10dd53b363492c",
+  "box": [-100, 0, -50, 50],
+  "hit": "370000000000032602640000555555400a00de9a90857c01020102",
+  "blockstun": 22,
+  "launch": [0, 22],
+  "push": -16,
+  "spawn": [-100, -200],
+  "chase": [8, 14],
+  "arrive": 84,
+  "drift": 293,
+  "cornerSpawn": [230, -200]
+}

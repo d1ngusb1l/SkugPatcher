@@ -1,0 +1,11 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "parasoul",
+  "kind": "float-down",
+  "foitSha256": "000b9114756f26bba973ef90f72fb585ad39db1175717e0144f496fedfbc9fd2",
+  "description": "Hold down or either down diagonal during held j.MK to descend while steering.",
+  "acceleration": 1.5,
+  "braking": 1.5,
+  "maxFallSpeed": 32
+}

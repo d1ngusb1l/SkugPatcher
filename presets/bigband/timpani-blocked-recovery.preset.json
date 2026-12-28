@@ -1,0 +1,16 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "bigband",
+  "kind": "frame-tweaks",
+  "description": "Undo the May 2024 Tympani Drive nerf that added 6 frames of recovery when it is blocked. j.Timpani_End frames 4, 8, 10, 12, 13 and 14 each have a part that runs only after a block (flag r32[5]) and lasts 4 ticks instead of 3; set those parts to 3 like the unblocked ones.",
+  "durations": [
+    {"note": "Blocked-only parts: 4 ticks each (6 frames x +1 = +6F). Unblocked parts are 3.",
+     "state": "j.Timpani_End", "frame": 4, "part": 1, "stock": 4, "value": 3},
+    {"state": "j.Timpani_End", "frame": 8, "part": 1, "stock": 4, "value": 3},
+    {"state": "j.Timpani_End", "frame": 10, "part": 1, "stock": 4, "value": 3},
+    {"state": "j.Timpani_End", "frame": 12, "part": 1, "stock": 4, "value": 3},
+    {"state": "j.Timpani_End", "frame": 13, "part": 1, "stock": 4, "value": 3},
+    {"state": "j.Timpani_End", "frame": 14, "part": 1, "stock": 4, "value": 3}
+  ]
+}

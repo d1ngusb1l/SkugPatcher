@@ -1,0 +1,58 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "cerebella",
+  "kind": "frame-tweaks",
+  "description": "A successful Grab Bag recovers 10 ticks sooner: the frames after she lands from the slam last 24 ticks instead of 34. The slam and the opponent's bounce are stock.",
+  "foitSha256": "ff9fd46bbb5c4d81a6f196ec311db9787fadd0ab9c3a4ad1ae10dd53b363492c",
+  "durations": [
+    {
+      "state": "GrabBag_Catch_Land",
+      "frame": 26,
+      "stock": 4,
+      "value": 3
+    },
+    {
+      "state": "GrabBag_Catch_Land",
+      "frame": 27,
+      "stock": 4,
+      "value": 3
+    },
+    {
+      "state": "GrabBag_Catch_Land",
+      "frame": 28,
+      "stock": 4,
+      "value": 3
+    },
+    {
+      "state": "GrabBag_Catch_Land",
+      "frame": 29,
+      "stock": 3,
+      "value": 2
+    },
+    {
+      "state": "GrabBag_Catch_Land",
+      "frame": 30,
+      "stock": 4,
+      "value": 3
+    },
+    {
+      "state": "GrabBag_Catch_Land",
+      "frame": 31,
+      "stock": 5,
+      "value": 3
+    },
+    {
+      "state": "GrabBag_Catch_Land",
+      "frame": 32,
+      "stock": 6,
+      "value": 4
+    },
+    {
+      "state": "GrabBag_Catch_Land",
+      "frame": 33,
+      "stock": 4,
+      "value": 3
+    }
+  ]
+}

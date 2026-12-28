@@ -1,0 +1,9 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "painwheel",
+  "kind": "painwheel",
+  "description": "The grab of her tag in can no longer be teched. In stock that only holds during a combo or Hatred Install.",
+  "feature": "tag-in-grab",
+  "foitSha256": "270cb83c57162c80bd0c9d070645dc9e85ff8ea12f21222aad845cbe7d7606af"
+}

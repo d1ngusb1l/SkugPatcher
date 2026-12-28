@@ -1,0 +1,9 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "blackdahlia",
+  "kind": "assist-c4-damage",
+  "description": "C4 stuck to a teammate does its full damage when it goes off, whatever the combo's damage scaling. C4 on the opponent or on the floor is unchanged.",
+  "foitSha256": "a91af68c3045e8f74d8ce95d292ef29fefc9b5bf1ecf819ceeb585e6697c73e5",
+  "scale": 1
+}

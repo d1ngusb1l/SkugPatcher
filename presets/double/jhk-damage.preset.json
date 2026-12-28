@@ -1,0 +1,11 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "double",
+  "kind": "hit-tweaks",
+  "description": "j.HK does 10% less damage: the kick (900 -> 810) and the extra hit it spawns (child 49, 450 -> 405).",
+  "hits": [
+    {"state": "j.HK", "frame": 4, "part": 0, "stockDamage": 900, "damageScale": 0.9},
+    {"child": 49, "state": "Loop", "part": 0, "stockDamage": 450, "damageScale": 0.9}
+  ]
+}

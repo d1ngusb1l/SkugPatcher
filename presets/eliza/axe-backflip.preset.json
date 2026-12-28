@@ -1,0 +1,11 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "eliza",
+  "kind": "transition-tweaks",
+  "description": "Undo the May 2024 change that stopped Sekhem Rebound (Sekhmet's backflip) from following a blocked grounded H (axe). The axe's backflip cancels went to Sekh_Backflip_Start_Hit_Only with a hit-only test (v1, not block); give them the target and contact test (v3 != 0, hit or block) that sL / sM use. Axe damage is unchanged.",
+  "retargets": [
+    {"state": "s.Sek_Axe_ForReal", "target": "Sekh_Backflip_Start_Hit_Only", "newTarget": "Sekh_Backflip_Start", "testsFrom": "s.Sek_Stab_ForReal"},
+    {"state": "s.Sek_Axe_End", "target": "Sekh_Backflip_Start_Hit_Only", "newTarget": "Sekh_Backflip_Start", "testsFrom": "s.Sek_Stab_ForReal"}
+  ]
+}

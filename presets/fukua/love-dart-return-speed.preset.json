@@ -1,0 +1,22 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "fukua",
+  "kind": "frame-tweaks",
+  "description": "Love Dart flies back to Fukua 15% faster. The dart's homing loop (FukuaFireball Fireball_Return_Loop frames 1-4) recomputes its velocity each frame: speed caps 30 (x) / 27 (y), target-speed caps 32 and the per-frame turn/acceleration step 1 all go up 15%.",
+  "scaleConstants": [
+    {"entity": "FukuaFireball", "state": "Fireball_Return_Loop", "frames": [1, 2, 3, 4], "part": 0, "factor": 1.15,
+     "match": [
+       {"opcode": 11, "destination": 168, "operand": "right", "stock": -1, "count": 2},
+       {"opcode": 12, "destination": 168, "operand": "right", "stock": 1, "count": 2},
+       {"opcode": 11, "destination": 124, "operand": "right", "stock": -30, "count": 1},
+       {"opcode": 12, "destination": 124, "operand": "right", "stock": 30, "count": 1},
+       {"opcode": 11, "destination": 125, "operand": "right", "stock": -27, "count": 1},
+       {"opcode": 12, "destination": 125, "operand": "right", "stock": 27, "count": 1},
+       {"opcode": 11, "destination": 175, "operand": "right", "stock": -32, "count": 1},
+       {"opcode": 12, "destination": 175, "operand": "right", "stock": 32, "count": 1},
+       {"opcode": 11, "destination": 176, "operand": "right", "stock": -32, "count": 1},
+       {"opcode": 12, "destination": 176, "operand": "right", "stock": 32, "count": 1}
+     ]}
+  ]
+}

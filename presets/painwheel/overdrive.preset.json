@@ -1,0 +1,12 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "painwheel",
+  "kind": "painwheel",
+  "description": "Buer Overdrive: invulnerable through the first two active frames, opponent freeze 6 instead of 5 frames, 10% more damage.",
+  "feature": "overdrive",
+  "damageScale": 1.1,
+  "safeTicks": 2,
+  "freeze": 6,
+  "foitSha256": "270cb83c57162c80bd0c9d070645dc9e85ff8ea12f21222aad845cbe7d7606af"
+}

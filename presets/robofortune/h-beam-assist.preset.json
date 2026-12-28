@@ -1,0 +1,74 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "robofortune",
+  "kind": "frame-tweaks",
+  "description": "H Beam assist: no 4-hit cap (6 hits up close, same as on point) and no extra 26F assist recovery, as before the 2024 patches.",
+  "constants": [
+    {
+      "note": "H Beam: the beam's hit window is 35 ticks on point and was cut to 20 (4 hits) when Robo is an assist (owner v27 = 0). Give the assist the point value.",
+      "entity": "RoboLaserBeamM",
+      "state": "s.Laser_Beam_H",
+      "frame": 2,
+      "part": 0,
+      "opcode": 15,
+      "destination": 129,
+      "operand": "left",
+      "stock": 20,
+      "value": 35
+    }
+  ],
+  "durations": [
+    {
+      "note": "s.Laser_H recovery: on point frames 21 and 22 end after 1 tick (a point-only part advances them); as an assist they ran 3 and 16 ticks.",
+      "state": "s.Laser_H",
+      "frame": 21,
+      "part": 0,
+      "stock": 3,
+      "value": 1
+    },
+    {
+      "state": "s.Laser_H",
+      "frame": 22,
+      "part": 0,
+      "stock": 16,
+      "value": 1
+    },
+    {
+      "note": "Assist-only parts (v27 = 0) that held the last recovery frames longer than on point: set them to the point lengths.",
+      "state": "s.Laser_H",
+      "frame": 24,
+      "part": 1,
+      "stock": 4,
+      "value": 2
+    },
+    {
+      "state": "s.Laser_H",
+      "frame": 26,
+      "part": 1,
+      "stock": 4,
+      "value": 3
+    },
+    {
+      "state": "s.Laser_H",
+      "frame": 27,
+      "part": 1,
+      "stock": 4,
+      "value": 3
+    },
+    {
+      "state": "s.Laser_H",
+      "frame": 28,
+      "part": 1,
+      "stock": 4,
+      "value": 3
+    },
+    {
+      "state": "s.Laser_H",
+      "frame": 29,
+      "part": 1,
+      "stock": 5,
+      "value": 3
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "umbrella",
+  "kind": "umbrella-rebalance-pass",
+  "description": "Tongue Twister damage x0.45.",
+  "foitSha256": "00eaf6d0da8205a5babdbc400062ff7192c0c6ac6f87d31a926704dd0618686b",
+  "grinderTwisterDamage": {
+    "enabled": true,
+    "scale": 0.45,
+    "hitStates": [
+      "s.BiteGrab"
+    ],
+    "hitStatePrefixes": [
+      "BiteGrab_"
+    ],
+    "scriptStates": [
+      "BiteGrab_Success_Chew_Loop"
+    ]
+  }
+}

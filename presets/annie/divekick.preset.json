@@ -1,0 +1,17 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "annie",
+  "kind": "divekick",
+  "description": "Divekick (Re-Entry, air 236K): 3 frames more blockstun on every version (17 -> 20, landing hit of the Star Power one 14 -> 17), and after it touches the opponent the air dash and air backdash open 4 ticks after the hitstop instead of 9.",
+  "foitSha256": "28042e31ca999130d466522f117e7bef87f744c334731cf34d88ed8485ba35f7",
+  "dashAfter": 4,
+  "hits": [
+    {"state": "ReEntry", "frame": 11, "part": 0, "stockBlockstun": 17, "blockstunDelta": 3},
+    {"state": "ReEntry", "frame": 11, "part": 1, "stockBlockstun": 17, "blockstunDelta": 3},
+    {"state": "ReEntry", "frame": 11, "part": 2, "stockBlockstun": 17, "blockstunDelta": 3},
+    {"state": "ReEntry", "frame": 11, "part": 3, "stockBlockstun": 17, "blockstunDelta": 3},
+    {"state": "ReEntry", "frame": 11, "part": 4, "stockBlockstun": 17, "blockstunDelta": 3},
+    {"state": "ReEntry_Land", "frame": 0, "part": 1, "stockBlockstun": 14, "blockstunDelta": 3}
+  ]
+}

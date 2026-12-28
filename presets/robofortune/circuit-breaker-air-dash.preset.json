@@ -1,0 +1,15 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "robofortune",
+  "kind": "frame-tweaks",
+  "description": "Circuit Breaker air dash: allowed 5F after jumping again (was raised to 8F).",
+  "variableDefaults": [
+    {
+      "note": "v128 is the air-dash lockout timer, reset to this value at takeoff (Jump_Start frame 5). Air dash exists only in Circuit Breaker.",
+      "variable": 128,
+      "stock": 8,
+      "value": 5
+    }
+  ]
+}

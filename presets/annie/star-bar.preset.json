@@ -1,0 +1,10 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "annie",
+  "kind": "star-bar",
+  "description": "Star Bar: a meter of Annie's own that pays for star cancels, half of it for most moves and all of it for Destruction Pillar and Meteor Strike. It starts empty and fills with the meter she gains from attacking and blocking (2.5 bars of meter fill it) and a little from moving forward. Star Power fills it.",
+  "foitSha256": "28042e31ca999130d466522f117e7bef87f744c334731cf34d88ed8485ba35f7",
+  "meter": 250,
+  "forward": 4
+}

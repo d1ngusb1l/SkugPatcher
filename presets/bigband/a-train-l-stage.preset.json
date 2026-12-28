@@ -1,0 +1,20 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "bigband",
+  "kind": "frame-tweaks",
+  "description": "L Take the A Train raises the combo to stage 2 instead of 3, as throws do, so the next chain is stage 3 instead of 5. Confirmed in Training.",
+  "constants": [
+    {
+      "state": "s.TakeTheATrain_GroundGrab_Success",
+      "frame": 0,
+      "part": 0,
+      "opcode": 1,
+      "destination": 136,
+      "operand": "left",
+      "stock": 3,
+      "value": 2
+    }
+  ],
+  "foitSha256": "6b70ab58d42d8a9a015644f3bd934b093fe6209bdc69058895ebf13f707b38e3"
+}

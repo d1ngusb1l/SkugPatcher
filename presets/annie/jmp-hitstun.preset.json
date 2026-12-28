@@ -1,0 +1,49 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "annie",
+  "kind": "annie-reverts",
+  "description": "jMP deals 25 hitstun to airborne opponents again (23).",
+  "foitSha256": "28042e31ca999130d466522f117e7bef87f744c334731cf34d88ed8485ba35f7",
+  "constants": [
+    {
+      "note": "jMP hitstun against airborne opponents: the authored 25",
+      "state": "j.MP",
+      "frame": null,
+      "part": 0,
+      "slots": [
+        0
+      ],
+      "expression": [
+        1,
+        23,
+        0,
+        [
+          1,
+          53
+        ]
+      ],
+      "operand": "left",
+      "value": 25
+    },
+    {
+      "state": "j.MP",
+      "frame": null,
+      "part": 1,
+      "slots": [
+        0
+      ],
+      "expression": [
+        1,
+        23,
+        0,
+        [
+          1,
+          53
+        ]
+      ],
+      "operand": "left",
+      "value": 25
+    }
+  ]
+}

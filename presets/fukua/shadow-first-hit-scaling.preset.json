@@ -1,0 +1,62 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "fukua",
+  "kind": "frame-tweaks",
+  "description": "The first Shadow to hit in a combo scales it by 0.8 instead of 0.7 (L, H) or 0.75 (M). Later Shadows in the same combo keep their stock values.",
+  "hits": [
+    {
+      "child": 10,
+      "state": "Shadow_Clone_Slide_BeginMoving",
+      "frame": 2,
+      "part": 2,
+      "constants": [
+        {
+          "opcode": 4,
+          "destination": 158,
+          "stock": 0.7,
+          "value": 0.8
+        },
+        {
+          "opcode": 11,
+          "destination": 158,
+          "stock": 0.7,
+          "value": 0.8
+        }
+      ]
+    },
+    {
+      "child": 10,
+      "state": "Shadow_Clone_Chop",
+      "frame": 4,
+      "part": 2,
+      "constants": [
+        {
+          "opcode": 4,
+          "destination": 158,
+          "stock": 0.7,
+          "value": 0.8
+        },
+        {
+          "opcode": 11,
+          "destination": 158,
+          "stock": 0.7,
+          "value": 0.8
+        }
+      ]
+    }
+  ],
+  "constants": [
+    {
+      "child": 10,
+      "state": "Shadow_Clone_CmdThrow_Success",
+      "frame": 11,
+      "part": 0,
+      "opcode": 14,
+      "destination": 176,
+      "operand": "left",
+      "stock": 0.75,
+      "value": 0.8
+    }
+  ]
+}

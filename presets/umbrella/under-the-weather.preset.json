@@ -1,0 +1,28 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "umbrella",
+  "kind": "umbrella-rebalance-pass",
+  "description": "Under the Weather bubbles fall 2.5 times as fast from a higher launch.",
+  "foitSha256": "00eaf6d0da8205a5babdbc400062ff7192c0c6ac6f87d31a926704dd0618686b",
+  "utwFastFall": {
+    "enabled": true,
+    "timeScale": 2.5,
+    "launchScale": 1.15,
+    "bubbleParts": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "terminalAdjustPart": 16
+  }
+}

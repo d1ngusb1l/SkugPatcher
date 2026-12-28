@@ -1,0 +1,25 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "fukua",
+  "kind": "hit-tweaks",
+  "description": "Blown Kiss (236PP; the FukuaFireball child spawned with v176 = 6): its two hits get hitstop 35 on hit (16 -> 35, scale 2.1875); the blocked-only write keeps blockstop at 2 and blockstun is untouched.",
+  "hits": [
+    {
+      "child": 2,
+      "state": "Fireball",
+      "frame": null,
+      "part": 1,
+      "stockHitstop": 16,
+      "hitstopScale": 2.1875
+    },
+    {
+      "child": 2,
+      "state": "Fireball",
+      "frame": null,
+      "part": 3,
+      "stockHitstop": 16,
+      "hitstopScale": 2.1875
+    }
+  ]
+}

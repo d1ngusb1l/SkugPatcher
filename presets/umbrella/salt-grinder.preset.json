@@ -1,0 +1,35 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "umbrella",
+  "kind": "umbrella-rebalance-pass",
+  "description": "Salt Grinder damage x0.45. The last chomp tops the hunger meter off.",
+  "foitSha256": "00eaf6d0da8205a5babdbc400062ff7192c0c6ac6f87d31a926704dd0618686b",
+  "grinderTwisterDamage": {
+    "enabled": true,
+    "scale": 0.45,
+    "hitStates": [
+      "s.BiteHitgrab"
+    ],
+    "hitStatePrefixes": [
+      "BiteHitgrab_"
+    ],
+    "scriptStates": [
+      "BiteHitgrab_Success",
+      "BiteHitgrab_Chomp_Branch"
+    ]
+  },
+  "noChompTopOff": {
+    "enabled": true,
+    "recoveryState": "BiteHitgrab_Recovery",
+    "recoveryFrame": 6,
+    "chompsLeftVariable": 171,
+    "chompsRavenous": 10,
+    "chompsSatiated": 9,
+    "gateVariable": 27,
+    "edgeVariable": 100,
+    "edgeStep": 111,
+    "ravenousFull": 777,
+    "satiatedFull": 223
+  }
+}

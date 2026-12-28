@@ -1,0 +1,9 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "beowulf",
+  "kind": "chair-flight",
+  "description": "Carry the four chair attack boxes onto the first two ticks of the next pose.",
+  "foitSha256": "5302729ad0f055f1c89008c189f69ce2ce167f508ba77e619a889bbe59540411",
+  "extraActiveTicks": 2
+}

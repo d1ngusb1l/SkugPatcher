@@ -1,0 +1,30 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "cerebella",
+  "kind": "frame-tweaks",
+  "description": "Use the quarter-speed floor bounce on both airthrow release frames. Check knockdown in Training.",
+  "foitSha256": "ff9fd46bbb5c4d81a6f196ec311db9787fadd0ab9c3a4ad1ae10dd53b363492c",
+  "constants": [
+    {
+      "state": "j.ThrowSuccess",
+      "frame": 32,
+      "destinationKind": 65,
+      "destination": 93,
+      "opcode": 1,
+      "operand": "left",
+      "stock": 3,
+      "value": 21
+    },
+    {
+      "state": "j.ThrowSuccess",
+      "frame": 33,
+      "destinationKind": 65,
+      "destination": 93,
+      "opcode": 1,
+      "operand": "left",
+      "stock": 3,
+      "value": 21
+    }
+  ]
+}

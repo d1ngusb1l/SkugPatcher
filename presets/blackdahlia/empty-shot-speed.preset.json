@@ -1,0 +1,32 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "blackdahlia",
+  "kind": "empty-shot-speed",
+  "description": "With no rounds loaded, Black Dahlia's 236P gun shots (L, M, H) end after 17 ticks plus the 1-tick ending frame: 18 frames in all, and her air gun shots (L, M, H, including the from-backdash and from-Onslaught versions) end after 14 ticks. The loaded shots are unchanged.",
+  "foitSha256": "a91af68c3045e8f74d8ce95d292ef29fefc9b5bf1ecf819ceeb585e6697c73e5",
+  "states": [
+    "s.GunShot_L",
+    "s.GunShot_M",
+    "s.GunShot_H"
+  ],
+  "emptyTicks": 17,
+  "air": {
+    "states": [
+      "j.GunShot_L",
+      "j.GunShot_L_FromDashBack",
+      "j.GunShot_L_FromOnslaught",
+      "j.GunShot_M",
+      "j.GunShot_M_FromDashBack",
+      "j.GunShot_M_FromOnslaught",
+      "j.GunShot_H",
+      "j.GunShot_H_FromDashBack",
+      "j.GunShot_H_FromOnslaught"
+    ],
+    "emptyTicks": 14,
+    "emptyFlag": [
+      1,
+      169
+    ]
+  }
+}

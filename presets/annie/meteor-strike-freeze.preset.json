@@ -1,0 +1,11 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "annie",
+  "kind": "annie-reverts",
+  "description": "Meteor Strike: 3 ticks of extra opponent freeze after the super flash instead of 4 (none is added to an opponent in hitstun, as in stock).",
+  "foitSha256": "28042e31ca999130d466522f117e7bef87f744c334731cf34d88ed8485ba35f7",
+  "constants": [
+    {"state": "s.MeteorRight", "frame": 17, "part": 1, "expression": [2, [17, 52], 4, [17, 52]], "operand": "right", "value": 3}
+  ]
+}

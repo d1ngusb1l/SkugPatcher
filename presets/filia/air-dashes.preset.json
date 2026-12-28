@@ -1,0 +1,65 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "filia",
+  "kind": "filia-air",
+  "description": "Two air dashes per jump, one once any air attack's hitbox has come out. Confirmed in Training as part of air-options.",
+  "foitSha256": "8da69291f2bdf5c38be5f74e12443351698f2441bbdf1fbe69195a7ea86f4d25",
+  "airDashes": 2,
+  "hitboxFrames": [
+    [
+      "j.Jab",
+      6
+    ],
+    [
+      "j.Short",
+      6
+    ],
+    [
+      "j.Strong",
+      5
+    ],
+    [
+      "j.Fwd",
+      7
+    ],
+    [
+      "j.Fierce",
+      6
+    ],
+    [
+      "j.RH",
+      9
+    ],
+    [
+      "j.Throw",
+      5
+    ],
+    [
+      "j.KaraThrow",
+      5
+    ],
+    [
+      "SpineDash_Loop_Air",
+      1
+    ],
+    [
+      "SpineDash_End_Air",
+      1
+    ],
+    [
+      "j.Roach_Loop",
+      1
+    ],
+    [
+      "j.Roach_End",
+      1
+    ]
+  ],
+  "resets": [
+    "s.TrapJaw_L",
+    "s.TrapJaw_M",
+    "s.TrapJaw_H",
+    "s.Fenrir_Drive"
+  ]
+}

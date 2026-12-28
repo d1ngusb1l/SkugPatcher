@@ -1,0 +1,15 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "marie",
+  "kind": "armor-hits",
+  "description": "H Go Round absorbs two hits on point and retains its stock single hit on assist.",
+  "foitSha256": "420c2b4a2d05e10d5dc0e1f92ac3701770c1d7e6b36eaa23423ea9d1841b36b5",
+  "moves": [
+    {
+      "state": "s.Twirl_H",
+      "hits": 2
+    }
+  ],
+  "pointOnly": true
+}

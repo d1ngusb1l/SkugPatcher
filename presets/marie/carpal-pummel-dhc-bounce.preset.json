@@ -1,0 +1,36 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "marie",
+  "kind": "dhc-bounce",
+  "description": "An early DHC out of 236PP, while the opponent is still sliding, pops them up the way Magnetic Trap does. From bounceUntilFrame on, a DHC leaves the stock hard knockdown.",
+  "foitSha256": "420c2b4a2d05e10d5dc0e1f92ac3701770c1d7e6b36eaa23423ea9d1841b36b5",
+  "super": "s.GiantFist",
+  "dhcState": "DHC_Out",
+  "marker": 176,
+  "markerFrame": 18,
+  "markerValue": 2,
+  "bounceUntilFrame": 24,
+  "victim": {
+    "reaction": 24,
+    "tag": "0x26dcc58c"
+  },
+  "launch": {
+    "reaction": 3,
+    "sideways": -1,
+    "up": 35,
+    "maximumScaling": 0.7
+  },
+  "hit": {
+    "child": "SUPER_FIST",
+    "startState": "Start",
+    "copyFrom": "Fist_Start",
+    "copyFrame": 0,
+    "attackState": "Fist_Loop",
+    "attackFrame": 1,
+    "endState": "End",
+    "newState": "Fist_DHCBounce",
+    "spawnValue": 1145586498,
+    "ticks": 3
+  }
+}

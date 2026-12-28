@@ -1,0 +1,21 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "fukua",
+  "kind": "hit-tweaks",
+  "description": "M Drill (s.DrillRush_M): every hit deals 5 more frames of hitstun (blockstun unchanged).",
+  "hits": [
+    {
+      "state": "s.DrillRush_M",
+      "frame": 9,
+      "part": 1,
+      "hitstunDelta": 5
+    },
+    {
+      "state": "s.DrillRush_M",
+      "frame": 9,
+      "part": 2,
+      "hitstunDelta": 5
+    }
+  ]
+}

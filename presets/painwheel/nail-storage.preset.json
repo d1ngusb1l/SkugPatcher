@@ -1,0 +1,10 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "painwheel",
+  "kind": "painwheel",
+  "description": "Pressing another punch while charging M or H Gae Bolga Stinger cancels into an 11 frame recovery and stores the charge at the stage it had reached. The next held M or H charge releases at once at that stage.",
+  "feature": "nail-storage",
+  "ticks": 11,
+  "foitSha256": "270cb83c57162c80bd0c9d070645dc9e85ff8ea12f21222aad845cbe7d7606af"
+}

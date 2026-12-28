@@ -1,0 +1,26 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "bigband",
+  "kind": "jet-super",
+  "description": "New one-bar super on 214KK: Super-Sonic Jazz flown diagonally upward, with his win pose line. After the flash he pauses for 8 invulnerable frames while the opponent is frozen. Four hits at 90% damage, then he flies off screen and drops back in, open to attack. Confirmed in Training.",
+  "damageScale": 0.9,
+  "climb": [
+    24,
+    32
+  ],
+  "loops": 4,
+  "offscreenTicks": 6,
+  "fall": [
+    70,
+    12,
+    0.14
+  ],
+  "foitSha256": "6b70ab58d42d8a9a015644f3bd934b093fe6209bdc69058895ebf13f707b38e3",
+  "leave": [
+    30,
+    70
+  ],
+  "startup": 4,
+  "pause": 8
+}
