@@ -1,5 +1,7 @@
 # SkugPatcher
 
+slop description - 
+
 Home of **SkugMoves**, a mod for Skullgirls 2nd Encore on Steam. It changes moves for the cast, some system rules and parts of the interface, such as the opponent's undizzy under the hit counter. A window before the game starts lets you choose which changes you want.
 
 This repository also has the patch maker and the tools that build the patches.
