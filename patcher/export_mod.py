@@ -227,6 +227,11 @@ def load_package(path):
     package = json.loads(path.read_text(encoding="utf-8"))
     if package.get("format") != "skug-mod-package" or package.get("version") != 1:
         raise ValueError(f"{path.name}: expected a version 1 skug-mod-package file")
+    return check_package(package)
+
+
+def check_package(package):
+    """Raises ValueError if the changes in a package do not fit together. Returns the package."""
     if not re.fullmatch(r"\w+", package["name"], re.ASCII):
         raise ValueError("The mod name may only use letters, digits and underscores")
     for text in (package["author"], package["description"]):

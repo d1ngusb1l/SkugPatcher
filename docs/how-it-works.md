@@ -59,6 +59,7 @@ If the patch window cannot be shown, the game starts with the saved choice.
 | --- | --- |
 | `mod/` | The scripts and programs that players get |
 | `presets/`, `packages/` | The changes, and the list of those in SkugMoves |
+| `library/` | Packages of patches made after a release. See [Making a package](library.md) |
 | `patcher/` | The Python code that builds them |
 | `tools/` | `foit.py`, which prints, searches and compares fighter files on its own |
 | `tests/` | See [Building](building.md#tests) |

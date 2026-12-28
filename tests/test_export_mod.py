@@ -226,6 +226,9 @@ class PackageTest(unittest.TestCase):
         found = {(path.parent.name, path.name.removesuffix(".preset.json"))
                  for path in (ROOT / "presets").glob("*/*.preset.json")}
         presets.update(("system", change["preset"]) for change in package["system"]["changes"])
+        for path in (ROOT / "library").glob("*/package.json"):
+            presets.update((character, change["preset"]) for character, changes in json.loads(path.read_text(encoding="utf-8"))["changes"].items()
+                           for change in changes if "preset" in change)
         # Keep the inventory exact, including changes pending a separate release.
         self.assertEqual(found - presets, {
             ("blackdahlia", "lvl3-stitched-super"),

@@ -39,6 +39,8 @@ py -3 patcher/export_mod.py GAME patches --patch-files CHARACTER.NAME
 The file fits the package it was built from. Build it again after a change to one of that
 character's `base` changes.
 
+To publish new patches without a new release of the whole mod, see [Making a package](library.md).
+
 ## The package file
 
 `packages/skugmoves.json` lists every change. A change has a `name`, a `preset`, a `label` for the

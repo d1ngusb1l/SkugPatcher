@@ -256,6 +256,9 @@ The file fits the SkugMoves version whose package file you built from. Say which
 it, and make it again if that character's `base` changes are updated. `needs` and `clashes` only know
 the changes in your package file. Two authors' patches can still disagree, so test them together.
 
+To publish patches without a new release of the whole mod, put them in a [library package](library.md)
+instead of `packages/skugmoves.json`.
+
 For online play, both players need the same patches turned on. Different ones desync.
 
 ## 9. Going further

@@ -29,12 +29,17 @@ Only Play starts the game. Closing the window quits.
 
 To update, close the game and unpack the new zip over the old one. Your choices are kept.
 
+## More patches
+
+Patches made after a release are in the [library](library/README.md), as `.patch` files you drop into `mods\SkugMoves\patches`.
+
 ## Playing online
 
 The mod has been played online between people using the same changes. Both players need:
 
 - the same version of the game
 - the same version of SkugMoves
+- the same version of every [library](library/README.md) package they use
 - the same gameplay patches turned on, including any made with the patch maker
 
 One different patch can desync the match, so agree on a set first. The defaults are the easiest one to match.

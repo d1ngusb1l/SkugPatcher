@@ -1,0 +1,32 @@
+# SkugMoves library
+
+New patches for SkugMoves. Everything up to version 15 is in SkugMoves itself. Patches made since then come here, unless they need a new release of the whole mod. A package is only `.patch` files, which you drop into the mod you already have.
+
+The download has every patch of a package. To get a single one, open it from the list and download the file.
+
+<!-- packages: written by library.py -->
+There are no packages yet.
+<!-- end of packages -->
+
+## Install a package
+
+1. Install [SkugMoves](../README.md#install) first, in the version the package was made for.
+2. Close the game.
+3. Put the `.patch` files in `mods\SkugMoves\patches` in the game folder. They have to be directly in that folder, not in a folder of their own.
+4. Start the game. The new patches are marked **New** in the patch window. Tick the ones you want and press **Play**.
+
+To update a package, replace its files with the new ones.
+
+To take a patch out, turn it off in the patch window and press **Play** once. After that you can delete its file from `mods\SkugMoves\patches`.
+
+## Playing online
+
+Both players need the same SkugMoves version, the same version of every package they use, and the same patches turned on. Otherwise the match can desync.
+
+## After a SkugMoves update
+
+Your package files stay where they are. If one doesn't fit the new version, the patch window shows it in red and it stays off. Look here for a new version of the package.
+
+## Add a package
+
+See [Making a package](../docs/library.md).
