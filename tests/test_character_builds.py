@@ -171,7 +171,8 @@ class ModulesTest(unittest.TestCase):
         used = builds.modules_used("character_builds")
         loaded = {name for name, module in sys.modules.items()
                   if Path(getattr(module, "__file__", None) or "/").parent == ROOT / "patcher"}
-        self.assertEqual(loaded - set(used), {"export_mod"})
+        # These two only use what was built; library is loaded when its tests run too.
+        self.assertEqual(loaded - set(used) - {"library"}, {"export_mod"})
 
 
 if __name__ == "__main__":
