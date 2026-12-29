@@ -450,6 +450,14 @@ def stage(reader, source, art_size, patch):
             import fortune_jlk
             output = fortune_jlk.apply(reader, bytes(output), art_size, item["config"])
             continue
+        if isinstance(item, dict) and item.get("kind") == "moveIds":
+            import move_ids
+            output = move_ids.apply(reader, bytes(output), art_size, item["config"])
+            continue
+        if isinstance(item, dict) and item.get("kind") == "slurpArmor":
+            import slurp_armor
+            output = slurp_armor.apply(reader, bytes(output), art_size)
+            continue
         if isinstance(item, dict) and item.get("kind") == "fortuneAssist":
             import fortune_assist
             output = fortune_assist.apply(reader, bytes(output), art_size, item["config"])

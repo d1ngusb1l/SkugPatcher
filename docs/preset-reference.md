@@ -139,7 +139,7 @@ settings to reuse. To find the code of a kind, look it up in `KINDS` in `compile
 | Black Dahlia | `assist-c4-damage`, `barrel-oil-slide`, `barrel-repeat-damage`, `bunny-brigade-236pp`, `empty-shot-speed`, `grounded-backdash`, `lvl3-stitched-super`, `parting-gift-623p`, `reload-kick-select` |
 | Cerebella | `cerebella`, `pummel-horse-assist` |
 | Double | `fridge` |
-| Eliza | `slaughter-wallbounce`, `summon-ex` |
+| Eliza | `move-ids`, `slaughter-wallbounce`, `summon-ex` |
 | Filia | `filia-air` |
 | Marie | `dhc-bounce`, `double-jump-dip` |
 | Ms. Fortune | `fortune-assist`, `fortune-jlk` |
@@ -148,7 +148,7 @@ settings to reuse. To find the code of a kind, look it up in `KINDS` in `compile
 | Peacock | `goodfellows-lenny`, `teleport-tag-attack` |
 | Robo-Fortune | `head-ceiling-bounce` |
 | Squigly | `charge-flames` |
-| Umbrella | `umbrella-rebalance-pass` |
+| Umbrella | `slurp-armor`, `umbrella-rebalance-pass` |
 | Valentine | `mortuary-drop`, `scalpel-countervenom` |
 | Everyone | `snapback-undizzy`, `tech-negative-undizzy` |
 

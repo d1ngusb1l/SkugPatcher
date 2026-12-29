@@ -1,0 +1,12 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "eliza",
+  "kind": "move-ids",
+  "description": "The L, M and H servant summons (236K) each count as their own move for the infinite prevention. L keeps the stock id. The new names are tags that these moves have in the stock game.",
+  "foitSha256": "3d6e176ffc373b8ba09430d26a47a490b055371bb499f7f8ec3c50ea71f88f73",
+  "ids": {
+    "s.ServantSummon_M": {"stock": "SERVANTSUMMON", "value": "SERVANTSUMMON_M"},
+    "s.ServantSummon_H": {"stock": "SERVANTSUMMON", "value": "SERVANTSUMMON_H"}
+  }
+}

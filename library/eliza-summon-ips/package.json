@@ -1,0 +1,20 @@
+{
+  "format": "skug-library-package",
+  "version": 1,
+  "title": "Eliza summon IPS",
+  "description": "Eliza's L, M and H servant summons each count as their own move for the infinite prevention.",
+  "author": "d1ngusb1l",
+  "skugMoves": 15,
+  "changes": {
+    "eliza": [
+      {
+        "name": "summon-ips",
+        "preset": "summon-ips",
+        "label": "Separate summon IPS",
+        "title": "236K: the infinite prevention counts the L, M and H summons as different moves",
+        "default": false,
+        "tags": ["Extra buff"]
+      }
+    ]
+  }
+}

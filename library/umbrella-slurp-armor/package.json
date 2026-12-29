@@ -1,0 +1,20 @@
+{
+  "format": "skug-library-package",
+  "version": 1,
+  "title": "Umbrella Slurp 'n' Slide armor",
+  "description": "While Overstuffed, Umbrella's Slurp 'n' Slide has one hit of armor from its startup through its second active frame.",
+  "author": "d1ngusb1l",
+  "skugMoves": 15,
+  "changes": {
+    "umbrella": [
+      {
+        "name": "slurp-armor",
+        "preset": "slurp-armor",
+        "label": "Overstuffed slide armor",
+        "title": "Overstuffed Slurp 'n' Slide has 1 hit of armor from frame 5 of its startup through its second active frame",
+        "default": false,
+        "tags": ["Extra buff"]
+      }
+    ]
+  }
+}

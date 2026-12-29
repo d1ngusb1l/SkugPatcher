@@ -1,0 +1,8 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "umbrella",
+  "kind": "slurp-armor",
+  "description": "While Overstuffed, Slurp 'n' Slide has one hit of armor from the 5th frame of its startup through its second active frame. It is the armor of her Overstuffed s.HP: full damage, no hitstun.",
+  "foitSha256": "00eaf6d0da8205a5babdbc400062ff7192c0c6ac6f87d31a926704dd0618686b"
+}

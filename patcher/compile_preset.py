@@ -1589,6 +1589,10 @@ import fortune_jlk
 KINDS["fortune-jlk"] = fortune_jlk.compile_jlk
 import fortune_assist
 KINDS["fortune-assist"] = fortune_assist.compile_assist
+import move_ids
+KINDS["move-ids"] = move_ids.compile_ids
+import slurp_armor
+KINDS["slurp-armor"] = slurp_armor.compile_armor
 import robo_heads
 KINDS["head-ceiling-bounce"] = robo_heads.compile_heads
 import eliza_slaughter
