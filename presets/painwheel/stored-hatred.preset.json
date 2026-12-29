@@ -1,0 +1,9 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "painwheel",
+  "kind": "stored-hatred",
+  "description": "While Painwheel has Hatred Guard damage stored, the lightning of a charging Hatred Guard move flashes around her every now and then, without its sound. pauses are the ticks between flashes, used in turn (60 is a second). It goes out when the damage is spent. Only looks change.",
+  "foitSha256": "270cb83c57162c80bd0c9d070645dc9e85ff8ea12f21222aad845cbe7d7606af",
+  "pauses": [80, 130, 100]
+}

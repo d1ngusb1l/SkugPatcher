@@ -1,0 +1,22 @@
+{
+  "format": "skug-library-package",
+  "version": 1,
+  "title": "Painwheel stored hatred",
+  "description": "While Painwheel has Hatred Guard damage stored, the lightning of her charging moves flashes around her every now and then.",
+  "author": "d1ngusb1l",
+  "skugMoves": 15,
+  "changes": {
+    "painwheel": [
+      {
+        "name": "stored-hatred",
+        "preset": "stored-hatred",
+        "label": "Stored hatred lightning",
+        "title": "Lightning flashes around her now and then while Hatred Guard damage is stored",
+        "default": false,
+        "tags": [
+          "Visual"
+        ]
+      }
+    ]
+  }
+}

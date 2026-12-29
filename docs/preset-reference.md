@@ -143,7 +143,7 @@ settings to reuse. To find the code of a kind, look it up in `KINDS` in `compile
 | Filia | `filia-air` |
 | Marie | `dhc-bounce`, `double-jump-dip` |
 | Ms. Fortune | `fortune-jlk` |
-| Painwheel | `painwheel` |
+| Painwheel | `painwheel`, `stored-hatred` |
 | Parasoul | `float-down`, `motor-brigade-grab` |
 | Peacock | `goodfellows-lenny`, `teleport-tag-attack` |
 | Robo-Fortune | `head-ceiling-bounce` |

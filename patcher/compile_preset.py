@@ -1600,6 +1600,8 @@ KINDS["barrel-oil-slide"] = dahlia_barrel.compile_slide
 KINDS["barrel-repeat-damage"] = dahlia_barrel.compile_damage
 import charge_flames
 KINDS["charge-flames"] = charge_flames.compile_flames
+import stored_hatred
+KINDS["stored-hatred"] = stored_hatred.compile_stored
 
 
 

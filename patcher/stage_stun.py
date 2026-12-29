@@ -470,6 +470,10 @@ def stage(reader, source, art_size, patch):
             import charge_flames
             output = charge_flames.apply(reader, bytes(output), art_size, item["config"])
             continue
+        if isinstance(item, dict) and item.get("kind") == "storedHatred":
+            import stored_hatred
+            output = stored_hatred.apply(reader, bytes(output), art_size, item["config"])
+            continue
         if isinstance(item, dict) and item.get("kind") == "elizaSlaughter":
             import eliza_slaughter
             output = eliza_slaughter.apply(reader, bytes(output), art_size, item["config"])
