@@ -93,20 +93,23 @@ Needs `foitSha256`.
 
 | List | Fields | Does |
 | --- | --- | --- |
-| `constants` | `state`, `frame`, `part`, `expression`, `operand`, `value`, optional `slots` | A number in a script. With `slots` (0 air, 1 ground) it is a hit script |
+| `constants` | `state`, `frame`, `part`, `expression`, `operand`, `value`, optional `slots` and `line` | A number in a script. With `slots` (0 air, 1 ground) it is a hit script. `line` picks one of several equal lines |
 | `tests` | `state`, `frame`, `part`, `test`, `opcode` | The comparison in a frame part's condition |
 | `fields` | `state`, `frame`, `part`, `field`, `stock`, `value` | A hit's damage or hitstop |
 | `ticks` | `state`, `frame`, `part`, `stock`, `value` | Length of a part |
 | `removeFrames` | `state`, `frames`: `[frame, sprite, ticks]` | Takes whole frames out |
 | `boxes` | See `annie/clp-damage-hurtbox` | Gives a move its own copy of a sprite with other boxes |
+| `boxLists` | `state`, `sprite`, `group`, `stock`, `value` | All boxes of one group, for a sprite that no other move shows |
 | `hitRecords` | See `annie/north-knuckle-hitstop` | New lines in a hit script |
+| `lines` | `state`, `frame`, `part`, `index`, `records` | New lines in a script, before the stock line `index` |
 
 `expression` is the whole stock line as `[opcode, left, right, destination]`. A plain number is a constant and
-`[1, 53]` is variable 53. So `[14, 8, [1, 7], [1, 53]]` is `if BLOCKED != 0: HITSTUN = 8`. `child` is the
-object's name here, not its number.
+`[1, 53]` is variable 53. So `[14, 8, [1, 7], [1, 53]]` is `if BLOCKED != 0: HITSTUN = 8`. `["owner flag", 14]` is
+the owner's flag 14 and `["name", "bf36596b"]` a name by its hash, which can only be cleared. `child` is the
+object's name, or its number if it has none.
 
 Examples: `annie/chk-recovery` (removes frames), `annie/crescent-cut` (tests and a projectile),
-`msfortune/cat-scratch-meter` (meter).
+`msfortune/cat-scratch-meter` (meter), `peacock/bang-m-hurtbox` (boxes), `peacock/lenny-startup` (a new line).
 
 ### Smaller kinds
 

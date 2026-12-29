@@ -1,11 +1,13 @@
-"""Annie: chosen patch reverts, with the older values read from a 2021 character file.
+"""Chosen patch reverts for any fighter, with the older values read from a 2021 character file.
 
 Each entry of ``constants``, ``tests``, ``fields``, ``ticks``, ``removeFrames``, ``boxes`` and ``appendRecords``
 names a state and the stock value it replaces. Anything that does not match exactly once stops the build.
 
 * ``constants``: one constant of an expression in a hit script (``slot``) or a frame script (no ``slot``).
   ``expression`` is the whole stock record [opcode, left, right, destination], ``operand`` the side to change.
-  Operands are a number (constant) or [kind, index]; kind 32 and up with "flag" name one-bit flags.
+  Operands are a number (constant) or [kind, index]. ["flag", n] is a one-bit flag, ["owner flag", n] the owner's
+  and ["name", "bf36596b"] a name by its hash. A name can only be cleared, with the value 0. ``line`` picks one of
+  several equal records by its place in the script.
 * ``tests``: the comparison of one test on a frame part. ``test`` is the stock record [opcode, left, right, third],
   ``opcode`` the new comparison.
 * ``fields``: a hit's damage or hitstop.
@@ -13,7 +15,11 @@ names a state and the stock value it replaces. Anything that does not match exac
 * ``removeFrames``: whole frames of a state, checked by sprite and length.
 * ``boxes``: a state's frames show copies of a sprite with other boxes in one group, so states that share
   the sprite keep the stock one. Boxes are (up, down, back, front) from her feet, up is negative.
+* ``boxLists``: a whole box group of a sprite, for sprites that only the named state shows.
 * ``hitRecords``: new records at the front or the end of a hit script, applied last.
+* ``lines``: new ``records`` [opcode, left, right, destination] in a frame script, before the stock line ``index``.
+
+``child`` is the name of an object, or its number if it has no name.
 """
 
 import struct
@@ -24,7 +30,8 @@ import hit_prepends
 import sprite_boxes
 import state_append as sa
 
-LISTS = ("constants", "tests", "fields", "ticks", "removeFrames", "boxes", "hitRecords")
+LISTS = ("constants", "tests", "fields", "ticks", "removeFrames", "boxes", "boxLists", "hitRecords")
+FLAGS, NAME = {"flag": 32, "owner flag": 40}, 36
 
 
 def compile_reverts(asset, preset):
@@ -32,9 +39,14 @@ def compile_reverts(asset, preset):
     if asset.sha256 != preset["foitSha256"]:
         raise cp.PresetError(f"Recheck {preset['character']} against this FOIT")
     config = {key: preset[key] for key in LISTS if preset.get(key)}
-    if not config:
+    lines = [{**_hit_selector(_find(asset.parts, entry)), "index": index, "raw": _record(record)}
+             for entry in preset.get("lines", []) for index, record in enumerate(entry["records"], entry["index"])]
+    if not config and not lines:
         raise cp.PresetError("No reverts listed")
-    return {"edits": [], "stateAppends": [{"kind": "annieReverts", "config": config}]}
+    patch = {"edits": [], "stateAppends": [{"kind": "annieReverts", "config": config}] if config else []}
+    if lines:
+        patch["frameExpressionInserts"] = lines
+    return patch
 
 
 def _bits(value):
@@ -44,9 +56,17 @@ def _bits(value):
 def _operand(value):
     if isinstance(value, (int, float)):
         return 0, _bits(value)
-    if value[0] == "flag":
-        return 32, _bits(value[1])
+    if value[0] in FLAGS:
+        return FLAGS[value[0]], _bits(value[1])
+    if value[0] == "name":
+        return NAME, int(value[1], 16)
     return tuple(value)
+
+
+def _record(record):
+    opcode, *operands = record
+    return {"opcode": opcode, "comparison": False,
+            **{key: list(_operand(value)) for key, value in zip(("left", "right", "destination"), operands)}}
 
 
 def _one(items, what):
@@ -63,7 +83,8 @@ def _find(items, entry):
     path = entry.get("child")
     return _one([x for x in items if x["state"] == entry["state"] and x["frame"] == entry.get("frame")
                  and x["part"] == entry.get("part", 0)
-                 and [p[1] for p in x["entityPath"]] == ([path] if path else [])], _name(entry))
+                 and [p[0 if type(path) is int else 1] for p in x["entityPath"]] == ([] if path is None else [path])],
+                _name(entry))
 
 
 def _hit_selector(hit):
@@ -75,8 +96,9 @@ def _test_offset(data, part, entry):
     """Where the comparison byte of one test sits. A part's tests end 15 button bytes before its header."""
     opcode, *operands = entry["test"]
     wanted = opcode, *(_operand(o) for o in operands)
-    steps = (part["condition"] or {}).get("steps", [])
-    if len(steps) != 1 or part["condition"]["flags"] & 2:
+    condition = part["condition"] or part.get("tickCondition") or {}
+    steps = condition.get("steps", [])
+    if len(steps) != 1 or condition["flags"] & 2:
         raise ValueError(f"{_name(entry)}: expected a single step of tests")
     sizes = [5 + sum(1 if t[key][0] & 1 else 4 for key in ("left", "right", "destination"))
              for t in steps[0]["tests"]]
@@ -113,11 +135,11 @@ def _in_place(reader, data, art_size, cfg):
             scripts = {s["slot"]: s["expressions"] for s in _find(hits, entry)["hitScriptData"]["scripts"]}
             lists = [scripts[slot] for slot in slots]
         for expressions in lists:
-            e = _one([e for e in expressions if not e["comparison"]
+            e = _one([e for i, e in enumerate(expressions) if not e["comparison"] and entry.get("line", i) == i
                       and (e["opcode"], tuple(e["left"]), tuple(e["right"]), tuple(e["destination"])) == wanted],
                      f"{_name(entry)} {entry['expression']}")
             kind, stock = e[entry["operand"]]
-            if kind != 0:
+            if kind != 0 and (kind != NAME or entry["value"] != 0):
                 raise ValueError(f"{_name(entry)}: that side is not a constant")
             offset = e["leftOffset"]
             if entry["operand"] == "right":
@@ -189,6 +211,30 @@ def _boxes(reader, data, art_size, entries):
         (table_end, table_end, blob)])
 
 
+def _box_lists(reader, data, art_size, entries):
+    tables = sa.table_spans(reader, data, art_size)
+    shown = {}
+    for path, table in tables.items():
+        for state in table["states"]:
+            for a, _ in state["frames"]:
+                for sprite in struct.unpack_from("<3H", data, a):
+                    shown.setdefault(sprite, set()).add((path, state["name"]))
+    sprites = sprite_boxes.sprite_entries(reader, data, art_size)[1]
+    spans = []
+    for entry in entries:
+        number, group = entry["sprite"], entry["group"]
+        if shown.get(number) != {((), entry["state"])}:
+            raise ValueError(f"Sprite {number} is not only shown by {entry['state']}")
+        _, end, groups = sprites[number - 1]
+        start = end - sum(2 + 16 * len(g) for g in groups[group:])
+        stop = start + 2 + 16 * len(groups[group])
+        pack = lambda boxes: len(boxes).to_bytes(2, "little") + b"".join(struct.pack("<4i", *box) for box in boxes)
+        if data[start:stop] != pack(entry["stock"]):
+            raise ValueError(f"Sprite {number} boxes changed")
+        spans.append((start, stop, pack(entry["value"])))
+    return sa.replace_spans(reader, data, art_size, spans)
+
+
 def _records(reader, data, art_size, entries):
     hits = hit_prepends.hit_catalog(reader, data, art_size)
     edits = []
@@ -196,9 +242,7 @@ def _records(reader, data, art_size, entries):
         hit = _find(hits, entry)
         for slot in entry["slots"]:
             edits.append({**_hit_selector(hit), "slot": slot, "end": entry["end"], "records": [
-                {"opcode": op, "left": list(_operand(left)), "right": list(_operand(right)),
-                 "destination": list(_operand(destination)), "comparison": False}
-                for op, left, right, destination in entry["records"]]})
+                _record(record) for record in entry["records"]]})
     return hit_prepends.apply(reader, data, art_size, edits)
 
 
@@ -211,6 +255,8 @@ def apply(reader, data, art_size, cfg):
         data = bytes(_remove_frames(reader, data, art_size, cfg["removeFrames"]))
     if cfg.get("boxes"):
         data = bytes(_boxes(reader, data, art_size, cfg["boxes"]))
+    if cfg.get("boxLists"):
+        data = bytes(_box_lists(reader, data, art_size, cfg["boxLists"]))
     if cfg.get("hitRecords"):
         data = bytes(_records(reader, data, art_size, cfg["hitRecords"]))
     return data

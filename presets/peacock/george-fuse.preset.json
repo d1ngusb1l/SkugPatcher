@@ -1,0 +1,24 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "peacock",
+  "kind": "patch-reverts",
+  "description": "As before the May 2024 patch: George no longer blinks and explodes early after Peacock is hit or thrown. He also no longer forces 50% damage scaling in that case.",
+  "foitSha256": "deed094c9012d612ec9328703b220e43a2ca0ea1b9e7beffe85304ca87c81807",
+  "tests": [
+    {"child": 28, "state": "AirFlail", "frame": null, "part": 2, "test": [18, ["flag", 24], 0, 0], "opcode": 16},
+    {"child": 28, "state": "AirFlail", "frame": null, "part": 3, "test": [18, ["flag", 24], 0, 0], "opcode": 16},
+    {"child": 28, "state": "Land", "frame": null, "part": 2, "test": [18, ["flag", 24], 0, 0], "opcode": 16},
+    {"child": 28, "state": "Land", "frame": null, "part": 3, "test": [18, ["flag", 24], 0, 0], "opcode": 16},
+    {"child": 28, "state": "Walk", "frame": null, "part": 2, "test": [18, ["flag", 24], 0, 0], "opcode": 16},
+    {"child": 28, "state": "Walk", "frame": null, "part": 3, "test": [18, ["flag", 24], 0, 0], "opcode": 16},
+    {"child": 29, "state": "KartSpawn", "frame": null, "part": 1, "test": [18, ["flag", 24], 0, 0], "opcode": 16},
+    {"child": 29, "state": "KartSpawn", "frame": null, "part": 2, "test": [18, ["flag", 24], 0, 0], "opcode": 16},
+    {"child": 29, "state": "Drive", "frame": null, "part": 2, "test": [18, ["flag", 24], 0, 0], "opcode": 16},
+    {"child": 29, "state": "Drive", "frame": null, "part": 3, "test": [18, ["flag", 24], 0, 0], "opcode": 16},
+    {"child": 30, "state": "PlaneSpawn", "frame": null, "part": 1, "test": [18, ["flag", 24], 0, 0], "opcode": 16},
+    {"child": 30, "state": "PlaneSpawn", "frame": null, "part": 2, "test": [18, ["flag", 24], 0, 0], "opcode": 16},
+    {"child": 30, "state": "Fly", "frame": null, "part": 2, "test": [18, ["flag", 24], 0, 0], "opcode": 16},
+    {"child": 30, "state": "Fly", "frame": null, "part": 3, "test": [18, ["flag", 24], 0, 0], "opcode": 16}
+  ]
+}

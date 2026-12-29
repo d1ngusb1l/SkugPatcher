@@ -1,0 +1,11 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "peacock",
+  "kind": "patch-reverts",
+  "description": "As before the May 2024 patch: BANG! (M) reaches as far as before: 480 units instead of 432.",
+  "foitSha256": "deed094c9012d612ec9328703b220e43a2ca0ea1b9e7beffe85304ca87c81807",
+  "boxLists": [
+    {"state": "s.BangSword", "sprite": 535, "group": 0, "stock": [[-190, -85, 21, 248], [-197, -129, 248, 432], [-129, -118, 332, 420]], "value": [[-190, -85, 21, 248], [-197, -169, 248, 480], [-169, -146, 248, 459], [-146, -129, 248, 432], [-129, -118, 332, 420]]}
+  ]
+}

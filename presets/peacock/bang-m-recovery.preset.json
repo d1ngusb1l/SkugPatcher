@@ -1,0 +1,16 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "peacock",
+  "kind": "patch-reverts",
+  "description": "As before the May 2024 patch: BANG! (M) no longer recovers 8 ticks later when it does not hit the point character.",
+  "foitSha256": "deed094c9012d612ec9328703b220e43a2ca0ea1b9e7beffe85304ca87c81807",
+  "ticks": [
+    {"state": "s.BangSword", "frame": 16, "part": 1, "stock": 3, "value": 2},
+    {"state": "s.BangSword", "frame": 17, "part": 1, "stock": 5, "value": 4},
+    {"state": "s.BangSword", "frame": 18, "part": 1, "stock": 4, "value": 2}
+  ],
+  "tests": [
+    {"state": "s.BangSword", "frame": 19, "part": 1, "test": [21, ["flag", 0], 0, 0], "opcode": 19}
+  ]
+}

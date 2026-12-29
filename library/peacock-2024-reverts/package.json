@@ -1,0 +1,188 @@
+{
+  "format": "skug-library-package",
+  "version": 1,
+  "title": "Peacock May 2024 reversions",
+  "description": "Peacock's nerfs from the May 2024 balance patch can be undone one by one.",
+  "author": "d1ngusb1l",
+  "skugMoves": 15,
+  "changes": {
+    "peacock": [
+      {
+        "name": "lenny-damage",
+        "preset": "lenny-damage",
+        "label": "Lenny damage",
+        "title": "Lonesome Lenny does 3800 damage as before May 2024 instead of 2750",
+        "default": false,
+        "tags": [
+          "Reversion"
+        ]
+      },
+      {
+        "name": "lenny-chip",
+        "preset": "lenny-chip",
+        "label": "Lenny chip damage",
+        "title": "Lonesome Lenny does 800 chip damage as before May 2024 instead of 600",
+        "default": false,
+        "tags": [
+          "Reversion"
+        ]
+      },
+      {
+        "name": "lenny-counter-hit",
+        "preset": "lenny-counter-hit",
+        "label": "Lenny counter hit",
+        "title": "Lonesome Lenny does bonus damage on a counter hit again, as before May 2024",
+        "default": false,
+        "tags": [
+          "Reversion"
+        ]
+      },
+      {
+        "name": "lenny-push",
+        "preset": "lenny-push",
+        "label": "Lenny push distance",
+        "title": "Hits push Lenny as far towards the opponent as before May 2024",
+        "default": false,
+        "tags": [
+          "Reversion"
+        ],
+        "clashes": [
+          {
+            "with": "goodfellows",
+            "reason": "Good Fellows rearranges the same part of Lenny, so the two cannot be combined."
+          }
+        ]
+      },
+      {
+        "name": "lenny-meter",
+        "preset": "lenny-meter",
+        "label": "Meter while Lenny is out",
+        "title": "Peacock builds a third of her normal meter while Lenny is out, as before May 2024, instead of none",
+        "default": false,
+        "tags": [
+          "Reversion"
+        ]
+      },
+      {
+        "name": "lenny-startup",
+        "preset": "lenny-startup",
+        "label": "Lenny startup",
+        "title": "The super flash of Lonesome Lenny comes 7 frames sooner, as before May 2024",
+        "default": false,
+        "tags": [
+          "Reversion"
+        ]
+      },
+      {
+        "name": "shadow-trade",
+        "preset": "shadow-trade",
+        "label": "Shadow of Impending Doom trades",
+        "title": "The falling item can still hit after Peacock gets hit, as before May 2024",
+        "default": false,
+        "tags": [
+          "Reversion"
+        ]
+      },
+      {
+        "name": "projectile-meter",
+        "preset": "projectile-meter",
+        "label": "Opponent meter from projectiles",
+        "title": "Opponents no longer gain extra meter from George, H BANG BANG BANG! and Shadow of Impending Doom, as before May 2024",
+        "default": false,
+        "tags": [
+          "Reversion"
+        ]
+      },
+      {
+        "name": "argus-damage",
+        "preset": "argus-damage",
+        "label": "Argus Agony damage",
+        "title": "Small bullets do 180 damage as before May 2024 instead of 165, 1530 in all instead of 1440",
+        "default": false,
+        "tags": [
+          "Reversion"
+        ]
+      },
+      {
+        "name": "chk-blockstun",
+        "preset": "chk-blockstun",
+        "label": "2HK blockstun",
+        "title": "2HK has 3 more frames of blockstun, as before May 2024",
+        "default": false,
+        "tags": [
+          "Reversion"
+        ]
+      },
+      {
+        "name": "bang-m-recovery",
+        "preset": "bang-m-recovery",
+        "label": "M BANG! recovery",
+        "title": "M BANG! no longer has 8 extra frames of recovery on block and whiff, as before May 2024",
+        "default": false,
+        "tags": [
+          "Reversion"
+        ]
+      },
+      {
+        "name": "bang-m-blockstun",
+        "preset": "bang-m-blockstun",
+        "label": "M BANG! blockstun",
+        "title": "The opponent is stuck 3 frames longer after blocking M BANG!, as before May 2024",
+        "default": false,
+        "tags": [
+          "Reversion"
+        ]
+      },
+      {
+        "name": "bang-m-pull",
+        "preset": "bang-m-pull",
+        "label": "M BANG! pushes on block",
+        "title": "A blocked M BANG! pushes the opponent away instead of pulling them in, as before May 2024",
+        "default": false,
+        "tags": [
+          "Reversion"
+        ]
+      },
+      {
+        "name": "bang-m-hitbox",
+        "preset": "bang-m-hitbox",
+        "label": "M BANG! reach",
+        "title": "M BANG! has its longer hitbox from before May 2024",
+        "default": false,
+        "tags": [
+          "Reversion"
+        ]
+      },
+      {
+        "name": "bang-m-hurtbox",
+        "preset": "bang-m-hurtbox",
+        "label": "M BANG! hurtbox",
+        "title": "Peacock has her smaller hurtbox from before May 2024 during and after M BANG!",
+        "default": false,
+        "tags": [
+          "Reversion"
+        ]
+      },
+      {
+        "name": "george-l-blockstun",
+        "preset": "george-l-blockstun",
+        "label": "L George blockstun",
+        "title": "The opponent is stuck 2 frames longer after blocking L George, as before May 2024",
+        "default": false,
+        "tags": [
+          "Reversion"
+        ]
+      },
+      {
+        "name": "george-fuse",
+        "preset": "george-fuse",
+        "label": "George stays when she is hit",
+        "title": "Georges no longer blink and explode early after Peacock is hit, and no longer force 50% damage scaling then, as before May 2024",
+        "default": false,
+        "tags": [
+          "Reversion"
+        ]
+      }
+    ]
+  }
+}

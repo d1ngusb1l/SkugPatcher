@@ -1,0 +1,11 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "peacock",
+  "kind": "patch-reverts",
+  "description": "As before the May 2024 patch: c.HK has 15 ticks of blockstun again instead of 12.",
+  "foitSha256": "deed094c9012d612ec9328703b220e43a2ca0ea1b9e7beffe85304ca87c81807",
+  "constants": [
+    {"state": "c.HK", "frame": 11, "part": 0, "slots": [0, 1], "expression": [14, 12, [1, 7], [1, 53]], "operand": "left", "value": 15}
+  ]
+}

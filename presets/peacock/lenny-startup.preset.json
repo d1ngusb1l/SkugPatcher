@@ -1,0 +1,11 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "peacock",
+  "kind": "patch-reverts",
+  "description": "As before the May 2024 patch: The super flash of Lonesome Lenny comes after 4 ticks again instead of 12, as it still does out of a BANG! (M) that hit. A DHC into Lenny is already in a super flash and stays stock.",
+  "foitSha256": "deed094c9012d612ec9328703b220e43a2ca0ea1b9e7beffe85304ca87c81807",
+  "lines": [
+    {"state": "s.FatMan", "frame": 0, "part": 0, "index": 5, "records": [[15, 1, [1, 71], [1, 169]]]}
+  ]
+}

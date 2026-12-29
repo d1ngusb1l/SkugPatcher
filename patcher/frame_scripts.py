@@ -109,8 +109,9 @@ def _table(reader, c, namespace, catalog, include_entry):
             c.take(6)
             _ticks(reader, c, frame, parts)
         if c.num(1):
-            reader.skip_condition(c)
+            condition, first = reader.skip_condition(c, True, True), len(parts)
             _ticks(reader, c, None, parts)
+            parts[first]["tickCondition"] = condition
         if c.num(1):
             if include_entry:
                 parts.append({"frame": "entry", "part": 0, "expressions": reader.read_expression(c, True)})

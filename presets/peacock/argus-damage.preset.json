@@ -1,0 +1,11 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "peacock",
+  "kind": "patch-reverts",
+  "description": "As before the May 2024 patch: Argus Agony's small bullets do 180 damage again instead of 165, 1530 in all.",
+  "foitSha256": "deed094c9012d612ec9328703b220e43a2ca0ea1b9e7beffe85304ca87c81807",
+  "fields": [
+    {"child": "ArgusLilLaser", "state": "StartState", "frame": 2, "part": 0, "field": "damage", "stock": 165, "value": 180}
+  ]
+}

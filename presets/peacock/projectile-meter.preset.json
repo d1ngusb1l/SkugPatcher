@@ -1,0 +1,23 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "peacock",
+  "kind": "patch-reverts",
+  "description": "As before the May 2024 patch: The opponent no longer gets extra meter from George, BANG BANG BANG! (H) and Shadow of Impending Doom, on hit or block.",
+  "foitSha256": "deed094c9012d612ec9328703b220e43a2ca0ea1b9e7beffe85304ca87c81807",
+  "constants": [
+    {"child": 22, "state": "StartState", "frame": 0, "part": 1, "slots": [0, 1], "expression": [4, 2, 0.6, [1, 158]], "operand": "left", "value": 0},
+    {"child": 28, "state": "AirFlail", "frame": 0, "part": 1, "slots": [0, 1], "expression": [1, 2, 0, [1, 158]], "operand": "left", "value": 0},
+    {"child": 28, "state": "AirFlail", "frame": 0, "part": 1, "slots": [0, 1], "expression": [15, 3, [1, 7], [1, 158]], "operand": "left", "value": 0},
+    {"child": 29, "state": "KartSpawn", "frame": 4, "part": 0, "slots": [0, 1], "expression": [1, 2, 0, [1, 158]], "operand": "left", "value": 0},
+    {"child": 29, "state": "KartSpawn", "frame": 4, "part": 0, "slots": [0, 1], "expression": [15, 3, [1, 7], [1, 158]], "operand": "left", "value": 0},
+    {"child": 30, "state": "PlaneSpawn", "frame": 4, "part": 0, "slots": [0, 1], "expression": [1, 2, 0, [1, 158]], "operand": "left", "value": 0},
+    {"child": 30, "state": "PlaneSpawn", "frame": 4, "part": 0, "slots": [0, 1], "expression": [15, 3, [1, 7], [1, 158]], "operand": "left", "value": 0},
+    {"child": 33, "state": "Choose_Small_Item", "frame": 0, "part": 0, "slots": [0, 1], "expression": [1, 2, 0, [1, 158]], "operand": "left", "value": 0},
+    {"child": 33, "state": "Choose_Small_Item", "frame": 0, "part": 0, "slots": [0, 1], "expression": [15, 3, [1, 7], [1, 158]], "operand": "left", "value": 0},
+    {"child": 33, "state": "Choose_Med_Item", "frame": 0, "part": 0, "slots": [0, 1], "expression": [1, 2, 0, [1, 158]], "operand": "left", "value": 0},
+    {"child": 33, "state": "Choose_Med_Item", "frame": 0, "part": 0, "slots": [0, 1], "expression": [15, 3, [1, 7], [1, 158]], "operand": "left", "value": 0},
+    {"child": 33, "state": "Choose_Large_Item", "frame": 0, "part": 0, "slots": [0, 1], "expression": [1, 2, 0, [1, 158]], "operand": "left", "value": 0},
+    {"child": 33, "state": "Choose_Large_Item", "frame": 0, "part": 0, "slots": [0, 1], "expression": [15, 3, [1, 7], [1, 158]], "operand": "left", "value": 0}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "peacock",
+  "kind": "patch-reverts",
+  "description": "As before the May 2024 patch: A blocked BANG! (M) pushes the opponent away again instead of pulling them in.",
+  "foitSha256": "deed094c9012d612ec9328703b220e43a2ca0ea1b9e7beffe85304ca87c81807",
+  "constants": [
+    {"state": "s.BangSword", "frame": 8, "part": 0, "slots": [0], "expression": [14, 0, [1, 7], [1, 158]], "operand": "left", "value": -10, "line": 11},
+    {"state": "s.BangSword", "frame": 8, "part": 0, "slots": [1], "expression": [14, 20, [1, 7], [1, 158]], "operand": "left", "value": -10}
+  ]
+}

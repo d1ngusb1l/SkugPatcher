@@ -1,0 +1,30 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "peacock",
+  "kind": "patch-reverts",
+  "description": "As before the May 2024 patch: The item of Shadow of Impending Doom can still hit after Peacock is hit by a physical attack.",
+  "foitSha256": "deed094c9012d612ec9328703b220e43a2ca0ea1b9e7beffe85304ca87c81807",
+  "tests": [
+    {"child": 33, "state": "Fish", "frame": null, "part": 0, "test": [21, ["owner flag", 14], 0, 0], "opcode": 16},
+    {"child": 33, "state": "Jippo", "frame": null, "part": 0, "test": [21, ["owner flag", 14], 0, 0], "opcode": 16},
+    {"child": 33, "state": "Teacup", "frame": null, "part": 0, "test": [21, ["owner flag", 14], 0, 0], "opcode": 16},
+    {"child": 33, "state": "Sandbag", "frame": null, "part": 0, "test": [21, ["owner flag", 14], 0, 0], "opcode": 16},
+    {"child": 33, "state": "Flowerpot", "frame": null, "part": 0, "test": [21, ["owner flag", 14], 0, 0], "opcode": 16},
+    {"child": 33, "state": "Boot", "frame": null, "part": 0, "test": [21, ["owner flag", 14], 0, 0], "opcode": 16},
+    {"child": 33, "state": "BowlingBall", "frame": null, "part": 0, "test": [21, ["owner flag", 14], 0, 0], "opcode": 16},
+    {"child": 33, "state": "Andy", "frame": null, "part": 0, "test": [21, ["owner flag", 14], 0, 0], "opcode": 16},
+    {"child": 33, "state": "Tommy", "frame": null, "part": 0, "test": [21, ["owner flag", 14], 0, 0], "opcode": 16},
+    {"child": 33, "state": "TV", "frame": null, "part": 0, "test": [21, ["owner flag", 14], 0, 0], "opcode": 16},
+    {"child": 33, "state": "Safe", "frame": null, "part": 0, "test": [21, ["owner flag", 14], 0, 0], "opcode": 16},
+    {"child": 33, "state": "KitchenSink", "frame": null, "part": 0, "test": [21, ["owner flag", 14], 0, 0], "opcode": 16},
+    {"child": 33, "state": "Barrel", "frame": null, "part": 0, "test": [21, ["owner flag", 14], 0, 0], "opcode": 16},
+    {"child": 33, "state": "YukkuriFortune", "frame": null, "part": 0, "test": [21, ["owner flag", 14], 0, 0], "opcode": 16},
+    {"child": 33, "state": "SpikeBall", "frame": null, "part": 0, "test": [21, ["owner flag", 14], 0, 0], "opcode": 16},
+    {"child": 33, "state": "Steamroller", "frame": null, "part": 0, "test": [21, ["owner flag", 14], 0, 0], "opcode": 16},
+    {"child": 33, "state": "Piano", "frame": null, "part": 0, "test": [21, ["owner flag", 14], 0, 0], "opcode": 16},
+    {"child": 33, "state": "Fridge", "frame": null, "part": 0, "test": [21, ["owner flag", 14], 0, 0], "opcode": 16},
+    {"child": 33, "state": "Elephant", "frame": null, "part": 0, "test": [21, ["owner flag", 14], 0, 0], "opcode": 16},
+    {"child": 33, "state": "MoaiHead", "frame": null, "part": 0, "test": [21, ["owner flag", 14], 0, 0], "opcode": 16}
+  ]
+}

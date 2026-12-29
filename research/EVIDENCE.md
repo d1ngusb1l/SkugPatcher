@@ -1150,3 +1150,14 @@ Peacock L Teleport d29ecbfa9330 confirmed except for requested Avery delay. bb8d
 
 - Runtime-observed under Wine with the real SkullGirls.exe and the shipped loader: closing the window with X or Esc ends the process with exit code 0 and leaves characters-foits.gfs unchanged; Play right after that applies the patches as before; a window that is killed from outside lets the game start with the saved choice. The loader writes saves_CC.json only after every mod's init, so after a closed first launch it calls install once more, which does nothing here.
 - Not launched on Windows yet.
+
+### Peacock May 2024 reverts (offline, 2026-12-29, not yet played)
+
+- Sources: the final notes (skullheart 12003) for what is a nerf, the beta notes on Steam (April 2024) to leave out what was only in the beta. Values come from the 2021 Peacock in SGBeta, compared state by state with stock. That file already has the opponent's teleport and Lenny recovery changes of the 2021/2022 patches, so those are not May 2024.
+- 17 presets in presets/peacock, package library/peacock-2024-reverts, all off by default. Checks in tests/test_peacock_reverts.py.
+- Parsed, not observed: the falling item disappears because of `owner has tag 'Hitstun' and owner.FLAG14 != 0`; George's early fuse uses the same flag, or THROWN, with FLAG24 == 0. The presets keep these parts and make the test `< 0`, which a flag cannot meet. The early fuse also forces 50% scaling, which no notes list.
+- Parsed: Lenny's hit writes the name bf36596b to variable 91, which the Hit states read as "no counter hit bonus".
+- Parsed: Lonesome Lenny still has the old quick path to the flash (SLOT1 = 1, used after a successful M BANG!). The preset takes it always, except in a DHC: flash on tick 4 instead of 12, Lenny appears on tick 76 either way.
+- Not in the character file: Lenny not hitting assists that recovered in the air is a check in the executable (0x49F67A, on the name Lenny). No patch file can undo it.
+- lenny-push cannot be on together with goodfellows. The released goodfellows.patch replaces most of Lenny's states in misaligned blocks, so an edit in Hit_Front or Hit_Back lands in the wrong place, even between the blocks. A full release, which builds both anew, could combine them if the speed is raised by an inserted line instead of the constant.
+- Left out: Lenny's red blinking before the blast (a warning, not clearly a nerf) and the new intro.
