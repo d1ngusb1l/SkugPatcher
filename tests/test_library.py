@@ -115,6 +115,27 @@ class LibraryTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "not a SkugMoves release"):
             library.read_release(self.root)
 
+    def test_a_package_that_became_part_of_a_release(self):
+        """Players of the version it was made for still get it. Later versions have its patches themselves."""
+        change = new_change("fresh")
+        folder = self.add("one", change)
+        info = json.loads((folder / "package.json").read_text(encoding="utf-8"))
+        (folder / "package.json").write_text(json.dumps({**info, "includedIn": 16}), encoding="utf-8")
+        library.write_table(self.root)
+        self.assertIn("SkugMoves 15<br>Part of 16", (self.root / "README.md").read_text(encoding="utf-8"))
+        self.assertEqual(self.problems(self.release), [])
+        patches = {file: library.read_patch(data) for file, data in files_of(OFFICIAL + [change]).items()}
+        later = self.release._replace(version=16, patches=patches)
+        self.assertEqual(self.problems(later), [])
+        with self.assertRaisesRegex(ValueError, "part of SkugMoves since version 16"):
+            library.build("one", None, later, None, 1, None, None, self.root, {"modVersion": 16})
+        (folder / "package.json").write_text(json.dumps(info), encoding="utf-8")
+        library.write_table(self.root)
+        self.assertIn("already in SkugMoves", self.problems(later)[0][1])
+        for wrong in (15, "16"):
+            (folder / "package.json").write_text(json.dumps({**info, "includedIn": wrong}), encoding="utf-8")
+            self.assertIn("includedIn", self.problems()[0][1])
+
     def test_a_package_that_fits(self):
         folder = self.add("one", new_change("fresh"))
         self.assertEqual(self.problems(self.release), [])

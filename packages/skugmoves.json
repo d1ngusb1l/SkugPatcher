@@ -2,9 +2,9 @@
   "format": "skug-mod-package",
   "version": 1,
   "name": "SkugMoves",
-  "modVersion": 15,
+  "modVersion": 16,
   "author": "d1ngusb1l",
-  "description": "Move changes for 17 characters plus system changes, each with its own switch in the window before the game",
+  "description": "Move changes for 18 characters plus system changes, each with its own switch in the window before the game",
   "earlierBuilds": {
     "marie": "02c47ce3 0354f791 0a305c14 0e531dba 130f9fbc 146f0af6 15ff8184 1968e0dd 1d0ba173 1d20b062 211f3d7e 23c31fbb 24f7b54c 2dec3065 2f3012a0 320aff53 3c25d08d 40da5259 4206709c 4c295f42 4ef57d87 5113b2b1 5db46c3c 5f3c9d6f 61a5c6c1 65c6876f 6ca22cea 6d32a798 7016d25e 72fd7a08 769e3ba6 7a095aff 7b99d18d 7e39fd80 833cd46a 8d13fbb4 90291647 92f53482 9cda1b5c 9e063999 a239b485 a2812fcb a311a4b9 abe5844e ac169b5b af86c5e0 b03806cd b42a59de b5bad2ac b8bd3887 bcde7929 c0701e9b c120f967 c4135f35 cce77fc2 cd77f4b0 cf0fd6b9 d328a252 d74be3fc da4c09d7 dbdc82a5 e0259988 ee0ab656 f28a00af f3305ba5 fd1f747b ffc356be",
     "blackdahlia": "010cb2f8 02c52e54 0761e5ae 09dd8c97 0a0e47d4 17707e5c 1ac5ec7e 1d7bdceb 1ebe1506 27b62d53 3040cb12 36d8fa7f 3822d80e 398714cf 476844ae 5867bce2 6536c078 6a045250 6ae045c1 6e318e50 7b672fc6 7dedf5d0 7ff99062 809f6cde 870d8c30 94c3178d 97658f89 9f4106fb a10565dd a60160ed a6cdd916 a811faa3 aff6ca17 b0728b7c daff73b2 de553474",
@@ -44,6 +44,16 @@
         "default": false,
         "tags": [
           "Reversion"
+        ]
+      },
+      {
+        "name": "full-cat-scratch-assists",
+        "preset": "full-cat-scratch-assists",
+        "label": "Full Cat Scratch assists",
+        "title": "Assist select: 236LP+MP, 236LP+HP and 236MP+HP pick all three swipes of L, M and H Cat Scratch",
+        "default": false,
+        "tags": [
+          "New move"
         ]
       }
     ],
@@ -174,6 +184,26 @@
         "tags": [
           "Extra buff"
         ]
+      },
+      {
+        "name": "barrel-oil-slide",
+        "preset": "barrel-oil-slide",
+        "label": "Slippery Barrel oil",
+        "title": "Black Dahlia has less friction on her Barrel's oil (236KK), so she slides further",
+        "default": false,
+        "tags": [
+          "Extra buff"
+        ]
+      },
+      {
+        "name": "barrel-repeat-damage",
+        "preset": "barrel-repeat-damage",
+        "label": "Barrel damage grows in a combo",
+        "title": "Each hit of the rolling Barrel (236KK) makes its next hit in the combo do 1.2 times more scaled damage; the explosion does not count",
+        "default": false,
+        "tags": [
+          "Extra buff"
+        ]
       }
     ],
     "umbrella": [
@@ -271,6 +301,16 @@
         ],
         "was": [
           "rebalance-pass"
+        ]
+      },
+      {
+        "name": "slurp-armor",
+        "preset": "slurp-armor",
+        "label": "Overstuffed slide armor",
+        "title": "Overstuffed Slurp 'n' Slide has 1 hit of armor from frame 5 of its startup through its second active frame",
+        "default": false,
+        "tags": [
+          "Extra buff"
         ]
       }
     ],
@@ -382,6 +422,21 @@
         "tags": [
           "New move"
         ]
+      },
+      {
+        "name": "jet-super-air",
+        "preset": "jet-super-air",
+        "label": "Air Rising Super-Sonic Jazz",
+        "title": "Allow Rising Super-Sonic Jazz in the air with 214KK",
+        "base": true,
+        "default": false,
+        "needs": [
+          {
+            "with": "jet-super",
+            "reason": "The air startup uses the climb and landing from Rising Super-Sonic Jazz."
+          }
+        ],
+        "tags": ["New move"]
       }
     ],
     "cerebella": [
@@ -483,6 +538,16 @@
         "preset": "summon-ex",
         "label": "EX servant summons",
         "title": "236K, then any kick again within 14 frames: a stronger summon for 500 health"
+      },
+      {
+        "name": "summon-ips",
+        "preset": "summon-ips",
+        "label": "Separate summon IPS",
+        "title": "236K: the infinite prevention counts the L, M and H summons as different moves",
+        "default": false,
+        "tags": [
+          "Extra buff"
+        ]
       }
     ],
     "fukua": [
@@ -666,6 +731,182 @@
         "label": "L Teleport tag attack",
         "title": "L Teleport (214LK) does her tag attack on the spot for 950 damage",
         "base": true
+      },
+      {
+        "name": "lenny-damage",
+        "preset": "lenny-damage",
+        "label": "Lenny damage",
+        "title": "Lonesome Lenny does 3800 damage as before May 2024 instead of 2750",
+        "default": false,
+        "tags": [
+          "Reversion"
+        ]
+      },
+      {
+        "name": "lenny-chip",
+        "preset": "lenny-chip",
+        "label": "Lenny chip damage",
+        "title": "Lonesome Lenny does 800 chip damage as before May 2024 instead of 600",
+        "default": false,
+        "tags": [
+          "Reversion"
+        ]
+      },
+      {
+        "name": "lenny-counter-hit",
+        "preset": "lenny-counter-hit",
+        "label": "Lenny counter hit",
+        "title": "Lonesome Lenny does bonus damage on a counter hit again, as before May 2024",
+        "default": false,
+        "tags": [
+          "Reversion"
+        ]
+      },
+      {
+        "name": "lenny-push",
+        "preset": "lenny-push",
+        "label": "Lenny push distance",
+        "title": "Hits push Lenny as far towards the opponent as before May 2024",
+        "default": false,
+        "tags": [
+          "Reversion"
+        ],
+        "clashes": [
+          {
+            "with": "goodfellows",
+            "reason": "Good Fellows rearranges the same part of Lenny, so the two cannot be combined."
+          }
+        ]
+      },
+      {
+        "name": "lenny-meter",
+        "preset": "lenny-meter",
+        "label": "Meter while Lenny is out",
+        "title": "Peacock builds a third of her normal meter while Lenny is out, as before May 2024, instead of none",
+        "default": false,
+        "tags": [
+          "Reversion"
+        ]
+      },
+      {
+        "name": "lenny-startup",
+        "preset": "lenny-startup",
+        "label": "Lenny startup",
+        "title": "The super flash of Lonesome Lenny comes 7 frames sooner, as before May 2024",
+        "default": false,
+        "tags": [
+          "Reversion"
+        ]
+      },
+      {
+        "name": "shadow-trade",
+        "preset": "shadow-trade",
+        "label": "Shadow of Impending Doom trades",
+        "title": "The falling item can still hit after Peacock gets hit, as before May 2024",
+        "default": false,
+        "tags": [
+          "Reversion"
+        ]
+      },
+      {
+        "name": "projectile-meter",
+        "preset": "projectile-meter",
+        "label": "Opponent meter from projectiles",
+        "title": "Opponents no longer gain extra meter from George, H BANG BANG BANG! and Shadow of Impending Doom, as before May 2024",
+        "default": false,
+        "tags": [
+          "Reversion"
+        ]
+      },
+      {
+        "name": "argus-damage",
+        "preset": "argus-damage",
+        "label": "Argus Agony damage",
+        "title": "Small bullets do 180 damage as before May 2024 instead of 165, 1530 in all instead of 1440",
+        "default": false,
+        "tags": [
+          "Reversion"
+        ]
+      },
+      {
+        "name": "chk-blockstun",
+        "preset": "chk-blockstun",
+        "label": "2HK blockstun",
+        "title": "2HK has 3 more frames of blockstun, as before May 2024",
+        "default": false,
+        "tags": [
+          "Reversion"
+        ]
+      },
+      {
+        "name": "bang-m-recovery",
+        "preset": "bang-m-recovery",
+        "label": "M BANG! recovery",
+        "title": "M BANG! no longer has 8 extra frames of recovery on block and whiff, as before May 2024",
+        "default": false,
+        "tags": [
+          "Reversion"
+        ]
+      },
+      {
+        "name": "bang-m-blockstun",
+        "preset": "bang-m-blockstun",
+        "label": "M BANG! blockstun",
+        "title": "The opponent is stuck 3 frames longer after blocking M BANG!, as before May 2024",
+        "default": false,
+        "tags": [
+          "Reversion"
+        ]
+      },
+      {
+        "name": "bang-m-pull",
+        "preset": "bang-m-pull",
+        "label": "M BANG! pushes on block",
+        "title": "A blocked M BANG! pushes the opponent away instead of pulling them in, as before May 2024",
+        "default": false,
+        "tags": [
+          "Reversion"
+        ]
+      },
+      {
+        "name": "bang-m-hitbox",
+        "preset": "bang-m-hitbox",
+        "label": "M BANG! reach",
+        "title": "M BANG! has its longer hitbox from before May 2024",
+        "default": false,
+        "tags": [
+          "Reversion"
+        ]
+      },
+      {
+        "name": "bang-m-hurtbox",
+        "preset": "bang-m-hurtbox",
+        "label": "M BANG! hurtbox",
+        "title": "Peacock has her smaller hurtbox from before May 2024 during and after M BANG!",
+        "default": false,
+        "tags": [
+          "Reversion"
+        ]
+      },
+      {
+        "name": "george-l-blockstun",
+        "preset": "george-l-blockstun",
+        "label": "L George blockstun",
+        "title": "The opponent is stuck 2 frames longer after blocking L George, as before May 2024",
+        "default": false,
+        "tags": [
+          "Reversion"
+        ]
+      },
+      {
+        "name": "george-fuse",
+        "preset": "george-fuse",
+        "label": "George stays when she is hit",
+        "title": "Georges no longer blink and explode early after Peacock is hit, and no longer force 50% damage scaling then, as before May 2024",
+        "default": false,
+        "tags": [
+          "Reversion"
+        ]
       }
     ],
     "valentine": [
@@ -783,6 +1024,16 @@
         "preset": "thresher-reach",
         "label": "Buer Thresher reach",
         "title": "Buer Thresher's first two hits reach further forward and beside her"
+      },
+      {
+        "name": "stored-hatred",
+        "preset": "stored-hatred",
+        "label": "Stored hatred lightning",
+        "title": "Lightning flashes around her now and then while Hatred Guard damage is stored",
+        "default": false,
+        "tags": [
+          "Visual"
+        ]
       }
     ],
     "annie": [
@@ -912,9 +1163,24 @@
         "name": "beam-aim",
         "preset": "beam-aim",
         "label": "Aimed air Sagan Beam",
-        "title": "Air Sagan Beam is aimed with the direction held as the charge ends; hold a punch to turn it while it fires",
+        "title": "Air Sagan Beam is aimed with the direction held as the charge ends",
         "base": true,
+        "default": false,
         "script": "SkugShadowRotation"
+      },
+      {
+        "name": "beam-steering",
+        "preset": "beam-steering",
+        "label": "Steered air Sagan Beam",
+        "title": "Hold a punch and a direction to turn the aimed air Sagan Beam slowly while it fires",
+        "base": true,
+        "default": false,
+        "needs": [
+          {
+            "with": "beam-aim",
+            "reason": "Only the aimed beam can be turned while it fires."
+          }
+        ]
       },
       {
         "name": "star-bar",
@@ -937,6 +1203,17 @@
           "Extra buff"
         ]
       }
+    ],
+    "squigly": [
+      {
+        "name": "charge-flames",
+        "preset": "charge-flames",
+        "label": "Stored charge flames",
+        "title": "A flame burns on Leviathan's head while the punch stance charge is stored, and on the tail for the kick charge",
+        "tags": [
+          "Visual"
+        ]
+      }
     ]
   },
   "system": {
@@ -953,7 +1230,8 @@
         "name": "SkugUndizzyDisplay",
         "switch": "undizzy-display",
         "label": "Undizzy display",
-        "title": "Shows the opponent's undizzy under the HITS counter"
+        "title": "Shows the opponent's undizzy under the HITS counter",
+        "displayOnly": true
       },
       {
         "file": "reverse_directions.lua",
@@ -969,6 +1247,14 @@
       }
     ],
     "changes": [
+      {
+        "name": "lenient-pp",
+        "preset": "lenient-pp",
+        "base": true,
+        "default": false,
+        "label": "Lenient button dash and pushblock",
+        "title": "Hold one punch and press another within two frames to dash, air dash or pushblock"
+      },
       {
         "name": "snapback-undizzy",
         "preset": "snapback-undizzy",

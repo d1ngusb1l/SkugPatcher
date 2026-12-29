@@ -95,17 +95,21 @@ def squeeze(data):
     return b"".join(out + [varint(len(data) - start), data[start:]])
 
 
-def expand(data):
+def expand(data, *, limit=None):
     """The reverse of squeeze(), as the mod does it."""
     out, at = bytearray(), 0
     while True:
         count, at = read_varint(data, at)
+        if at + count > len(data) or (limit is not None and len(out) + count > limit):
+            raise ValueError("Invalid patch literal length")
         out += data[at:at + count]
         at += count
         if at >= len(data):
             return bytes(out)
         size, at = read_varint(data, at)
         distance, at = read_varint(data, at)
+        if not 0 < distance <= len(out) or (limit is not None and len(out) + size > limit):
+            raise ValueError("Invalid patch repeat")
         for _ in range(size):
             out.append(out[-distance])
 
@@ -207,9 +211,9 @@ def fill(template, package, stock=None):
 
     values = {"NAME": package["name"], "VERSION": str(package["modVersion"]), "AUTHOR": package["author"],
               "DESCRIPTION": package["description"],
-              "SCRIPTS": ", ".join("{ key = %s, name = %s, label = %s, title = %s, tags = %s }" % tuple(
-                  quoted(value) for value in (*(script[key] for key in ("switch", "name", "label", "title")),
-                                              "|".join(tags_of(script)))) for script in scripts),
+              "SCRIPTS": ", ".join("{ key = %s, name = %s, label = %s, title = %s, tags = %s%s }" % (
+                  *(quoted(value) for value in (*(script[key] for key in ("switch", "name", "label", "title")), "|".join(tags_of(script)))),
+                  ", shown = true" if script.get("displayOnly") else "") for script in scripts),
               "FILES": ", ".join(quoted(name + ".lua") for name in
                                  [package["name"]] + [name for _, name in system_scripts(system)]),
               "PATCHES": ", ".join(map(quoted, sorted({file_name(character, change) for character, changes in package["characters"].items()

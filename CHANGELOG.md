@@ -42,9 +42,6 @@ Everything that differs from unmodded Skullgirls 2nd Encore (3.7.20). Values are
 - **North Knuckle**
   - Increased hitstop on all punches and slams.
   - (L) and (M) Strength: The punch holds the opponent in 13F of hitstop, longer than Annie.
-- **Sagan Beam (Air QCF + PP)**
-  - Can be aimed by holding a direction as the charge ends: up, up-forward, forward, down-forward or down.
-  - Holding a punch and a direction turns the beam slowly while it fires.
 - **Meteor Strike (QCF + KK)**
   - Damage scaling when used as a DHC 50% → 70%.
   - Opponent freeze after the super flash 4F → 3F.
@@ -78,6 +75,7 @@ Everything that differs from unmodded Skullgirls 2nd Encore (3.7.20). Values are
   - Flies diagonally upward and hits 4 times, with 90% of Super-Sonic Jazz's damage.
   - Invulnerable for 8F after the super flash.
   - Big Band flies off screen and can be punished on the way down.
+  - All 32F of landing recovery are counter-hittable.
   - Partners can DHC into it.
 
 ## BLACK DAHLIA
@@ -252,6 +250,11 @@ Everything that differs from unmodded Skullgirls 2nd Encore (3.7.20). Values are
 - **Circuit Breaker**
   - Air dash is available 8F → 5F after jumping.
 
+## SQUIGLY
+
+- **Stance charges**
+  - A flame burns on Leviathan's head while the punch charge is stored, and on his tail for the kick charge.
+
 ## UMBRELLA
 
 - **Overbite (d.F+MP)**
@@ -289,6 +292,10 @@ Everything that differs from unmodded Skullgirls 2nd Encore (3.7.20). Values are
 
 Off unless ticked in the window before the game.
 
+## SYSTEM / ALL
+
+- Button dashes, air dashes and pushblocks accept two punches up to two frames apart (was one). Hold the first punch until pressing the second.
+
 ## ANNIE
 
 - **Star Bar**
@@ -299,15 +306,33 @@ Off unless ticked in the window before the game.
   - Increased blockstun by 3F.
   - Can be air dashed 9F → 4F after hitstop, on hit or block.
 
+- **Sagan Beam (Air QCF + PP)**
+  - Can be aimed by holding a direction as the charge ends: up, up-forward, forward, down-forward or down.
+  - A second switch, which needs the first: holding a punch and a direction turns the beam slowly while it fires.
+
+## BIG BAND
+
+- **Air Rising Super-Sonic Jazz (Air QCB + KK)**
+  - Rising Super-Sonic Jazz can be used in the air, with the same damage and recovery.
+
 ## BLACK DAHLIA
 
 - **C4 on her own assist**
   - The explosion always does its full 1750 damage, whatever the combo scaling. Cannot be used together with Parting Gift (623P).
 
+- **Barrel (QCF + KK)**
+  - Less friction on its oil, so Black Dahlia slides further.
+  - Each hit of the rolling Barrel makes its next hit in the same combo deal 1.2x more scaled damage. The explosion does not count.
+
 ## CEREBELLA
 
 - **Lock 'n' Load (L)**
   - Completing it makes the next Diamond Reflector fire at once. Cannot be used together with the hitstun change or the Diamond Reflector change.
+
+## ELIZA
+
+- **Servant summons (QCF + K)**
+  - (L), (M) and (H) Strength count as different moves for the infinite prevention.
 
 ## FUKUA
 
@@ -336,3 +361,44 @@ Off unless ticked in the window before the game.
   - Overhead while rising.
   - Changed hitboxes under her leg. The hitboxes on her shin and foot come out on the second active frame.
   - Can hit cross-up.
+- **Full Cat Scratch assists**
+  - QCF + LP+MP, LP+HP and MP+HP in the assist select pick all three swipes of (L), (M) and (H) Cat Scratch.
+
+## PAINWHEEL
+
+- **Hatred Guard**
+  - Lightning flashes around her now and then while damage is stored.
+
+## PEACOCK
+
+Each of these undoes one nerf from the May 2024 balance patch and has its own switch.
+
+- **Lonesome Lenny**
+  - Damage 2750 → 3800.
+  - Chip damage 600 → 800.
+  - Deals bonus damage on a counter hit.
+  - Super flash comes 7F sooner.
+  - Hits push Lenny further towards the opponent. Cannot be used together with Goodfellows.
+  - Peacock builds a third of her normal meter while Lenny is out instead of none.
+- **BANG! (M)**
+  - Recovery on block and whiff reduced by 8F.
+  - Increased blockstun by 3F.
+  - Pushes the opponent away on block instead of pulling them in.
+  - Longer hitbox.
+  - Smaller hurtbox during and after the move.
+- **George**
+  - (L) Strength: Increased blockstun by 2F.
+  - No longer explodes early, with forced 50% damage scaling, after Peacock is hit.
+- **Shadow of Impending Doom**
+  - The falling item can still hit after Peacock gets hit.
+- **Argus Agony**
+  - Small bullet damage 165 → 180, 1440 → 1530 in total.
+- **cHK**
+  - Increased blockstun by 3F.
+- **Projectiles**
+  - The opponent gains no extra meter from George, H BANG BANG BANG! and Shadow of Impending Doom.
+
+## UMBRELLA
+
+- **Slurp 'n' Slide**
+  - In Overstuffed, 1 hit of armor from startup frame 5 through the second active frame.

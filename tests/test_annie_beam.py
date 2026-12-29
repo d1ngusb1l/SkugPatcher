@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / "patcher"))
 import annie_beam as ab
 import compile_preset as cp
 import sprite_boxes as sb
+import stage_stun
 import state_append as sa
 
 GAME = Path(os.environ.get("SKUG_GAME", ROOT.parent / "runtime" / "runner"))
@@ -76,6 +77,34 @@ class AimedBeam(unittest.TestCase):
             boxes = sb.struct.iter_unpack("<4i", b"".join(self.after[o:o + 16] for o in entries[sprite - 1][2][0]))
             middle = sum((t + b) / 2 for t, b, _, _ in boxes)
             self.assertEqual(middle < 0, "Up" in name)
+
+
+    def staged(self, *names):
+        """The aimed beam and, if named, steering, each compiled from its preset and staged in this order."""
+        patch = {"version": 1, "foitSha256": self.asset.sha256, "edits": []}
+        for name in names:
+            compiled, _ = cp.compile_preset(self.reader, GAME, cp.load_preset(ROOT / f"presets/annie/{name}.preset.json"))
+            patch.setdefault("stateAppends", []).extend(compiled["stateAppends"])
+        return bytes(stage_stun.stage(self.reader, self.before, self.asset.art_size, patch))
+
+    def test_steering_is_a_change_of_its_own(self):
+        config = {**CONFIG, "step": 5}
+        aimed, steered = self.staged("beam-aim"), self.staged("beam-aim", "beam-steering")
+        self.assertEqual(steered, ab.apply(self.reader, self.before, self.asset.art_size, config))
+        self.assertEqual(steered, self.staged("beam-steering", "beam-aim"))
+        self.assertEqual(self.staged("beam-steering"), self.before)
+        for data, angles in ((aimed, 5), (steered, 37)):
+            states = self.states(data)
+            names = list(states)
+            loops = [name for name in names if name.startswith("j.SaganBeam_LoopA")]
+            self.assertEqual(len(loops), angles)
+            # Without steering, a loop state has the same exits as in stock and no other angle to go to.
+            exits = len(self.states(self.before)[ab.LOOP]["transitions"])
+            more = {len(states[name]["transitions"]) - exits for name in loops}
+            self.assertEqual(more == {0}, data is aimed)
+            for name in loops if data is aimed else ():
+                targets = {names[int.from_bytes(data[a:a + 2], "little")] for a, _ in states[name]["transitions"]}
+                self.assertEqual({t for t in targets if "SaganBeam" in t}, {name.replace("LoopA", "AimEnd")})
 
 
 if __name__ == "__main__":

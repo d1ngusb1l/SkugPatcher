@@ -5,6 +5,7 @@
    and starts this program. The answer goes to FOLDER\choices.txt: one KEY=0 or KEY=1 per line,
    then "done" for Play, or "closed" if the window was closed; then nothing changes and the game
    does not start.
+   The setup line that players send each other is in share.h.
    The game's start options are in launch_options.h and go to FOLDER\launch-options.txt.
    All rules about files stay in the Lua script; this only shows rows and keeps needs and
    conflicts straight while the player clicks.
@@ -22,7 +23,7 @@
 
 #define MAX_GROUPS 64
 #define MAX_ITEMS 1024
-enum { ID_GROUPS = 100, ID_ITEMS, ID_DETAILS, ID_DEFAULTS, ID_ALL_OFF, ID_AGAIN, ID_BANNER, ID_TAGS, ID_TAG_ON, ID_TAG_OFF, ID_LAUNCH };
+enum { ID_GROUPS = 100, ID_ITEMS, ID_DETAILS, ID_DEFAULTS, ID_ALL_OFF, ID_AGAIN, ID_BANNER, ID_TAGS, ID_TAG_ON, ID_TAG_OFF, ID_LAUNCH, ID_COPY, ID_PASTE };
 #define MAX_TAGS 64
 #define ALL (-1) /* the row for all characters */
 #define RED RGB(196, 20, 20)
@@ -30,8 +31,8 @@ enum { ID_GROUPS = 100, ID_ITEMS, ID_DETAILS, ID_DEFAULTS, ID_ALL_OFF, ID_AGAIN,
 
 typedef struct { wchar_t *key, *name, *problem; } Group;
 typedef struct {
-    wchar_t *key, *group, *label, *title, *needs, *clashes, *problem, *tags;
-    BOOL on, standard, fresh;
+    wchar_t *key, *group, *label, *title, *needs, *clashes, *problem, *tags, *mark; /* mark: checksum of what it does, or empty */
+    BOOL on, standard, fresh, own; /* own: part of the release */
 } Item;
 
 static Group groups[MAX_GROUPS];
@@ -42,7 +43,7 @@ static int listed[MAX_GROUPS + 1], listedCount, chosen = ALL; /* the group of ea
 static const wchar_t *tag = L""; /* the tag shown, or nothing for all patches */
 static wchar_t folder[MAX_PATH * 2], *caption = L"Patches", *message = L"";
 static BOOL again = TRUE, launching, filling, answered;
-static HWND window, groupList, itemList, details, banner, againBox, optionButton, buttons[3], tagText, tagBox, tagButtons[2];
+static HWND window, groupList, itemList, details, banner, againBox, optionButton, buttons[3], tagText, tagBox, tagButtons[2], codeText, shareButtons[2];
 static HFONT font, bold;
 static int dpi = 96;
 
@@ -201,6 +202,8 @@ static void showDetails(void) {
     SetWindowTextW(details, text);
 }
 
+#include "share.h"
+
 static int conflictCount(void) {
     const wchar_t *reason;
     int count = 0, length;
@@ -245,6 +248,15 @@ static void refresh(void) {
                                  : L"Choose the patches for the next launch.");
     if (hidden) lstrcatW(text, L" Some are only listed under All patches.");
     SetWindowTextW(banner, text);
+    if (!baseMark) lstrcpyW(text, L"Match code: none, because the mod's files are from different versions");
+    else if (!allFine()) lstrcpyW(text, L"Match code: none while a name is red");
+    else {
+        wchar_t code[10];
+        matchCode(code);
+        swprintf(text, 600, L"Match code: %ls  (same code, same patches)", code);
+    }
+    SetWindowTextW(codeText, text);
+    for (int i = 0; i < 2; i++) EnableWindow(shareButtons[i], baseMark != NULL);
     InvalidateRect(banner, NULL, TRUE);
     InvalidateRect(groupList, NULL, FALSE);
     InvalidateRect(itemList, NULL, FALSE);
@@ -347,6 +359,51 @@ static BOOL answer(BOOL play) {
     return fclose(file) == 0;
 }
 
+static void copySetup(void) {
+    static wchar_t text[SETUP_SIZE];
+    writeSetup(text);
+    size_t bytes = (wcslen(text) + 1) * sizeof *text;
+    HGLOBAL memory = GlobalAlloc(GMEM_MOVEABLE, bytes);
+    BOOL copied = FALSE;
+    if (memory) {
+        memcpy(GlobalLock(memory), text, bytes);
+        GlobalUnlock(memory);
+        /* Another program can be holding the clipboard for a moment. */
+        for (int attempt = 0; attempt < 10 && !(copied = OpenClipboard(window)); attempt++) Sleep(20);
+        if (copied) {
+            EmptyClipboard();
+            copied = SetClipboardData(CF_UNICODETEXT, memory) != NULL;
+            CloseClipboard();
+        }
+        if (!copied) GlobalFree(memory);
+    }
+    SetWindowTextW(banner, copied ? L"Copied. Paste it into a chat. Your friend copies the line and presses Paste setup."
+                                  : L"The setup could not be copied, because another program is using the clipboard. Try again.");
+}
+
+static void pasteSetup(void) {
+    static wchar_t report[12000];
+    wchar_t *text = NULL;
+    for (int attempt = 0; attempt < 10; attempt++, Sleep(20)) {
+        if (!OpenClipboard(window)) continue;
+        HANDLE memory = GetClipboardData(CF_UNICODETEXT);
+        const wchar_t *held = memory ? GlobalLock(memory) : NULL;
+        if (held) {
+            text = _wcsdup(held);
+            GlobalUnlock(memory);
+        }
+        CloseClipboard();
+        break;
+    }
+    int result = readSetup(text ? text : L"", report, 12000);
+    free(text);
+    if (result >= 0) {
+        showTag(0, chosen);
+        append(report, 12000, launching ? L"\n\nPress Play to use it." : L"\n\nPress Save to use it at the next launch.", -1);
+    }
+    MessageBoxW(window, report, L"Paste setup", MB_OK | (result == 1 ? MB_ICONINFORMATION : MB_ICONWARNING));
+}
+
 #include "launch_options.h"
 
 static void showOptionCount(void) {
@@ -420,7 +477,7 @@ static LRESULT drawRow(NMLVCUSTOMDRAW *draw, BOOL group) {
 }
 
 static void layout(int width, int height) {
-    int gap = scale(12), left = scale(250), top = scale(88), bottom = height - scale(56), note = scale(150);
+    int gap = scale(12), left = scale(250), top = scale(88), bottom = height - scale(96), note = scale(150);
     int button = scale(120), tall = scale(32);
     MoveWindow(banner, gap, scale(12), width - 2 * gap, scale(36), TRUE);
     MoveWindow(tagText, gap, scale(57), scale(44), scale(20), TRUE);
@@ -434,6 +491,9 @@ static void layout(int width, int height) {
     for (int i = 0; i < 3; i++)
         MoveWindow(buttons[i], width - (gap + button) * (3 - i), height - scale(44), button, tall, TRUE);
     MoveWindow(optionButton, width - gap - scale(160), scale(52), scale(160), scale(27), TRUE);
+    for (int i = 0; i < 2; i++)
+        MoveWindow(shareButtons[i], width - (gap + button) * (2 - i), height - scale(84), button, scale(27), TRUE);
+    MoveWindow(codeText, gap, height - scale(79), width - 2 * (gap + button) - 2 * gap, scale(20), TRUE);
     int bar = GetSystemMetrics(SM_CXVSCROLL) + scale(6);
     ListView_SetColumnWidth(groupList, 1, scale(64));
     ListView_SetColumnWidth(groupList, 0, left - scale(64) - bar);
@@ -479,6 +539,9 @@ static void create(void) {
     groupList = list(L"Characters", ID_GROUPS);
     itemList = list(L"Patches", ID_ITEMS);
     details = child(L"EDIT", L"", WS_TABSTOP | WS_VSCROLL | ES_MULTILINE | ES_READONLY, WS_EX_CLIENTEDGE, ID_DETAILS);
+    codeText = child(L"STATIC", L"", SS_NOPREFIX, 0, 0);
+    shareButtons[0] = child(L"BUTTON", L"&Copy setup", WS_TABSTOP, 0, ID_COPY);
+    shareButtons[1] = child(L"BUTTON", L"Paste s&etup", WS_TABSTOP, 0, ID_PASTE);
     againBox = child(L"BUTTON", L"&Show this window at every launch", WS_TABSTOP | BS_AUTOCHECKBOX, 0, ID_AGAIN);
     buttons[0] = child(L"BUTTON", L"Turn all &off", WS_TABSTOP, 0, ID_ALL_OFF);
     buttons[1] = child(L"BUTTON", L"&Defaults", WS_TABSTOP, 0, ID_DEFAULTS);
@@ -505,7 +568,7 @@ static LRESULT CALLBACK handle(HWND self, UINT type, WPARAM w, LPARAM l) {
     case WM_SIZE: layout(LOWORD(l), HIWORD(l)); return 0;
     case WM_GETMINMAXINFO:
         ((MINMAXINFO *)l)->ptMinTrackSize.x = scale(800);
-        ((MINMAXINFO *)l)->ptMinTrackSize.y = scale(460);
+        ((MINMAXINFO *)l)->ptMinTrackSize.y = scale(500);
         return 0;
     case WM_CTLCOLORSTATIC:
         if ((HWND)l == banner) {
@@ -562,6 +625,8 @@ static LRESULT CALLBACK handle(HWND self, UINT type, WPARAM w, LPARAM l) {
             editOptions(self);
             showOptionCount();
             return 0;
+        case ID_COPY: copySetup(); return 0;
+        case ID_PASTE: pasteSetup(); return 0;
         case ID_ALL_OFF:
             for (int i = 0; i < itemCount; i++) items[i].on = FALSE;
             refresh();
@@ -603,11 +668,11 @@ static wchar_t *readText(void) {
 
 static BOOL readRows(wchar_t *text) {
     for (wchar_t *line = text, *next; *line; line = next) {
-        wchar_t *cells[12];
+        wchar_t *cells[14];
         int count = 0;
         next = line + wcscspn(line, L"\n");
         if (*next) *next++ = 0;
-        for (wchar_t *at = line; count < 12; count++) {
+        for (wchar_t *at = line; count < 14; count++) {
             cells[count] = at;
             at += wcscspn(at, L"\t");
             if (!*at) { count++; break; }
@@ -615,13 +680,14 @@ static BOOL readRows(wchar_t *text) {
         }
         if (!wcscmp(cells[0], L"title") && count > 1) caption = cells[1];
         else if (!wcscmp(cells[0], L"message") && count > 1) message = cells[1];
+        else if (!wcscmp(cells[0], L"scripts") && count > 1) baseMark = cells[1];
         else if (!wcscmp(cells[0], L"window") && count > 1) again = *cells[1] == L'1';
         else if (!wcscmp(cells[0], L"group") && count > 3 && groupCount < MAX_GROUPS)
             groups[groupCount++] = (Group){cells[1], cells[2], cells[3]};
         else if (!wcscmp(cells[0], L"item") && count > 10 && itemCount < MAX_ITEMS)
             items[itemCount++] = (Item){cells[1], cells[2], cells[5], cells[6], cells[7], cells[8], cells[9],
-                                        count > 11 ? cells[11] : L"",
-                                        *cells[3] == L'1', *cells[4] == L'1', *cells[10] != 0};
+                                        count > 11 ? cells[11] : L"", count > 12 ? cells[12] : L"",
+                                        *cells[3] == L'1', *cells[4] == L'1', *cells[10] != 0, count > 13 && *cells[13] == L'1'};
     }
     /* Every tag once, Default and Optional first because every patch starts with one of them. */
     for (int first = 1; first >= 0; first--)

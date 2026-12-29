@@ -30,7 +30,8 @@ in `build/characters`, so the next export only makes the fighters whose presets,
 files are different. `--full` makes everything again and gives the same files.
 `--sounds-from OLD.zip` takes the added voice lines from an earlier package.
 
-To build a single patch instead:
+For a change outside the package, use the [standalone exporter](direct-export.md).
+To rebuild one patch already listed in the package, run
 
 ```powershell
 py -3 patcher/export_mod.py GAME patches --patch-files CHARACTER.NAME

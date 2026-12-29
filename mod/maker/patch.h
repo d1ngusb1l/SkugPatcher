@@ -1044,7 +1044,8 @@ typedef struct { const char *key; uint32_t crc; Bytes data; } Version; /* key: t
 typedef struct {
     char character[32];
     Patch **patch;
-    int patchCount, versionCount, badFiles;
+    char **tag; /* every tag of the installed patches of any fighter, and the usual ones */
+    int patchCount, versionCount, badFiles, tagCount;
     Version *version; /* the original first, then by number of patches */
     Arena arena;
 } Library;
@@ -1082,11 +1083,84 @@ static void closeLibrary(Library *l) {
     memset(l, 0, sizeof *l);
 }
 
+/* --- tags: what the patch window groups patches under --- */
+
+enum { TAG_LENGTH = 20 }; /* characters, as in export_mod.py; the patch window has room for 31 */
+
+static int sameTag(const char *a, const char *b) {
+    for (; *a && *b; a++, b++)
+        if ((*a >= 'A' && *a <= 'Z' ? *a + 32 : *a) != (*b >= 'A' && *b <= 'Z' ? *b + 32 : *b)) return 0;
+    return *a == *b;
+}
+
+/* The next tag of a list like "Rework|Extra buff", without the spaces around it, or NULL at the end. */
+static char *nextTag(Arena *arena, const char **list, const char *between) {
+    while (**list) {
+        const char *at = *list;
+        size_t size = strcspn(at, between);
+        *list = at + size + (at[size] != 0);
+        while (size && *at == ' ') at++, size--;
+        while (size && at[size - 1] == ' ') size--;
+        if (size) return print(arena, "%.*s", (int)size, at);
+    }
+    return NULL;
+}
+
+static int isStandardTag(const char *tag) { return sameTag(tag, "Default") || sameTag(tag, "Optional"); }
+
+static void addTags(Library *l, const char *list) {
+    for (char *tag; (tag = nextTag(&l->arena, &list, "|"));) {
+        int known = isStandardTag(tag);
+        for (int i = 0; i < l->tagCount; i++) known |= sameTag(l->tag[i], tag);
+        if (known) continue;
+        l->tag = grow(&l->arena, l->tag, l->tagCount, sizeof(char *));
+        l->tag[l->tagCount++] = tag;
+    }
+}
+
+/* Turns typed tags, separated by commas, into the list a patch file keeps. A tag that only differs in
+   capitals from a known one is that one, as the window tells them apart. NULL and a problem if one cannot be used. */
+static char *readTags(Arena *arena, const Library *l, const char *typed, char **problem) {
+    char *out = "";
+    *problem = NULL;
+    for (char *tag; (tag = nextTag(arena, &typed, ","));) {
+        int length = 0, usable = *tag != '-', twice = 0;
+        if (isStandardTag(tag)) {
+            *problem = print(arena, "Leave out the tag \"%s\". The patch gets Default or Optional from the \"On when it is added\" box.", tag);
+            return NULL;
+        }
+        for (const char *at = tag; *at; at++) {
+            byte c = (byte)*at;
+            length += (c & 0xC0) != 0x80;
+            usable &= c >= 0x80 || (c >= '0' && c <= '9') || (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || c == '_' || c == '-' || c == ' ';
+        }
+        if (!usable || length > TAG_LENGTH) {
+            *problem = print(arena, "The tag \"%s\" cannot be used. A tag has up to %d letters, digits, spaces and hyphens. Put a comma between tags.",
+                             tag, TAG_LENGTH);
+            return NULL;
+        }
+        for (int i = 0; i < l->tagCount; i++) if (sameTag(l->tag[i], tag)) { tag = l->tag[i]; break; }
+        const char *have = out;
+        for (char *other; (other = nextTag(arena, &have, "|"));) twice |= sameTag(other, tag);
+        if (!twice) out = print(arena, "%s%s%s", out, *out ? "|" : "", tag);
+    }
+    return out;
+}
+
+/* The tags of a patch as they are typed, without the Default or Optional every patch has. */
+static char *typedTags(Arena *arena, const char *list) {
+    char *out = "";
+    for (char *tag; (tag = nextTag(arena, &list, "|"));)
+        if (!isStandardTag(tag)) out = print(arena, "%s%s%s", out, *out ? ", " : "", tag);
+    return out;
+}
+
 static void addPatchFile(Library *l, const char *folder, const char *file) {
     size_t length = strlen(file);
     if (length < 7 || strcmp(file + length - 6, ".patch")) return;
     Patch *p = readPatch(print(&l->arena, "%s/%s", folder, file), file);
     if (!p) { l->badFiles++; return; }
+    addTags(l, p->tags);
     if (!fighterOf(p, l->character) || findPatch(l, p->name)) { freePatch(p); return; }
     l->patch = grow(&l->arena, l->patch, l->patchCount, sizeof(Patch *));
     l->patch[l->patchCount++] = p;
@@ -1102,6 +1176,7 @@ static int byLabel(const void *a, const void *b) {
 static int openLibrary(Library *l, const char *data01, const char *patches, const char *character) {
     memset(l, 0, sizeof *l);
     snprintf(l->character, sizeof l->character, "%s", character);
+    addTags(l, "Custom|Extra buff|New move|Reversion|Rework");
     Bytes stock = readAsset(print(&l->arena, "%s/characters-foits.gfs", data01), print(&l->arena, "characters/%s.foit", character));
     if (!stock.data) return 0;
     l->version = grow(&l->arena, NULL, 0, sizeof(Version));
@@ -1402,7 +1477,7 @@ static void numberText(char *to, size_t size, double value) {
 }
 
 static Buffer patchBytes(const Library *l, const Request *q, const Result *r, const char *name, const char *label, const char *title,
-                         const char *tag, int on) {
+                         const char *tags, int on) {
     Buffer head = {0}, blob = {0}, out = {0};
     const Patch *from = *q->from ? findPatch(l, q->from) : NULL;
     Arena a = {0};
@@ -1413,7 +1488,7 @@ static Buffer patchBytes(const Library *l, const Request *q, const Result *r, co
     putText(&head, label);
     putText(&head, title);
     putText(&head, from && !from->large ? from->script : "");
-    putText(&head, print(&a, "%s|%s", on ? "Default" : "Optional", tag));
+    putText(&head, print(&a, "%s%s%s", on ? "Default" : "Optional", *tags ? "|" : "", tags));
     putText(&head, "");
     putNumber(&head, r->needCount);
     for (int i = 0; i < r->needCount; i++) putText(&head, r->need[i].with), putText(&head, r->need[i].reason), putNumber(&head, r->need[i].stock);

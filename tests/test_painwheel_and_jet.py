@@ -443,6 +443,33 @@ class Painwheel(Staged):
 
 
 class JetSuper(Staged):
+    def test_counterhit_landing_and_air_option(self):
+        ground = self.stage("bigband", "jet-super")
+        self.assertNotIn("j.JetSuper", ground[3])
+        reader, asset, data, _ = ground
+        import jet_super
+        combined = jet_super.apply_air(reader, data, asset.art_size)
+        air = reader, asset, combined, self.table(reader, asset, combined)
+        for staged in (ground, air):
+            parts = [p for i in range(len(staged[3]["JetSuper_Land"]["frames"]))
+                     for p in self.frame(staged, "JetSuper_Land", i)]
+            self.assertEqual(sum(p["dur"] or 0 for p in parts), 32)
+            self.assertEqual(run(parts[0]["expr"], {})[1, 132], 1)
+            for part in parts[1:]:
+                self.assertNotIn((1, 132), run(part["expr"], {}))
+        for name in ("JumpFall_Loop", "j.WP"):
+            routes = self.routes(air, name)
+            ours = [steps for target, steps in routes if target == "j.JetSuper"]
+            self.assertTrue(ours)
+            self.assertEqual(len(ours), sum(target == "j.Timpani" for target, _ in routes))
+            self.assertEqual([s["directions"][0] for s in ours[0]], [B, DB, D])
+            self.assertEqual(ours[0][0]["buttons"][KK], 2)
+        entry = self.frame(air, "j.JetSuper", 0)[0]
+        self.assertEqual([run(entry["expr"], {})[1, v] for v in (59, 158, 159)], [0, 0, 0])
+        for name in ("j.JetSuper", "s.JetSuper"):
+            offset = air[3][name]["headerEnd"] + 2
+            self.assertEqual(struct.unpack_from("<H", air[2], offset)[0], air[3]["JetSuper_Climb"]["id"])
+
     def test_routes(self):
         staged = reader, asset, data, states = self.stage("bigband", "jet-super")
         stock = self.table(reader, asset, asset.foit)

@@ -38,7 +38,9 @@ times. Later exports only make the fighters that changed.
 
 - **`PatchWindow.exe`** (`mod/window`) is the window before the game. It is a program of its own
   because SkullLoader runs mods while Windows is still loading the game, when a window cannot be
-  opened.
+  opened. `share.h` writes and reads the line that players send each other, and makes the match
+  code. `native_mod.lua` gives it a checksum of what each patch does, without its texts and tags.
+  A script with `displayOnly` in the package file changes nothing in a match and is left out.
 - **`GameStart.dll`** (`mod/window/game_start.c`) adds the chosen launch options to the game's
   command line, in memory, just before the game reads it, and brings the game's window to the
   front. It also ends the game's process if the player closes the patch window.

@@ -5,6 +5,7 @@
   "description": "Eliza's L, M and H servant summons each count as their own move for the infinite prevention.",
   "author": "d1ngusb1l",
   "skugMoves": 15,
+  "includedIn": 16,
   "changes": {
     "eliza": [
       {

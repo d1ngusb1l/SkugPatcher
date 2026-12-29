@@ -63,6 +63,16 @@ class Asset:
             raise PresetError("Truncated character data")
         self.art_size = len(reader.first_asset(
             folder, ["characters-art.gfs", "characters-art-retail.gfs"], f"characters/{character}.art"))
+        self._index(reader, game)
+
+    def with_foit(self, data):
+        """Index a reconstructed base using the same art bank as stock."""
+        asset = Asset.__new__(Asset)
+        asset.foit, asset.art_size = data, self.art_size
+        asset._index(self.reader, self.game)
+        return asset
+
+    def _index(self, reader, game):
         self.sha256 = hashlib.sha256(self.foit).hexdigest()
         self.reader = reader
         self.game = game
@@ -1581,6 +1591,7 @@ import annie_star
 KINDS["free-star-cancel"] = annie_star.compile_star
 import annie_beam
 KINDS["beam-aim"] = annie_beam.compile_beam
+KINDS["beam-steering"] = annie_beam.compile_steering
 import annie_star_bar
 KINDS["star-bar"] = annie_star_bar.compile_star_bar
 import annie_divekick
@@ -1589,16 +1600,14 @@ import fortune_jlk
 KINDS["fortune-jlk"] = fortune_jlk.compile_jlk
 import fortune_assist
 KINDS["fortune-assist"] = fortune_assist.compile_assist
-import move_ids
-KINDS["move-ids"] = move_ids.compile_ids
-import slurp_armor
-KINDS["slurp-armor"] = slurp_armor.compile_armor
 import robo_heads
 KINDS["head-ceiling-bounce"] = robo_heads.compile_heads
 import eliza_slaughter
 KINDS["slaughter-wallbounce"] = eliza_slaughter.compile_slaughter
 import eliza_summons
 KINDS["summon-ex"] = eliza_summons.compile_summons
+import lenient_pp
+KINDS["lenient-pp"] = lenient_pp.compile_change
 import dahlia_c4
 KINDS["assist-c4-damage"] = dahlia_c4.compile_c4
 import dahlia_barrel
@@ -1608,6 +1617,10 @@ import charge_flames
 KINDS["charge-flames"] = charge_flames.compile_flames
 import stored_hatred
 KINDS["stored-hatred"] = stored_hatred.compile_stored
+import move_ids
+KINDS["move-ids"] = move_ids.compile_ids
+import slurp_armor
+KINDS["slurp-armor"] = slurp_armor.compile_armor
 
 
 
@@ -1640,7 +1653,13 @@ def compile_preset(reader, game, preset):
     patch = {"version": 1, "foitSha256": asset.sha256}
     patch.update({key: value for key, value in body.items() if value or key == "edits"})
     # Self-check: the stager must accept the patch against this exact FOIT.
-    stage_stun.stage(reader, asset.foit, asset.art_size, patch)
+    check = patch
+    if preset["kind"] == "jet-super" and preset.get("airExtension"):
+        # This option targets states created by the required ground preset.
+        base = load_preset(Path(__file__).resolve().parents[1] / "presets/bigband/jet-super.preset.json")
+        ground = jet_super.compile_jet_super(asset, base)
+        check = {**patch, "stateAppends": ground["stateAppends"] + patch["stateAppends"]}
+    stage_stun.stage(reader, asset.foit, asset.art_size, check)
     return patch, (note is not None and note != asset.sha256)
 
 

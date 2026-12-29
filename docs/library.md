@@ -1,6 +1,6 @@
 # Making a package
 
-Everything up to SkugMoves 15 is part of the full release. New patches come as packages, unless they need something only a full release can do.
+Everything up to SkugMoves 16 is part of the full release. New patches come as packages, unless they need something only a full release can do.
 
 A package is a small set of `.patch` files that players drop into `mods\SkugMoves\patches`. It needs no new release of the whole mod, and only the characters in it are built and tested.
 
@@ -28,7 +28,7 @@ Make a folder in `library` with a lower case name and put a `package.json` in it
   "title": "Filia cancels",
   "description": "A new dash cancel for Filia.",
   "author": "your name",
-  "skugMoves": 15,
+  "skugMoves": 16,
   "changes": {
     "filia": [
       {
@@ -55,7 +55,7 @@ Make a folder in `library` with a lower case name and put a `package.json` in it
 ## 2. Build, test and zip
 
 ```powershell
-py -3 patcher/library.py build filia-cancels GAME --release SkugMoves-v15.zip
+py -3 patcher/library.py build filia-cancels GAME --release SkugMoves-v16.zip
 ```
 
 `GAME` is your game folder with stock `data01`. `--release` is the SkugMoves zip that players have. Without it, the copy installed in `GAME` is used.
@@ -82,7 +82,7 @@ Commit the package's folder, the presets and `library/README.md`. The `.patch` f
 The download link in the list needs a GitHub release with the zip. Its tag is the name of the zip:
 
 ```powershell
-gh release create filia-cancels-v1 build/library/filia-cancels-v1.zip --latest=false --title "Filia cancels v1" --notes "For SkugMoves 15. Unpack into mods\SkugMoves\patches."
+gh release create filia-cancels-v1 build/library/filia-cancels-v1.zip --latest=false --title "Filia cancels v1" --notes "For SkugMoves 16. Unpack into mods\SkugMoves\patches."
 ```
 
 Keep `--latest=false`. Otherwise GitHub shows the package as the latest SkugMoves.
@@ -90,9 +90,9 @@ Keep `--latest=false`. Otherwise GitHub shows the package as the latest SkugMove
 ## After a full release
 
 ```powershell
-py -3 patcher/library.py check --release SkugMoves-v16.zip
+py -3 patcher/library.py check --release SkugMoves-v17.zip
 ```
 
-This takes seconds and needs no game files. It lists the packages that do not fit the new version. A package keeps working if none of its characters' `base` changes were altered. For one that does not fit, set `skugMoves` to the new version, raise `version` and build it again. If the release now contains a package's patches, delete that package.
+This takes seconds and needs no game files. It lists the packages that do not fit the new version. A package keeps working if none of its characters' `base` changes were altered. For one that does not fit, set `skugMoves` to the new version, raise `version` and build it again. If the release now contains a package's patches, add `"includedIn"` with the number of that release to its `package.json` and leave the rest as it is. The package stays in the list for players of the older version, and `build` and `check` skip it for newer ones.
 
 `check` without `--release` also runs with the unit tests. It finds packages that were edited but not built again.

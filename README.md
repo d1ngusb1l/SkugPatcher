@@ -44,6 +44,8 @@ The mod has been played online between people using the same changes. Both playe
 
 One different patch can desync the match, so agree on a set first. The defaults are the easiest one to match.
 
+**Copy setup** in the patch window puts your choices on the clipboard as one line of text. Your friend copies that line and presses **Paste setup**, which sets the same patches and says which patch files are missing or different. The window also shows a **match code**: if both of you see the same one, you have the same patches.
+
 **Turn every patch off before you play someone who doesn't have the mod.**
 
 ## Making a patch
@@ -51,6 +53,8 @@ One different patch can desync the match, so agree on a set first. The defaults 
 Open `mods\SkugMoves\PatchMaker.exe`, pick a character and a move, change the numbers, name the patch and save it. It appears in the patch window the next time you start the game.
 
 To share a patch, send its `.patch` file from `mods\SkugMoves\patches`. To add one you received, put it in that folder.
+
+From source, you can [export a standalone patch](docs/direct-export.md) from FOIT values, an edited archive, presets or your own Python code without editing a package.
 
 The patch maker cannot add new moves, cancels or inputs. For those, see [Making complex patches](docs/making-complex-patches.md), with its [preset reference](docs/preset-reference.md) and [game data](docs/game-data.md) pages. They need Python.
 

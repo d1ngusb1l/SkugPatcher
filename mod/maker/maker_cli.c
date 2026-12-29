@@ -2,17 +2,19 @@
 
      maker_cli values DATA01 PATCHES CHARACTER FROM KEY...            the present values
      maker_cli make DATA01 PATCHES CHARACTER FROM OUT.patch NAME KEY=NEW...
+                                                                      tags=A,B sets its tags
      maker_cli recipe FILE.patch                                      the edits a patch was made from
+     maker_cli tags FILE.patch                                        its tags, as they are typed in the window
      maker_cli moves DATA01 PATCHES CHARACTER FROM                    every state and what it has
 
    FROM is the name of the patch to start from, or - for the original fighter. */
 #include "patch.h"
 
 int main(int count, char **word) {
-    if (count == 3 && !strcmp(word[1], "recipe")) {
+    if (count == 3 && (!strcmp(word[1], "recipe") || !strcmp(word[1], "tags"))) {
         Patch *p = readPatch(word[2], "");
         if (!p) return 1;
-        fputs(p->recipe, stdout);
+        fputs(*word[1] == 'r' ? p->recipe : typedTags(&p->arena, p->tags), stdout);
         freePatch(p);
         return 0;
     }
@@ -42,7 +44,13 @@ int main(int count, char **word) {
     } else if (!strcmp(word[1], "make") && count > 8) {
         Wanted *wanted = calloc(count, sizeof *wanted);
         Request q = {from, word[7], wanted, 0};
+        char *tags = "Custom", *problem;
         for (int i = 8; i < count; i++) {
+            if (!strncmp(word[i], "tags=", 5)) {
+                tags = readTags(&l.arena, &l, word[i] + 5, &problem);
+                if (!tags) { printf("problem\t%s\n", problem); return 1; }
+                continue;
+            }
             char *is = strrchr(word[i], '=');
             Wanted *w = &wanted[q.count++];
             if (!is) return 2;
@@ -58,7 +66,7 @@ int main(int count, char **word) {
             for (int i = 0; i < r.clashCount; i++) printf("clash\t%s\t%s\n", r.clash[i].with, r.clash[i].reason);
             for (int i = 0; i < r.noteCount; i++) printf("note\t%s\n", r.note[i]);
             printf("versions\t%d of %d\n", r.madeCount, l.versionCount);
-            Buffer out = patchBytes(&l, &q, &r, word[7], word[7], "Test", "Custom", 1);
+            Buffer out = patchBytes(&l, &q, &r, word[7], word[7], "Test", tags, 1);
             FILE *file = openFile(word[6], "wb");
             bad = !file || fwrite(out.data, 1, out.size, file) != (size_t)out.size;
             if (file) fclose(file);

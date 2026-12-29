@@ -2,7 +2,8 @@
 
 The direction held as the charge ends picks the angle: up and up-back ``angle``, up-forward ``diagonal``, forward or
 nothing straight, down-forward and down the same below. With ``steering``, holding a punch turns her by one ``step``
-every ``stepTicks`` ticks toward the angle of the held direction (nothing held: she keeps the angle).
+every ``stepTicks`` ticks toward the angle of the held direction (nothing held: she keeps the angle). Steering can
+also come from a change of its own (kind ``beam-steering``), which only does something together with ``beam-aim``.
 
 How the pieces turn:
 
@@ -72,6 +73,19 @@ def compile_beam(asset, preset):
     if not 1 <= preset["stepTicks"] <= 4:
         raise cp.PresetError("stepTicks must be 1 to 4")
     return {"edits": [], "stateAppends": [{"kind": "annieBeam", "config": {k: preset[k] for k in KEYS}}]}
+
+
+def compile_steering(asset, preset):
+    import compile_preset as cp
+    if asset.sha256 != preset["foitSha256"]:
+        raise cp.PresetError("Recheck Annie against this FOIT")
+    return {"edits": [], "stateAppends": [{"kind": "annieBeamSteering"}]}
+
+
+def with_steering(config, appends):
+    """The settings of the aimed beam, steered if another chosen change asks for it, whatever their order."""
+    asked = any(isinstance(item, dict) and item.get("kind") == "annieBeamSteering" for item in appends)
+    return {**config, "steering": True} if asked else config
 
 
 # --- geometry (y down, as in the sprites) --------------------------------------------------------------------------

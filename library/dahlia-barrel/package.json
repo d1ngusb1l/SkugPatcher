@@ -5,6 +5,7 @@
   "description": "Black Dahlia slides further on her Barrel's oil, and repeated hits of the rolling Barrel in a combo do more and more damage.",
   "author": "d1ngusb1l",
   "skugMoves": 15,
+  "includedIn": 16,
   "changes": {
     "blackdahlia": [
       {

@@ -11,6 +11,8 @@
   python foit.py apply  GAME.gfs EDITS.json OUT.gfs     several fighters and edits from one file
   python foit.py diff   OLD.gfs NEW.gfs                 every value that differs
 
+For SkugMoves .patch output from source, see tools/export_patch.py --help.
+
 PATH is a state name, or #N/state for child object N:   s.Jab     #32/ShotSetupStraight
 EDIT is PATH/value=old:new                              s.Jab/f7/p0/hit/damage=300:350
 The old value must match the file, otherwise nothing is written. GAME.gfs is only
@@ -420,6 +422,7 @@ def read_table(r, path, tables):
     r.skip(1)
     states = []
     for number in range(r.u(2)):
+        state_start = r.pos
         flags = r.u(1)
         if flags & ~15:
             raise FoitError("unexpected state data")
@@ -428,8 +431,9 @@ def read_table(r, path, tables):
         transitions, state["next"], frames = r.u(2), r.u(2), r.u(2)
         state["frames"] = []
         for _ in range(frames):
+            frame_start = r.pos
             sprites = [r.u(2) for _ in range(3)]
-            state["frames"].append({"sprites": sprites, "parts": read_parts(r)})
+            state["frames"].append({"sprites": sprites, "parts": read_parts(r), "span": (frame_start, r.pos)})
         state["tick"] = None
         if r.u(1):
             condition = read_condition(r)
@@ -437,6 +441,7 @@ def read_table(r, path, tables):
             state["tick"][0]["condition"] = condition
         state["entry"] = read_script(r) if r.u(1) else []
         state["exits"] = [(r.u(2), read_condition(r)) for _ in range(transitions)]
+        state["span"] = (state_start, r.pos)
         states.append(state)
     table = {"path": path, "name": None, "states": states, "defaults": None}
     tables.append(table)

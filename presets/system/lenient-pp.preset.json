@@ -1,0 +1,7 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "*",
+  "kind": "lenient-pp",
+  "description": "Allow overlapping punch presses up to two frames apart for ground dash, air dash and pushblock."
+}

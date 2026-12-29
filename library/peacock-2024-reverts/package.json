@@ -5,6 +5,7 @@
   "description": "Peacock's nerfs from the May 2024 balance patch can be undone one by one.",
   "author": "d1ngusb1l",
   "skugMoves": 15,
+  "includedIn": 16,
   "changes": {
     "peacock": [
       {

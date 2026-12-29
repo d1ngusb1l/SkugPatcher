@@ -236,10 +236,21 @@ class PackageTest(unittest.TestCase):
         self.assertEqual(presets - found, set())
         jet, = [change for change in package["characters"]["bigband"] if change["preset"] == "jet-super"]
         self.assertEqual(jet["sounds"], ["jet-lines"])
+        air, = [c for c in package["characters"]["bigband"] if c["name"] == "jet-super-air"]
+        self.assertEqual([need["with"] for need in air["needs"]], ["jet-super"])
         # Off unless chosen: patches that were separate, and the other version of a change.
         self.assertEqual({(character, change["name"]) for character, changes in package["characters"].items()
                           for change in changes if not change.get("default", True)},
-                         {("annie", "divekick"), ("annie", "star-bar"), ("blackdahlia", "assist-c4"), ("cerebella", "lockload-l-reflector-buff"),
+                         {("annie", "beam-aim"), ("annie", "beam-steering"), ("annie", "divekick"), ("annie", "star-bar"),
+                          ("bigband", "jet-super-air"), ("blackdahlia", "assist-c4"),
+                          ("cerebella", "lockload-l-reflector-buff"),
+                          ("blackdahlia", "barrel-oil-slide"), ("blackdahlia", "barrel-repeat-damage"), ("eliza", "summon-ips"),
+                          ("msfortune", "full-cat-scratch-assists"), ("painwheel", "stored-hatred"),
+                          ("umbrella", "slurp-armor"),
+                          *(("peacock", name) for name in (
+                              "argus-damage", "bang-m-blockstun", "bang-m-hitbox", "bang-m-hurtbox", "bang-m-pull", "bang-m-recovery",
+                              "chk-blockstun", "george-fuse", "george-l-blockstun", "lenny-chip", "lenny-counter-hit", "lenny-damage",
+                              "lenny-meter", "lenny-push", "lenny-startup", "projectile-meter", "shadow-trade")),
                           ("msfortune", "jlk-rework"),
                           *(("fukua", name) for name in (
                               "dash-speed", "l-shadow-knockdown", "m-shadow-range", "h-shadow-startup", "shadow-first-hit-scaling",
@@ -247,9 +258,9 @@ class PackageTest(unittest.TestCase):
         tagged = lambda tag: {f"{character}.{change['name']}" for character, changes in package["characters"].items()
                               for change in changes if tag in export_mod.tags_of(change)}
         self.assertEqual(tagged("Rework"), {"annie.star-bar"} | {
-            f"umbrella.{change['name']}" for change in package["characters"]["umbrella"]})
+            f"umbrella.{change['name']}" for change in package["characters"]["umbrella"] if change["name"] != "slurp-armor"})
         self.assertEqual({key for key in tagged("Default") if key.startswith("annie.")} - tagged("Reversion"),
-                         {"annie.meteor-strike-freeze", "annie.free-star-cancel", "annie.beam-aim"})
+                         {"annie.meteor-strike-freeze", "annie.free-star-cancel"})
         # Every switch of the first version 14 is still there or passed on.
         now = {f"{character}.{name}" for character, changes in package["characters"].items()
                for change in changes for name in (change["name"], *change.get("was", ()))}
@@ -618,7 +629,7 @@ class ModTest(ModFixture):
         self.add_patch()
         self.settings(window="on")
         self.play({"ann_one": 1, "ann_two": 1, "ann_three": 0, "ann_extra": 1, "bob_fast": 1, "window": 1})
-        self.assertEqual(self.shown()["ann.extra"][3:5] + self.shown()["ann.extra"][10:], ["0", "0", "new", "Optional"])
+        self.assertEqual(self.shown()["ann.extra"][3:5] + self.shown()["ann.extra"][10:12], ["0", "0", "new", "Optional"])
         self.assertEqual(self.shown()["ann.one"][10], "")
         self.check(11, 1)
         self.play(None)
@@ -638,6 +649,44 @@ class ModTest(ModFixture):
         path.write_bytes(b"not a patch")
         self.assertIn("ann.extra.patch: not used", self.launch())
         self.check(3, 1)
+
+    def test_what_players_compare(self):
+        """The window gets a checksum of what each patch does, which its texts and tags do not change."""
+        self.package["system"] = {"changes": [], "luaMods": [
+            {"file": "x.lua", "name": "Always"},
+            {"file": "y.lua", "name": "Rule", "switch": "rule", "label": "Rule", "title": "Rule"},
+            {"file": "z.lua", "name": "Shown", "switch": "shown", "label": "Shown", "title": "Shown", "displayOnly": True}]}
+        for name in ("Always", "Rule", "Shown"):
+            (self.root / f"mods/{name}.lua").write_text(name)
+
+        def rows():
+            self.settings("on")
+            self.play({"window": "0"})
+            return {key: row[12:] if row[0] == "item" else row[1:] for key, row in self.shown().items() if row[0] in ("item", "scripts")}
+
+        self.install()
+        self.add_patch()
+        first = rows()
+        self.assertEqual({key: row[1] for key, row in first.items() if key != "scripts"},
+                         {"rule": "1", "shown": "1", "ann.one": "1", "ann.two": "1", "ann.three": "1", "bob.fast": "1", "ann.extra": "0"})
+        self.assertEqual({len(row[0]) for key, row in first.items() if key != "shown"}, {8})
+        self.assertEqual(first["shown"][0], "")
+        for change in self.package["characters"]["ann"]:
+            change.update(label="Other", title="Other", tags=["Other"])
+        (self.root / "mods/Shown.lua").write_text("changed")
+        self.install()
+        # The patch maker adds its own notes at the end of the head.
+        path = self.mod / "patches/ann.extra.patch"
+        body = path.read_bytes()[12:]
+        size, = struct.unpack_from("<I", body)
+        body = struct.pack("<I", size + 10) + body[4:4 + size] + b"MAKER1note" + body[4 + size:]
+        path.write_bytes(b"SKUGPTC4" + struct.pack("<I", zlib.crc32(body)) + body)
+        self.assertEqual(rows(), first)
+        for name in ("Always", "Rule"):
+            (self.root / f"mods/{name}.lua").write_text("changed")
+        self.install("other")
+        self.add_patch("other")
+        self.assertFalse([key for key, row in rows().items() if key != "shown" and row[0] == first[key][0]])
 
     def test_clash_opens_the_window_and_never_reaches_the_game(self):
         self.add_patch()

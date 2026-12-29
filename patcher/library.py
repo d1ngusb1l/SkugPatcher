@@ -1,7 +1,7 @@
 """Build and check the packages in library/: patches that are added to a released SkugMoves.
 
-    py -3 patcher/library.py build NAME GAME --release SkugMoves-v15.zip
-    py -3 patcher/library.py check [--release SkugMoves-v16.zip]
+    py -3 patcher/library.py build NAME GAME --release SkugMoves-v16.zip
+    py -3 patcher/library.py check [--release SkugMoves-v17.zip]
 
 ``build`` makes the patch files of one package, tests them and writes the zip for players. Only the
 characters in the package are built. The players' copy of SkugMoves is not updated by a package, so
@@ -34,6 +34,7 @@ LIBRARY = ROOT / "library"
 DOWNLOAD = "https://github.com/d1ngusb1l/SkugPatcher/releases/download/{0}/{0}.zip"
 START, END = "<!-- packages: written by library.py -->", "<!-- end of packages -->"
 INFO = {"format": str, "version": int, "title": str, "description": str, "author": str, "skugMoves": int, "changes": dict}
+INCLUDED = "includedIn"  # optional: the SkugMoves version that has the patches of the package itself
 # What a player's installation can only get from a full release.
 FULL_RELEASE = {"base": "a base change alters what the released patches are stored on top of",
                 "sounds": "new sounds are not patch files", "was": "it takes over a switch of the release"}
@@ -153,8 +154,11 @@ def load_package(folder):
     if info.get("format") != "skug-library-package":
         raise ValueError(f"{name}: package.json needs \"format\": \"skug-library-package\"")
     wrong = [key for key, kind in INFO.items() if type(info.get(key)) is not kind or not info[key]]
-    if wrong or set(info) - set(INFO):
-        raise ValueError(f"{name}: missing, wrong or unknown in package.json: {', '.join(wrong + sorted(set(info) - set(INFO)))}")
+    unknown = sorted(set(info) - {*INFO, INCLUDED})
+    if INCLUDED in info and (type(info[INCLUDED]) is not int or info[INCLUDED] <= info["skugMoves"]):
+        wrong.append(INCLUDED)
+    if wrong or unknown:
+        raise ValueError(f"{name}: missing, wrong or unknown in package.json: {', '.join(wrong + unknown)}")
     if any(set(info[key]) & set("|\r\n\t") for key in ("title", "description", "author")):
         raise ValueError(f"{name}: title, description and author are one line without |")
     for character, changes in info["changes"].items():
@@ -204,6 +208,11 @@ def read_file(path):
 
 def folders(library):
     return sorted(path.parent for path in library.glob("*/package.json"))
+
+
+def separate(info, version):
+    """Whether a player of this SkugMoves version still needs the package for its patches."""
+    return INCLUDED not in info or info[INCLUDED] > version
 
 
 def label_of(name, info):
@@ -338,11 +347,13 @@ def build(name, game, release, reader_path, jobs, cache, output, library=LIBRARY
     folder = library / name
     info = load_package(folder)
     official = official or export_mod.load_package(ROOT / "packages/skugmoves.json")
+    if not separate(info, release.version):
+        raise ValueError(f"{name} is part of SkugMoves since version {info[INCLUDED]}")
     if not info["skugMoves"] == release.version == official["modVersion"]:
         raise ValueError(f"The package is for SkugMoves {info['skugMoves']}, the release is {release.version} and "
                          f"packages/skugmoves.json is {official['modVersion']}. They have to be the same")
     others = [read_package(path) for path in folders(library) if path != folder]
-    others = [other for other in others if set(other.info["changes"]) & set(info["changes"])]
+    others = [other for other in others if separate(other.info, release.version) and set(other.info["changes"]) & set(info["changes"])]
     check_names(info, release, others)
     package = merged(info, others, official)
     package = export_mod.with_system(package, list(package["characters"]))
@@ -417,8 +428,9 @@ def table(packages):
         labels = "<br>".join(f"[{character}: {patch.shown['label'].replace('|', '/')}]({package.name}/{file})"
                              for file, patch in package.patches.items() for character in patch.fighters)
         label = label_of(package.name, package.info)
+        made_for = f"SkugMoves {package.info['skugMoves']}" + (f"<br>Part of {package.info[INCLUDED]}" if INCLUDED in package.info else "")
         out.append(f"| [**{package.info['title']}**]({package.name}/package.json)<br>{package.info['description']} | {labels} "
-                   f"| SkugMoves {package.info['skugMoves']} | [{label}]({DOWNLOAD.format(label)}) |")
+                   f"| {made_for} | [{label}]({DOWNLOAD.format(label)}) |")
     return "\n".join(out)
 
 
@@ -457,8 +469,9 @@ def check(library=LIBRARY, release=None):
         for file in package.patches:
             if owner.setdefault(file, package.name) != package.name:
                 out.append((package.name, f"{file} is also in {owner[file]}"))
-    for package in packages if release else ():
-        others = [other for other in packages if other is not package]
+    here = [package for package in packages if separate(package.info, release.version)] if release else []
+    for package in here:
+        others = [other for other in here if other is not package]
         try:
             check_names(package.info, release, others)
         except ValueError as error:
@@ -496,6 +509,9 @@ def main():
             print(f"{name}: {problem}", file=sys.stderr)
         fine = [package.name for package in packages if package.name not in dict(problems)]
         print(f"{len(fine)} of {len(folders(LIBRARY))} packages are fine" + (f" on SkugMoves {release.version}" if release else ""))
+        inside = [package.name for package in packages if release and not separate(package.info, release.version)]
+        if inside:
+            print(f"Part of SkugMoves {release.version} itself: {', '.join(inside)}")
         return 1 if problems else 0
     except (OSError, ValueError, TypeError, KeyError, AttributeError, struct.error) as error:
         print(f"Failed: {error}", file=sys.stderr)

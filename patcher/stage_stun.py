@@ -376,6 +376,10 @@ def stage(reader, source, art_size, patch):
     appends = patch.get("stateAppends", [])
     if not isinstance(appends, list):
         raise ValueError("stateAppends must be a list")
+    # Compiled profile filenames can sort the air extension before its base.
+    # Insert extra PP routes after changes that rely on fixed transition indexes.
+    priority = {"jetSuperAir": 1, "lenient-pp": 2}
+    appends = sorted(appends, key=lambda item: priority.get(item.get("kind"), 0) if isinstance(item, dict) else 0)
     for item in appends:
         # New states assembled from the staged FOIT, appended last (state_append.py verifies).
         if isinstance(item, dict) and item.get("kind") == "scalpelRecovery":
@@ -414,9 +418,17 @@ def stage(reader, source, art_size, patch):
             import bunny_pairs
             output = bunny_pairs.apply(reader, bytes(output), art_size, item)
             continue
+        if isinstance(item, dict) and item.get("kind") == "jetSuperAir":
+            import jet_super
+            output = jet_super.apply_air(reader, bytes(output), art_size)
+            continue
         if isinstance(item, dict) and item.get("kind") == "jetSuper":
             import jet_super
             output = jet_super.apply(reader, bytes(output), art_size, item["config"])
+            continue
+        if isinstance(item, dict) and item.get("kind") == "lenient-pp":
+            import lenient_pp
+            output = lenient_pp.apply(reader, bytes(output), art_size)
             continue
         if isinstance(item, dict) and item.get("kind") == "painwheel":
             import painwheel
@@ -436,8 +448,11 @@ def stage(reader, source, art_size, patch):
             continue
         if isinstance(item, dict) and item.get("kind") == "annieBeam":
             import annie_beam
-            output = annie_beam.apply(reader, bytes(output), art_size, item["config"])
+            output = annie_beam.apply(reader, bytes(output), art_size,
+                                      annie_beam.with_steering(item["config"], appends))
             continue
+        if isinstance(item, dict) and item.get("kind") == "annieBeamSteering":
+            continue  # read by annieBeam above; nothing on its own
         if isinstance(item, dict) and item.get("kind") == "annieStarBar":
             import annie_star_bar
             output = annie_star_bar.apply(reader, bytes(output), art_size, item["config"])
@@ -449,14 +464,6 @@ def stage(reader, source, art_size, patch):
         if isinstance(item, dict) and item.get("kind") == "fortuneJlk":
             import fortune_jlk
             output = fortune_jlk.apply(reader, bytes(output), art_size, item["config"])
-            continue
-        if isinstance(item, dict) and item.get("kind") == "moveIds":
-            import move_ids
-            output = move_ids.apply(reader, bytes(output), art_size, item["config"])
-            continue
-        if isinstance(item, dict) and item.get("kind") == "slurpArmor":
-            import slurp_armor
-            output = slurp_armor.apply(reader, bytes(output), art_size)
             continue
         if isinstance(item, dict) and item.get("kind") == "fortuneAssist":
             import fortune_assist
@@ -485,6 +492,14 @@ def stage(reader, source, art_size, patch):
         if isinstance(item, dict) and item.get("kind") == "storedHatred":
             import stored_hatred
             output = stored_hatred.apply(reader, bytes(output), art_size, item["config"])
+            continue
+        if isinstance(item, dict) and item.get("kind") == "moveIds":
+            import move_ids
+            output = move_ids.apply(reader, bytes(output), art_size, item["config"])
+            continue
+        if isinstance(item, dict) and item.get("kind") == "slurpArmor":
+            import slurp_armor
+            output = slurp_armor.apply(reader, bytes(output), art_size)
             continue
         if isinstance(item, dict) and item.get("kind") == "elizaSlaughter":
             import eliza_slaughter

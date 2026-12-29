@@ -210,6 +210,7 @@ local function readPatch(name, packs)
             return whole:sub(offset + 1, offset + size)
         end
     end
+    local first = at
     count, at = string.unpack("<I4", head, at)
     for _ = 1, count do
         local character, amount
@@ -231,6 +232,9 @@ local function readPatch(name, packs)
             pack.changes[#pack.changes + 1], pack.byName[own.name] = own, own
         end
     end
+    -- What the patch does, so players can compare theirs: not its texts and tags before this part, nor what
+    -- the patch maker keeps after it.
+    change.mark = string.format("%08x", crc32(head:sub(first, at - 1) .. text:sub(blob)))
 end
 
 -- Every character with its patches. ``bases`` maps the names of the larger changes that are on to
@@ -364,6 +368,10 @@ local function writeSettings(items, settings)
     file:close()
 end
 
+local function scriptMark(name)
+    return string.format("%08x", crc32(readFile(modsDir .. name .. ".lua") or ""))
+end
+
 -- Every switch, in the order shown: the system ones, then each character's.
 local function listItems(packs)
     local items, byKey, scripts = {}, {}, {}
@@ -387,13 +395,15 @@ local function listItems(packs)
         for _, change in ipairs(packs[character].changes) do
             if change.name:find("^system%.") then
                 add({ key = change.name, group = "system", label = change.label, title = change.title,
-                      default = change.default, tags = change.tags, needs = needsOf("system", change), clashes = {} })
+                      default = change.default, tags = change.tags, needs = needsOf("system", change), clashes = {},
+                      file = change.file, mark = change.mark })
             end
         end
     end
     for _, script in ipairs(SCRIPTS) do
         add({ key = script.key, group = "system", label = script.label, title = script.title, default = true,
-              tags = script.tags, needs = {}, clashes = {}, script = script.name })
+              tags = script.tags, needs = {}, clashes = {}, script = script.name, own = true,
+              mark = not script.shown and scriptMark(script.name) or "" })
     end
     local order = { table.unpack(CHARACTERS) }
     table.sort(order, function(a, b) return (NAMES[a] or a) < (NAMES[b] or b) end)
@@ -401,7 +411,7 @@ local function listItems(packs)
         for _, change in ipairs(packs[character].changes) do
             if not change.name:find("^system%.") then
                 local item = { key = character .. "." .. change.name, group = character, label = change.label, file = change.file,
-                               title = change.title, default = change.default, tags = change.tags, was = change.was,
+                               title = change.title, default = change.default, tags = change.tags, was = change.was, mark = change.mark,
                                clashes = {}, problem = change.problem }
                 item.needs = needsOf(character, change)
                 if change.script ~= "" then
@@ -729,6 +739,14 @@ local function writeRows(items, byKey, order, settings, state, others, message)
     row("title", "@NAME@ @VERSION@")
     row("window", settings.window and 1 or 0)
     if message then row("message", message) end
+    local own, scripts = {}, { ["@NAME@.lua"] = true }
+    for _, name in ipairs(PATCHES) do own[name:lower()] = true end
+    for _, script in ipairs(SCRIPTS) do scripts[script.name .. ".lua"] = true end
+    local always = {}
+    for _, name in ipairs(OWN_FILES) do
+        if not scripts[name] then always[#always + 1] = scriptMark(name:sub(1, -5)) end
+    end
+    row("scripts", table.concat(always))
     row("group", "system", "System", "")
     local listed = {}
     for _, item in ipairs(items) do listed[item.group] = true end
@@ -759,7 +777,7 @@ local function writeRows(items, byKey, order, settings, state, others, message)
         end
         row("item", item.key, item.group, settings.values[item.key] and not settings.off and 1 or 0, item.default and 1 or 0, item.label, item.title,
             table.concat(needs, "|"), table.concat(clashes, "|"), item.problem or scriptProblem(item) or "",
-            seen and "" or "new", item.tags)
+            seen and "" or "new", item.tags, item.mark or "", (item.own or own[(item.file or ""):lower()]) and 1 or 0)
     end
     writeFile(dir .. "window.txt", table.concat(out, "\n") .. "\n")
 end

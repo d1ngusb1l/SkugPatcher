@@ -1,0 +1,9 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "bigband",
+  "kind": "jet-super",
+  "description": "Optional air 214KK using Tympani Drive air inputs and the Rising Super-Sonic Jazz climb and recovery.",
+  "foitSha256": "6b70ab58d42d8a9a015644f3bd934b093fe6209bdc69058895ebf13f707b38e3",
+  "airExtension": true
+}

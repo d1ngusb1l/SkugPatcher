@@ -27,6 +27,7 @@ KEPT_NAME, HITPAUSE = 174, 52
 QUOTE, JET = 0xA84D8DA1, 0x7C84B927       # the win pose's two sounds: his line and the engine
 X_SPEED, Y_SPEED, HEIGHT, SCREEN_TOP, SCALE_X, SCALE_Y = 158, 159, 161, 17, 164, 165
 ON_GROUND, BLOCKED, REACTION, SHAKE, FACING, TOWARD, ARMOR, SUPER = 5, 7, 93, 63, 56, 23, 123, 72
+COUNTERHIT = 132
 LOOPS = 171
 DHC_CHOICE, EQUAL = 169, 18
 JET_ON = bytes.fromhex("4a53b17e")       # our own state tag: the engine flame belongs to these states
@@ -55,6 +56,8 @@ def compile_jet_super(asset, preset):
     import compile_preset as cp
     if asset.sha256 != preset["foitSha256"]:
         raise cp.PresetError("Recheck Big Band's jet super against this FOIT")
+    if preset.get("airExtension"):
+        return {"edits": [], "stateAppends": [{"kind": "jetSuperAir"}]}
     config = {k: preset[k] for k in ("damageScale", "startup", "climb", "loops", "leave", "offscreenTicks", "fall", "pause")}
     return {"edits": [], "stateAppends": [{"kind": "jetSuper", "config": config}]}
 
@@ -230,7 +233,9 @@ def apply(reader, data, art_size, cfg):
                         (AT_MOST, V(X_POSITION), V(KEPT_NAME), V(X_POSITION)), *normal)]
     back += [shown(copies[hover[i % 3]], 4, last[5]) for i in range(8)]
     back.append(shown(copies[engine_off], 200, last[5]))
-    landing = [script_part((ASSIGN, C(STANDING), C(0), V(POSTURE)), (ASSIGN, C(0), C(0), V(X_SPEED)),
+    # As in JumpLand_NoBlocking_N, mark the whole state on entry.
+    landing = [script_part((ASSIGN, C(1), C(0), V(COUNTERHIT)),
+                           (ASSIGN, C(STANDING), C(0), V(POSTURE)), (ASSIGN, C(0), C(0), V(X_SPEED)),
                            (ASSIGN, C(0), C(0), V(Y_SPEED)), (ASSIGN, C(1), C(0), V(SHAKE)))]
     landing[0]["parts"][0]["payload"] = frames("Intro_Landing_ForReal")[3]["parts"][0]["payload"]
     recover = [struct.unpack_from("<3H", data, a)[1] for a, _ in states["Intro_Landing_ForReal"]["frames"]][4:9]
@@ -325,6 +330,43 @@ def apply(reader, data, art_size, cfg):
     data = sa.replace_spans(reader, data, art_size, [
         (count_field, count_field + 4, (len(entries) + len(copies)).to_bytes(4, "little")), (table_end, table_end, blob)])
     return _end_flame(reader, data, art_size)
+
+
+def apply_air(reader, data, art_size):
+    """Use Tympani's air gates and KK, reversing only the quarter circle."""
+    spans = sa.table_spans(reader, data, art_size)[()]["states"]
+    ids = {s["name"]: i for i, s in enumerate(spans)}
+    if START not in ids or "j.JetSuper" in ids:
+        raise ValueError("Air 214KK requires Rising Super-Sonic Jazz exactly once")
+    source = spans[ids[START]]
+    frames = [sa.parse_frame(reader, data, f) for f in source["frames"]]
+    # Match j.Timpani's posture and stop drift until the shared launch.
+    entry = frames[0]["parts"][0]
+    entry["expr"] = sa.join_expressions(entry["expr"], writes(
+        (ASSIGN, C(0), C(0), V(POSTURE)), (ASSIGN, C(0), C(0), V(X_SPEED)),
+        (ASSIGN, C(0), C(0), V(Y_SPEED))))
+    startup = sa.rebuild_state(data, source, frames=[sa.serialize_frame(f) for f in frames])
+    inserts = []
+    for sid, span in enumerate(spans):
+        if span["name"].startswith(("DHC", "AlphaCounter", "Assist_Called")):
+            continue
+        for index, (a, b) in enumerate(span["transitions"]):
+            if int.from_bytes(data[a:a + 2], "little") != ids["j.Timpani"]:
+                continue
+            condition = te.parse_condition(reader, data, a + 2)
+            steps = condition["steps"]
+            if not steps or steps[0]["buttons"][KICKS] != PRESSED:
+                continue
+            # Newest first. Preserve neutral and jump shortcuts as in j.Cymbals.
+            motion = [step for step in steps if step["directions"][0] in (0, 1, 2)]
+            if [step["directions"][0] for step in motion] != [0, 1, 2]:
+                raise ValueError(f"Unexpected Tympani input in {span['name']}")
+            for step, direction in zip(motion, (4, 3, 2)):
+                step["directions"] = bytes([direction]) + step["directions"][1:]
+            inserts.append((sid, index, len(spans).to_bytes(2, "little") + te.serialize_condition(condition)))
+    if not inserts:
+        raise ValueError("No Tympani air inputs")
+    return sa.append(reader, data, art_size, [("j.JetSuper", startup)], inserts)
 
 
 def _dhc(reader, data, states, first, target):

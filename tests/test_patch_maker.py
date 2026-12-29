@@ -394,6 +394,20 @@ class MakerTest(unittest.TestCase):
             packed = data[16 + struct.unpack_from("<I", data, 12)[0]:]
             self.assertLess(len(packed), len(export_mod.squeeze(export_mod.expand(packed))) * 1.05 + 20)
 
+    def test_tags(self):
+        """Typed tags end up in the file, and known ones keep their spelling."""
+        accent = "o" if os.name == "nt" else "ö"  # Windows does not hand a program its words as UTF-8
+        for typed, tags in ((" , ", "Default"), ("rework,  My tag ,EXTRA BUFF, my TAG", "Default|Rework|My tag|Extra buff"),
+                            (f"Gr{accent}{accent}t 1,a_b-c," + accent * 20, f"Default|Gr{accent}{accent}t 1|a_b-c|" + accent * 20)):
+            path, found = self.make("filia", {"vars/64": 15000, "tags": typed}, name="tagged")
+            self.assertIsNone(found["problem"], typed)
+            self.assertEqual(read_patch(path)["tags"], tags)
+            self.assertEqual(self.run_cli("tags", path), ", ".join(tags.split("|")[1:]))
+        for typed in ("x" * 21, "a|b", "-a", "50%", "Custom,OPTIONAL"):
+            path, found = self.make("filia", {"vars/64": 15000, "tags": typed}, name="refused")
+            self.assertTrue(found["problem"], typed)
+            self.assertFalse(path.exists())
+
     @unittest.skipUnless(LUA, "needs Lua 5.4")
     def test_star_bar_shows_for_copies(self):
         """The meter is drawn for Star Bar and for a copy of it, and for nothing else."""

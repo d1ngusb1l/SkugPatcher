@@ -5,6 +5,7 @@
   "description": "While Painwheel has Hatred Guard damage stored, the lightning of her charging moves flashes around her every now and then.",
   "author": "d1ngusb1l",
   "skugMoves": 15,
+  "includedIn": 16,
   "changes": {
     "painwheel": [
       {

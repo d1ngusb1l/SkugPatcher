@@ -29,6 +29,7 @@ you want and press Play. Your choice is kept for the next launch.
     Rework       part of a larger redesign of a character
     New move     a move the game does not have
     Extra buff   an optional buff
+    Custom       made with the patch maker, unless its maker chose other tags
 - Red means a conflict: the line below the list says which patches cannot be
   used together and why. Play works again once one of them is off.
 - Some patches need another one. If it is off, the patch is red too: it lacks
@@ -38,6 +39,17 @@ you want and press Play. Your choice is kept for the next launch.
 - Untick "Show this window at every launch" to skip it. To get it back,
   double-click mods\@NAME@\PatchWindow.exe. It also works while the game is
   closed; the choice counts from the next launch.
+
+PLAY WITH A FRIEND
+Online, both players need the same patches on. To share yours:
+1. Press "Copy setup" and paste the line into a chat.
+2. Your friend copies the whole line, up to the word "end", and presses
+   "Paste setup". This sets their patches like yours and says which patch
+   files they do not have, or have in another version.
+3. Both of you press Play.
+The match code in the window stands for every patch that is on and its files.
+If both of you see the same code, you have the same patches. The undizzy
+display does not count, because it changes nothing in a match.
 
 LAUNCH OPTIONS
 "Launch options..." in the window lists the start options the game itself
@@ -78,6 +90,8 @@ it is in the window like any other patch. To share it, send the .patch file.
   that replaces it.
 - Conflicts with the installed patches are listed while you type, and saved in
   the patch. You can save a patch that has conflicts.
+- "Tags" are what the patch window lists the patch under. Type your own with
+  commas between them, or use "Pick..." to add and remove the usual ones.
 - "Open a patch..." continues with a patch you made before.
 - It cannot add new moves, cancels, inputs or animations.
 
@@ -87,6 +101,10 @@ shows that character in red. Tick "Replace the other mod's ..." to use this
 mod's version for that one character. Everything else in data02 stays.
 
 BIG BAND'S NEW SUPER (214KK)
+Big Band can be counter hit for all 32 frames of landing recovery.
+To use 214KK in the air, enable Air Rising Super-Sonic Jazz alongside
+Rising Super-Sonic Jazz. The air option is off by default.
+
 Its voice line is added to two of the game's sound files. The first launch
 makes private copies of them in data02, so it takes longer and uses about
 600 MB of disk space.

@@ -5,6 +5,7 @@
   "description": "While Squigly has a stored stance charge, a flame burns on Leviathan's head (punch charge) or tail (kick charge).",
   "author": "d1ngusb1l",
   "skugMoves": 15,
+  "includedIn": 16,
   "changes": {
     "squigly": [
       {

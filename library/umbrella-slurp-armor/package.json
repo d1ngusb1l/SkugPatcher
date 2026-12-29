@@ -5,6 +5,7 @@
   "description": "While Overstuffed, Umbrella's Slurp 'n' Slide has one hit of armor from its startup through its second active frame.",
   "author": "d1ngusb1l",
   "skugMoves": 15,
+  "includedIn": 16,
   "changes": {
     "umbrella": [
       {

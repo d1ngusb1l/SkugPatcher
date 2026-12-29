@@ -20,7 +20,8 @@
 enum {
     ID_FIGHTER = 100, ID_START, ID_OPEN, ID_NEW, ID_FIND, ID_SHOW, ID_MOVES, ID_TABS, ID_HITS, ID_ALL_HITS, ID_VALUES, ID_ONLY,
     ID_VALUE, ID_EDITS, ID_REMOVE, ID_CONFLICTS, ID_NAME, ID_ON, ID_SAVE, ID_REVEAL, ID_UNDO, ID_STATE, ID_DRAG_ONE, ID_DRAG_ALL,
-    ID_BOX, ID_POSE, ID_BACK, ID_AHEAD, ID_FIT, ID_BAR, ID_PICTURE, ID_LAYER = 140, ID_SIDE = 150, ID_SLOT = 200, ID_CHOICE = 300, TIMER = 1
+    ID_BOX, ID_POSE, ID_BACK, ID_AHEAD, ID_FIT, ID_BAR, ID_PICTURE, ID_TAGS, ID_PICK, ID_LAYER = 140, ID_SIDE = 150, ID_SLOT = 200, ID_CHOICE = 300, TIMER = 1,
+    ID_TAG = 1000 /* and up: the tags in the menu */
 };
 enum { GRID = 14, TIMING = GRID, EDGE = GRID + 3, SLOTS = GRID + 7, MAX_EDITS = 1000, MAX_HITS = 200, MAX_MOVES = 4000 };
 #define RED RGB(196, 20, 20)
@@ -79,7 +80,7 @@ static int page;
 static HWND window, fighterText, fighterBox, startText, startBox, openButton, newButton, findBox, showBox, moveList, heading, bar, tabs,
     hitList, allHitsBox, picture, valueList, onlyBox, valueText, valueBox, valueWas, editText, editList, removeButton, conflictText, conflicts,
     undoButton, canvas, stateBox, layerText, layerBox[5], dragText, dragOne, dragAll, boxText, boxList, sideText[4], sideBox[4], poseText,
-    poseBar, backButton, aheadButton, fitButton, hint, nameText, nameBox, onBox, saveButton, revealButton, note;
+    poseBar, backButton, aheadButton, fitButton, hint, nameText, nameBox, tagText, tagBox, tagButton, onBox, saveButton, revealButton, note;
 static HFONT font, bold;
 static int dpi = 96;
 
@@ -879,11 +880,55 @@ static BOOL openFighter(const char *name) {
     return TRUE;
 }
 
+static void showTags(const char *typed) {
+    filling = TRUE;
+    setText(tagBox, typed);
+    filling = FALSE;
+}
+
+static void typedNow(char *to, int size) {
+    wchar_t text[400];
+    GetWindowTextW(tagBox, text, 400);
+    for (wchar_t *at = text; *at; at++) if (*at < 32) *at = L' ';
+    narrow(to, size, text);
+}
+
+/* A menu of the known tags. The ones the patch has are ticked, and choosing one adds it or takes it out. */
+static void pickTag(void) {
+    char typed[1300];
+    Arena own = {0};
+    HMENU menu = CreatePopupMenu();
+    RECT at;
+    typedNow(typed, sizeof typed);
+    for (int i = 0; i < library.tagCount; i++) {
+        const char *list = typed;
+        BOOL has = FALSE;
+        for (char *tag; (tag = nextTag(&own, &list, ","));) has |= sameTag(tag, library.tag[i]);
+        AppendMenuW(menu, MF_STRING | (has ? MF_CHECKED : 0), ID_TAG + i, wide(library.tag[i]));
+    }
+    GetWindowRect(tagButton, &at);
+    int chosen = TrackPopupMenu(menu, TPM_RETURNCMD | TPM_NONOTIFY | TPM_RIGHTALIGN | TPM_BOTTOMALIGN, at.right, at.top, 0, window, NULL) - ID_TAG;
+    DestroyMenu(menu);
+    if (chosen >= 0 && chosen < library.tagCount) {
+        const char *list = typed;
+        char *out = "";
+        BOOL had = FALSE;
+        for (char *tag; (tag = nextTag(&own, &list, ","));) {
+            if (sameTag(tag, library.tag[chosen])) had = TRUE;
+            else out = print(&own, "%s%s%s", out, *out ? ", " : "", tag);
+        }
+        if (!had) out = print(&own, "%s%s%s", out, *out ? ", " : "", library.tag[chosen]);
+        setText(tagBox, out); /* counts as typing */
+    }
+    release(&own);
+}
+
 static void startOver(void) {
     clearEdits();
     *opened = 0;
     *openedLabel = 0;
     SetWindowTextW(nameBox, L"");
+    showTags("Custom");
     SetWindowTextW(note, L"");
     ShowWindow(revealButton, SW_HIDE);
     SendMessageW(onBox, BM_SETCHECK, BST_CHECKED, 0);
@@ -994,6 +1039,7 @@ static void openPatchFile(const char *path) {
     snprintf(opened, sizeof opened, "%s", p->name);
     lstrcpynW(openedLabel, wide(p->label), 200);
     SetWindowTextW(nameBox, openedLabel);
+    showTags(typedTags(&p->arena, p->tags));
     SendMessageW(onBox, BM_SETCHECK, p->on ? BST_CHECKED : BST_UNCHECKED, 0);
     if (openStart(from)) {
         for (int i = 0; i < count && editCount < MAX_EDITS; i++)
@@ -1042,7 +1088,7 @@ static void undo(void) {
 
 static void savePatch(void) {
     wchar_t label[200], text[1500];
-    char name[128], path[1300], own[400];
+    char name[128], path[1300], own[400], typed[1300], *problem;
     compute();
     if (!editCount || result.problem) return;
     for (int i = 0; i < SLOTS; i++)
@@ -1058,6 +1104,15 @@ static void savePatch(void) {
     if (!*first) {
         MessageBoxW(window, L"Give the patch a name first. It is what players see in the patch window.", L"Patch maker", MB_OK | MB_ICONINFORMATION);
         SetFocus(nameBox);
+        return;
+    }
+    Arena arena = {0};
+    typedNow(typed, sizeof typed);
+    char *tags = readTags(&arena, &library, typed, &problem);
+    if (!tags) {
+        MessageBoxW(window, wide(problem), L"Patch maker", MB_OK | MB_ICONWARNING);
+        release(&arena);
+        SetFocus(tagBox);
         return;
     }
     if (*opened && !wcscmp(first, openedLabel)) snprintf(name, sizeof name, "%s", opened);
@@ -1097,7 +1152,6 @@ static void savePatch(void) {
     compute();
     if (result.problem) { snprintf(opened, sizeof opened, "%s", keep); return; }
 
-    Arena arena = {0};
     char *title = "";
     int listed = 0;
     for (; listed < rowCount && strlen(title) < 220; listed++) {
@@ -1107,7 +1161,7 @@ static void savePatch(void) {
     if (listed < rowCount) title = print(&arena, "%s; and %d more", title, rowCount - listed);
     narrow(own, sizeof own, first);
     Request request = {startName, opened, edits, editCount};
-    Buffer out = patchBytes(&library, &request, &result, name, own, title, "Custom", SendMessageW(onBox, BM_GETCHECK, 0, 0) == BST_CHECKED);
+    Buffer out = patchBytes(&library, &request, &result, name, own, title, tags, SendMessageW(onBox, BM_GETCHECK, 0, 0) == BST_CHECKED);
     /* Written beside it first, so a full disk cannot leave half a patch. */
     char *part = print(&arena, "%s.new", path);
     FILE *file = openFile(part, "wb");
@@ -1116,6 +1170,7 @@ static void savePatch(void) {
     ok = ok && MoveFileExW(widePath(part), widePath(path), MOVEFILE_REPLACE_EXISTING);
     if (!ok) DeleteFileW(widePath(part));
     free(out.data);
+    if (ok) addTags(&library, tags), showTags(typedTags(&arena, tags));
     release(&arena);
     if (!ok) {
         snprintf(opened, sizeof opened, "%s", keep);
@@ -1306,6 +1361,10 @@ static void create(void) {
     nameText = label(L"&Name:");
     nameBox = child(L"EDIT", L"", WS_TABSTOP | ES_AUTOHSCROLL, WS_EX_CLIENTEDGE, ID_NAME);
     SendMessageW(nameBox, EM_SETLIMITTEXT, 80, 0);
+    tagText = label(L"Ta&gs:");
+    tagBox = child(L"EDIT", L"Custom", WS_TABSTOP | ES_AUTOHSCROLL, WS_EX_CLIENTEDGE, ID_TAGS);
+    SendMessageW(tagBox, EM_SETLIMITTEXT, 200, 0);
+    tagButton = child(L"BUTTON", L"&Pick...", WS_TABSTOP, 0, ID_PICK);
     onBox = child(L"BUTTON", L"O&n when it is added", WS_TABSTOP | BS_AUTOCHECKBOX, 0, ID_ON);
     SendMessageW(onBox, BM_SETCHECK, BST_CHECKED, 0);
     saveButton = child(L"BUTTON", L"&Save patch", WS_TABSTOP | BS_DEFPUSHBUTTON, 0, ID_SAVE);
@@ -1411,8 +1470,12 @@ static void layout(int width, int height) {
     place(conflicts, 2 * gap + half, low + line + scale(2), half, listing - line);
     int last = low + listing + scale(8);
     place(nameText, gap, last, scale(42), line);
-    place(nameBox, gap + scale(44), last, scale(300), line);
-    place(onBox, gap + scale(356), last, scale(150), line);
+    int tagsAt = gap + scale(44) + min(scale(300), width / 4) + gap, onAt = width - 2 * gap - scale(120) - scale(150);
+    place(nameBox, gap + scale(44), last, tagsAt - 2 * gap - scale(44), line);
+    place(tagText, tagsAt, last, scale(36), line);
+    place(tagBox, tagsAt + scale(38), last, onAt - gap - scale(64) - tagsAt - scale(38), line);
+    place(tagButton, onAt - gap - scale(60), last, scale(60), line + scale(1));
+    place(onBox, onAt, last, scale(150), line);
     place(saveButton, width - gap - scale(120), last, scale(120), line + scale(2));
     place(note, gap, last + line + scale(8), width - 3 * gap - scale(120), line);
     place(revealButton, width - gap - scale(120), last + line + scale(8), scale(120), line + scale(1));
@@ -1695,6 +1758,8 @@ static void commanded(int id, int code) {
             if (row >= 0 && row < viewCount) viewState(views[row].table, views[row].state);
         }
         return;
+    case ID_TAGS: if (code == EN_CHANGE && !filling) dirty = TRUE; return;
+    case ID_PICK: pickTag(); return;
     case ID_SAVE: savePatch(); return;
     case ID_REVEAL:
         {
@@ -1858,9 +1923,9 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE previous, PWSTR line, int show
     ShowWindow(made, show);
     MSG message;
     while (GetMessageW(&message, NULL, 0, 0) > 0) {
-        /* Ctrl+Z takes back changes, except in the boxes for a name; Escape would never reach the canvas. */
-        if (message.message == WM_KEYDOWN && message.wParam == 'Z' && GetKeyState(VK_CONTROL) < 0 && message.hwnd != nameBox && message.hwnd != findBox
-            && !drag.on) { undo(); continue; }
+        /* Ctrl+Z takes back changes, except in the boxes for text; Escape would never reach the canvas. */
+        if (message.message == WM_KEYDOWN && message.wParam == 'Z' && GetKeyState(VK_CONTROL) < 0 && message.hwnd != nameBox && message.hwnd != tagBox
+            && message.hwnd != findBox && !drag.on) { undo(); continue; }
         if (message.message == WM_KEYDOWN && message.wParam == VK_ESCAPE && message.hwnd == canvas) { DispatchMessageW(&message); continue; }
         if (!IsDialogMessageW(made, &message)) TranslateMessage(&message), DispatchMessageW(&message);
     }

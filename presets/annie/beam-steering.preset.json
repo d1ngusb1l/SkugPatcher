@@ -1,0 +1,8 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "annie",
+  "kind": "beam-steering",
+  "description": "Holding a punch turns the aimed air Sagan Beam toward the held direction while it fires. Only works together with beam-aim, whose step and stepTicks set the speed.",
+  "foitSha256": "28042e31ca999130d466522f117e7bef87f744c334731cf34d88ed8485ba35f7"
+}
