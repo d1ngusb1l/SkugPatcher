@@ -450,6 +450,10 @@ def stage(reader, source, art_size, patch):
             import fortune_jlk
             output = fortune_jlk.apply(reader, bytes(output), art_size, item["config"])
             continue
+        if isinstance(item, dict) and item.get("kind") == "fortuneAssist":
+            import fortune_assist
+            output = fortune_assist.apply(reader, bytes(output), art_size, item["config"])
+            continue
         if isinstance(item, dict) and item.get("kind") == "roboHeads":
             import robo_heads
             output = robo_heads.apply(reader, bytes(output), art_size, item["config"])

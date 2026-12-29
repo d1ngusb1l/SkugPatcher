@@ -236,16 +236,9 @@ def base_parts(job):
     return split_changes(make, changes, base, below, f"{character} on {' + '.join(base) or 'stock'}")
 
 
-def split_changes(make, changes, base, below, where):
-    """Edits of every change on top of one combination of base changes, checked against real builds.
-
-    ``make`` builds the character with the named changes. Returns (checksum, delta, {name: Change}),
-    where the delta makes this combination out of the one named ``below``.
-    """
-    old = make(base)
-    sets = full_sets(changes, base)
-    names = list(dict.fromkeys(name for chosen in sets for name in chosen))
-    listed = {name: patch_edits.edits(old, make([*base, name])) for name in names}
+def combining_parts(make, old, base, sets, names, block):
+    """The edits of every change, or None if a combination of them differs from its real build."""
+    listed = {name: patch_edits.edits(old, make([*base, name]), block) for name in names}
     places = patch_edits.shared_numbers(listed.values())
     parts = {name: patch_edits.split(old, edits, places) for name, edits in listed.items()}
     for chosen in sets:
@@ -264,7 +257,25 @@ def split_changes(make, changes, base, below, where):
                     if fixed:
                         parts[name] = fixed
         if patch_edits.combine(old, [parts[name] for name in chosen]) != wanted:
-            raise ValueError(f"{where}: the changes do not combine; one of them has to be marked as base")
+            return None
+    return parts
+
+
+def split_changes(make, changes, base, below, where):
+    """Edits of every change on top of one combination of base changes, checked against real builds.
+
+    ``make`` builds the character with the named changes. Returns (checksum, delta, {name: Change}),
+    where the delta makes this combination out of the one named ``below``.
+    """
+    old = make(base)
+    sets = full_sets(changes, base)
+    names = list(dict.fromkeys(name for chosen in sets for name in chosen))
+    for block in (patch_edits.BLOCK, patch_edits.LONG_BLOCK):
+        parts = combining_parts(make, old, base, sets, names, block)
+        if parts:
+            break
+    else:
+        raise ValueError(f"{where}: the changes do not combine; one of them has to be marked as base")
     under = make(below)
     delta = make_delta(under, old) if base else b""
     if base and apply_delta(under, delta) != old:

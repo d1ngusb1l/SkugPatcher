@@ -1587,6 +1587,8 @@ import annie_divekick
 KINDS["divekick"] = annie_divekick.compile_divekick
 import fortune_jlk
 KINDS["fortune-jlk"] = fortune_jlk.compile_jlk
+import fortune_assist
+KINDS["fortune-assist"] = fortune_assist.compile_assist
 import robo_heads
 KINDS["head-ceiling-bounce"] = robo_heads.compile_heads
 import eliza_slaughter

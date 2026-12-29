@@ -142,7 +142,7 @@ settings to reuse. To find the code of a kind, look it up in `KINDS` in `compile
 | Eliza | `slaughter-wallbounce`, `summon-ex` |
 | Filia | `filia-air` |
 | Marie | `dhc-bounce`, `double-jump-dip` |
-| Ms. Fortune | `fortune-jlk` |
+| Ms. Fortune | `fortune-assist`, `fortune-jlk` |
 | Painwheel | `painwheel`, `stored-hatred` |
 | Parasoul | `float-down`, `motor-brigade-grab` |
 | Peacock | `goodfellows-lenny`, `teleport-tag-attack` |

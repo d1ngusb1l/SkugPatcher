@@ -11,6 +11,7 @@ from collections import namedtuple
 import struct
 
 BLOCK = 16
+LONG_BLOCK = 64                 # for a change that puts records in front of others like them
 NEAR = 1 << 18
 Change = namedtuple("Change", "edits adds fixes")  # fixes: (index of the edit, place in its data)
 
@@ -40,11 +41,11 @@ def _aligned(old, new, i, j):
     return size > 8 and sum(x == y for x, y in zip(a, b)) >= size * 0.7
 
 
-def _next_match(old, new, i, j, near):
+def _next_match(old, new, i, j, near, block):
     best = None
     at = j
-    while at <= len(new) - BLOCK and (best is None or at - j < best[0]):
-        found = old.find(new[at:at + BLOCK], i, i + min(near, best[0] if best else near) + BLOCK)
+    while at <= len(new) - block and (best is None or at - j < best[0]):
+        found = old.find(new[at:at + block], i, i + min(near, best[0] if best else near) + block)
         if found >= 0:
             cost = max(found - i, at - j)
             if best is None or cost < best[0]:
@@ -53,7 +54,22 @@ def _next_match(old, new, i, j, near):
     return best
 
 
-def edits(old, new):
+def _after_insert(old, new, i, stop, j, end):
+    """An edit, or only its new data and the changed bytes if the old data still follows with a number altered."""
+    start = end - (stop - i)
+    changed = [at for at in range(stop - i) if old[i + at] != new[start + at]] if start > j else []
+    if not changed or len(changed) > (stop - i) * 0.3:
+        return [(i, stop, new[j:end])]
+    out = [(i, i, new[j:start])]
+    for at in changed:
+        if in_place(out[-1]) and out[-1][1] == i + at:
+            out[-1] = (out[-1][0], i + at + 1, out[-1][2] + new[start + at:start + at + 1])
+        else:
+            out.append((i + at, i + at + 1, new[start + at:start + at + 1]))
+    return out
+
+
+def edits(old, new, block=BLOCK):
     i = j = 0
     out = []
     while True:
@@ -68,14 +84,14 @@ def edits(old, new):
                 out.append((i, i + 1, new[j:j + 1]))
             i, j = i + 1, j + 1
             continue
-        best = _next_match(old, new, i, j, NEAR) or _next_match(old, new, i, j, len(old))
+        best = _next_match(old, new, i, j, NEAR, block) or _next_match(old, new, i, j, len(old), block)
         if best is None:
             out.append((i, len(old), new[j:]))
             return out
         _, stop, end = best
         while stop > i and end > j and old[stop - 1] == new[end - 1]:
             stop, end = stop - 1, end - 1
-        out.append((i, stop, new[j:end]))
+        out += _after_insert(old, new, i, stop, j, end) if block > BLOCK else [(i, stop, new[j:end])]
         i, j = stop, end
 
 

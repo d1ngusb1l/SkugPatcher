@@ -1,0 +1,8 @@
+{
+  "format": "skug-preset",
+  "version": 1,
+  "character": "msfortune",
+  "kind": "fortune-assist",
+  "description": "Assist select: 236 with two punches picks an assist that does all three Cat Scratch swipes. LP+MP is the L version, LP+HP the M version, MP+HP the H version. Single punches still pick one swipe, and two punches without 236 still pick the dash.",
+  "foitSha256": "a259d7b1cea18bd467ea816c46b041d6e850c153e81157ebae56b1da2a0fc3c1"
+}
